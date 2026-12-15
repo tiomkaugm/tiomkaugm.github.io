@@ -8,7 +8,7 @@
     />
     <meta
       name="description"
-      content="Rangkuman Bab I-V AI Agentic Technology Systems untuk UTS: jembatan keledai, lembar rumus, latihan hitung, dan flashcard."
+      content="Catatan UAS (Bab 10) dan UTS (Bab I-V) AI Agentic Technology Systems: jembatan keledai, lembar rumus, latihan hitung, dan flashcard."
     />
     <meta
       name="theme-color"
@@ -21,6 +21,16 @@
       media="(prefers-color-scheme: dark)"
     />
     <title>Dear my students</title>
+    <script>
+      (function () {
+        var m = "uas";
+        try {
+          m = localStorage.getItem("agentic-mode") || "uas";
+        } catch (e) {}
+        if (m !== "uas" && m !== "uts" && m !== "all") m = "uas";
+        document.documentElement.setAttribute("data-mode", m);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1023,14 +1033,229 @@
           font-size: 16px;
         }
       }
+
+      /* mode UAS / UTS / Semua */
+      html[data-mode="uas"] .uts-only,
+      html[data-mode="uts"] .uas-only {
+        display: none !important;
+      }
+      .mode {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        margin: 4px 0 0;
+        font-family: var(--f-display);
+        font-size: 0.92rem;
+        color: var(--graphite);
+      }
+      .mode-seg {
+        display: inline-flex;
+        border: 1.5px solid var(--ink);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .mode-seg button {
+        min-height: 44px;
+        min-width: 64px;
+        border: 0;
+        border-radius: 0;
+        margin: 0;
+        padding: 0 14px;
+        font-size: 16px;
+        font-family: var(--f-display);
+        font-weight: 600;
+        background: var(--sheet);
+        color: var(--ink);
+      }
+      .mode-seg button + button {
+        border-left: 1.5px solid var(--ink);
+      }
+      .mode-seg button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      /* hero UAS: papan skor routing Cross-Bank */
+      .bab-no {
+        white-space: nowrap;
+      }
+      .route {
+        margin: 18px 0 4px;
+        border-top: 2px solid var(--ink);
+        padding: 0;
+        list-style: none;
+      }
+      .route li {
+        display: grid;
+        grid-template-columns: 7.2em 1fr;
+        align-items: center;
+        gap: 4px 12px;
+        margin: 0;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .route .who {
+        font-family: var(--f-display);
+        font-weight: 650;
+        line-height: 1.15;
+        font-size: 1.02rem;
+      }
+      .route .who small {
+        display: block;
+        font-weight: 400;
+        font-size: 0.78rem;
+        color: var(--graphite);
+      }
+      .route .bar {
+        display: flex;
+        height: 22px;
+        width: calc(var(--s) / 24000 * 100%);
+      }
+      .route .bar span {
+        height: 100%;
+      }
+      .route .bar .fee {
+        background: var(--ink);
+      }
+      .route .bar .lat {
+        background: var(--blue);
+      }
+      .route .bar .fail {
+        background: var(--redpen);
+      }
+      .route .num {
+        grid-column: 2;
+        font-family: var(--f-mono);
+        font-size: 0.8rem;
+        color: var(--graphite);
+      }
+      .route li.out .num {
+        color: var(--redpen);
+      }
+      .route li.out .who {
+        text-decoration: line-through;
+        text-decoration-color: var(--redpen);
+        text-decoration-thickness: 2px;
+      }
+      .route li.out .bar {
+        opacity: 0.35;
+      }
+      .route li.win .who {
+        background: linear-gradient(transparent 55%, var(--stabilo) 55%);
+        color: var(--stabilo-ink);
+        justify-self: start;
+      }
+      .route li.win .num {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .route-key {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        font-size: 0.85rem;
+        color: var(--graphite);
+        margin: 8px 0 0;
+      }
+      .route-key i {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 5px;
+        vertical-align: -1px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .route .bar {
+          animation: fill 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+          animation-delay: calc(var(--i) * 110ms);
+          transform-origin: left;
+        }
+        @keyframes fill {
+          from {
+            transform: scaleX(0);
+          }
+        }
+      }
     </style>
   </head>
   <body>
     <div class="wrap" id="top">
       <header class="top">
         <p class="greet">Dear my students,</p>
-        <h1>Catatan UTS Agentic AI</h1>
-        <p class="meta">
+        <h1>
+          <span class="uas-only">Catatan UAS Agentic AI</span
+          ><span class="uts-only">Catatan UTS Agentic AI</span>
+        </h1>
+        <div class="mode">
+          <span id="modeLbl">Bahan yang ditampilkan</span>
+          <div class="mode-seg" role="group" aria-labelledby="modeLbl">
+            <button type="button" data-m="uas" aria-pressed="true">UAS</button
+            ><button type="button" data-m="uts" aria-pressed="false">UTS</button
+            ><button type="button" data-m="all" aria-pressed="false">Semua</button>
+          </div>
+        </div>
+        <p class="meta uas-only">
+          Rangkuman Bab 10 mata kuliah AI Agentic Technology Systems for Digital
+          Enterprise Ecosystem (Prof. Dr. Azhari, MT), satu-satunya bahan baru
+          setelah UTS. Bab I sampai V sudah keluar di UTS, jadi disembunyikan
+          dulu. Tekan UTS atau Semua di atas kalau mau membukanya lagi. Teks
+          berstabilo kuning adalah jembatan keledai buatan sendiri, daftar
+          aslinya tetap dari materi. Bagian bergaris merah kemungkinan besar
+          keluar di soal.
+        </p>
+        <ol
+          class="route uas-only"
+          aria-label="Skor routing empat penyedia pembayaran pada studi kasus Cross-Bank"
+        >
+          <li class="win" style="--s: 21250; --i: 0">
+            <span class="who">PSP C<small>PayLink</small></span>
+            <span class="bar"
+              ><span class="fee" style="width: 84.7%"></span
+              ><span class="lat" style="width: 9.4%"></span
+              ><span class="fail" style="width: 5.9%"></span
+            ></span>
+            <span class="num">18.000 + 2.000 + 1.250 = Rp21.250, dipilih</span>
+          </li>
+          <li style="--s: 23500; --i: 1">
+            <span class="who">Bank A<small>Nusantara</small></span>
+            <span class="bar"
+              ><span class="fee" style="width: 63.8%"></span
+              ><span class="lat" style="width: 25.5%"></span
+              ><span class="fail" style="width: 10.6%"></span
+            ></span>
+            <span class="num">15.000 + 6.000 + 2.500 = Rp23.500</span>
+          </li>
+          <li style="--s: 23800; --i: 2">
+            <span class="who">Bank C<small>Sentosa</small></span>
+            <span class="bar"
+              ><span class="fee" style="width: 71.4%"></span
+              ><span class="lat" style="width: 20.2%"></span
+              ><span class="fail" style="width: 8.4%"></span
+            ></span>
+            <span class="num">17.000 + 4.800 + 2.000 = Rp23.800</span>
+          </li>
+          <li class="out" style="--s: 23500; --i: 3">
+            <span class="who">Bank B<small>Mandiri Digital</small></span>
+            <span class="bar"
+              ><span class="fee" style="width: 51.1%"></span
+              ><span class="lat" style="width: 17%"></span
+              ><span class="fail" style="width: 31.9%"></span
+            ></span>
+            <span class="num">fee termurah, tapi success 97% &lt; 99%</span>
+          </li>
+        </ol>
+        <p class="route-key uas-only">
+          <span><i style="background: var(--ink)"></i>fee</span>
+          <span><i style="background: var(--blue)"></i>α × latency</span>
+          <span><i style="background: var(--redpen)"></i>β × (1 − success)</span>
+        </p>
+        <p class="ladder-cap uas-only">
+          Pola inti Bab 10 dalam satu gambar: buang dulu kandidat yang
+          melanggar batasan, baru pilih skor terkecil dari yang tersisa. Bank B
+          paling murah, tetap gugur karena tidak lolos ambang success rate.
+        </p>
+        <p class="meta uts-only">
           Rangkuman Bab I sampai V mata kuliah AI Agentic Technology Systems for
           Digital Enterprise Ecosystem (Prof. Dr. Azhari, MT) untuk ujian close
           book. Teks yang distabilo kuning adalah jembatan keledai buatan
@@ -1039,7 +1264,7 @@
           keluar di soal.
         </p>
         <ol
-          class="ladder"
+          class="ladder uts-only"
           aria-label="Delapan era AI dari otonomi terendah ke tertinggi"
         >
           <li style="--w: 250; --i: 0">
@@ -1075,7 +1300,7 @@
             ><span class="verb">autonomize, 2025</span>
           </li>
         </ol>
-        <p class="ladder-cap">
+        <p class="ladder-cap uts-only">
           Delapan era AI dari Bab I. Tebal huruf mengikuti tingkat otonomi:
           Traditional AI paling rendah, Autonomous Enterprise paling tinggi dan
           paling butuh governance.
@@ -1083,19 +1308,808 @@
       </header>
 
       <nav class="chips" aria-label="Lompat ke bagian">
-        <a href="#peta">Peta cepat</a
-        ><a href="#bab1"><span class="rn">I</span>Evolusi</a
-        ><a href="#bab2"><span class="rn">II</span>Fondasi</a
-        ><a href="#bab3"><span class="rn">III</span>Single agent</a
-        ><a href="#bab4"><span class="rn">IV</span>Multi-agent</a
-        ><a href="#bab5"><span class="rn">V</span>Mobile agent</a
-        ><a href="#kg">Knowledge graph</a
+        <a href="#peta10" class="uas-only">Peta UAS</a
+        ><a href="#b10eko" class="uas-only"><span class="rn">10.1</span>Homo vs hetero</a
+        ><a href="#b10adapt" class="uas-only"><span class="rn">10.3</span>Adaptive</a
+        ><a href="#b10kasus" class="uas-only"><span class="rn">10.4</span>Studi kasus</a
+        ><a href="#b10bank" class="uas-only"><span class="rn">10.6</span>Cross-Bank</a
+        ><a href="#b10proyek" class="uas-only">Proyek dan diskusi</a
+        ><a href="#peta" class="uts-only">Peta UTS</a
+        ><a href="#bab1" class="uts-only"><span class="rn">I</span>Evolusi</a
+        ><a href="#bab2" class="uts-only"><span class="rn">II</span>Fondasi</a
+        ><a href="#bab3" class="uts-only"><span class="rn">III</span>Single agent</a
+        ><a href="#bab4" class="uts-only"><span class="rn">IV</span>Multi-agent</a
+        ><a href="#bab5" class="uts-only"><span class="rn">V</span>Mobile agent</a
+        ><a href="#kg" class="uts-only">Knowledge graph</a
         ><a href="#rumus">Rumus</a><a href="#latihan">Latihan</a
         ><a href="#flash">Flashcard</a>
       </nav>
 
+      <!-- ===== UAS: BAB 10 ===== -->
+      <section class="bab uas-only" id="peta10">
+        <div class="bab-head"><h2>Peta cepat Bab 10</h2></div>
+        <p class="lead">
+          Bahan UAS cuma satu bab, tapi isinya panjang: teori ekosistem, model
+          matematika keputusan, empat studi kasus, satu simulator Cross-Bank,
+          dan sepuluh pilihan proyek. Baca bagian ini dulu kalau waktunya
+          mepet.
+        </p>
+        <div class="map">
+          <div>
+            <span class="eyebrow">10.1 Homogeneous</span><b>Seragam</b> pada
+            teknologi, data, proses, agen, atau governance. Ideal:
+            \(D_1 = \dots = D_n\) dan \(P_1 = \dots = P_n\). Koordinasi mudah,
+            risikonya common-mode failure.
+          </div>
+          <div>
+            <span class="eyebrow">10.2 Heterogeneous</span><b>Beragam</b>
+            platform, database, semantik, protokol, model AI, governance. Butuh
+            fungsi transformasi \(\phi_{ij}\) dan model data kanonik \(D^*\).
+            Masalah utamanya semantic interoperability.
+          </div>
+          <div>
+            <span class="eyebrow">10.3 Adaptive agentic</span><b>8 agen
+            adaptif</b>, siklus Perception, Reasoning, Planning, Decision,
+            Action plus feedback. Dimodelkan sebagai MDP
+            \((S, A, P, R, \gamma)\). Contoh: supplier S2 menang dengan skor
+            biaya efektif Rp56.500.
+          </div>
+          <div>
+            <span class="eyebrow">10.4 Studi kasus</span><b>H1</b> konsorsium
+            otomotif (LP alokasi, Rp125 juta), <b>H2</b> retail waralaba
+            (replenishment 340 unit), <b>HE1</b> supply chain multi-cloud (rute
+            B, Rp35,5 juta).
+          </div>
+          <div>
+            <span class="eyebrow">10.5 dan 10.6</span>Tabel perbandingan homo vs
+            hetero. Lab: simulator <b>Cross-Bank</b> 5 perusahaan, Python +
+            FastAPI + Streamlit, routing \(J = C + \alpha L + \beta(1-p)\), PSP
+            terpilih Rp21.250.
+          </div>
+          <div>
+            <span class="eyebrow">Pola yang terus diulang dosen</span>Data
+            diterjemahkan dulu ke makna yang sama, kandidat yang melanggar
+            batasan dibuang, baru dipilih skor terbaik. Keputusan berisiko
+            tinggi tetap lewat <b>persetujuan manusia</b>, dan agen tidak boleh
+            mengubah kontrak tanpa kewenangan.
+          </div>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="b10eko">
+        <div class="bab-head">
+          <span class="bab-no">10</span>
+          <h2>Ekosistem homogeneous dan heterogeneous</h2>
+        </div>
+        <p class="lead">
+          Bab 10 memindahkan fokus dari agen di dalam satu perusahaan ke
+          beberapa perusahaan yang membentuk satu ekosistem digital. Pertanyaan
+          dasarnya: seberapa seragam teknologi, data, dan aturan mereka?
+        </p>
+
+        <h3>Learning outcomes Bab 10</h3>
+        <ol>
+          <li>Menjelaskan konsep, karakteristik, dan arsitektur ekosistem homogeneous dan heterogeneous.</li>
+          <li>Memodelkan hubungan perusahaan, server, AI agents, data, dan proses bisnis dengan teori himpunan dan graf.</li>
+          <li>Merancang Agentic AI untuk adaptive planning, reasoning, negotiation, dan decision-making.</li>
+          <li>Menjelaskan interoperabilitas Agentic AI di AWS, Azure, Google Cloud, dan private cloud.</li>
+          <li>Menganalisis empat studi kasus multi-enterprise (problem, arsitektur, algoritma, dataset, simulasi, KPI).</li>
+        </ol>
+
+        <h3>10.1 Homogeneous Enterprise Ecosystem</h3>
+        <p>
+          Ekosistem beberapa perusahaan atau unit organisasi dengan keseragaman
+          tinggi pada standar teknologi, model data, protokol komunikasi, atau
+          proses bisnis. Homogeneous tidak berarti server, vendor, atau
+          pemiliknya harus sama. Keseragaman bisa hanya di satu lapisan,
+          misalnya semua memakai SAP ERP, API standar yang sama, atau model data
+          inventori yang seragam.
+        </p>
+        <div class="tbl">
+          <table>
+            <tr><th>Jenis</th><th>Yang diseragamkan</th></tr>
+            <tr><td>Technology homogeneous</td><td>Teknologi atau platform utama sama</td></tr>
+            <tr><td>Data homogeneous</td><td>Struktur data dan semantik atribut sama</td></tr>
+            <tr><td>Process homogeneous</td><td>Pengadaan, pemesanan, distribusi mengikuti standar bersama</td></tr>
+            <tr><td>Agent homogeneous</td><td>Framework, protokol, dan representasi pesan agen seragam</td></tr>
+            <tr><td>Governance homogeneous</td><td>Kebijakan akses, keamanan, dan audit ikut aturan konsorsium yang sama</td></tr>
+          </table>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 5 jenis homogeneous</span
+          ><br />
+          <strong>"Tedi Pagi"</strong><br />
+          <b>Te</b>chnology, <b>D</b>ata, <b>P</b>rocess, <b>A</b>gent,
+          <b>G</b>overnance (Te-Di P-A-Gi).
+        </div>
+
+        <h3>Model matematika</h3>
+        <div class="eq">
+          \[ E = \{e_1, e_2, \dots, e_n\} \]
+          \[ e_i = (A_i, D_i, P_i, T_i, G_i) \]
+          <p class="eq-note">
+            \(A_i\) AI agents, \(D_i\) skema data, \(P_i\) protokol komunikasi,
+            \(T_i\) teknologi dan platform, \(G_i\) aturan tata kelola.
+          </p>
+          \[ D_1 = D_2 = \dots = D_n, \qquad P_1 = P_2 = \dots = P_n \]
+          <p class="eq-note">
+            Kondisi ideal homogeneous pada lapisan data dan protokol. Ini kondisi
+            ideal, tidak mensyaratkan semua aspek perusahaan identik.
+          </p>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: isi tuple \(e_i\)</span><br />
+          <strong>"Adi Dan Putri Tukar Gula"</strong><br />
+          Agents, Data, Protocol, Technology, Governance.
+        </div>
+
+        <h3>Mekanisme koordinasi (manufaktur butuh bahan baku)</h3>
+        <div class="flow">
+          Inventory Agent (stok di bawah minimum) → Planning Agent (hitung
+          kebutuhan) → Procurement Agent (minta penawaran) → Supplier Agents
+          (harga, kapasitas, waktu kirim, format sama) → Negotiation Agent
+          (bandingkan) → Decision Agent (pilih sesuai anggaran dan kebijakan) →
+          ERP Agent (catat PO setelah otorisasi)
+        </div>
+        <p>
+          Kelebihan: interoperabilitas relatif mudah, data konsisten,
+          koordinasi sederhana. Risiko: tergantung pada satu standar dan rawan
+          <b>common-mode failure</b> (gagal bersamaan).
+        </p>
+
+        <h3>10.2 Heterogeneous Enterprise Ecosystem</h3>
+        <p>
+          Perusahaan berbeda di platform cloud, aplikasi, database, protokol,
+          model AI, proses bisnis, dan kebijakan keamanan. Contoh slide:
+          manufaktur pakai SAP di Azure, supplier Oracle di AWS, distributor
+          aplikasi Python di Google Cloud, logistik sistem legacy di private
+          data center.
+        </p>
+        <div class="tbl">
+          <table>
+            <tr><th>Dimensi</th><th>Perbedaan</th><th>Solusi Agentic AI</th></tr>
+            <tr><td>Platform</td><td>AWS, Azure, GCP, on-premises</td><td>Multi-cloud orchestration</td></tr>
+            <tr><td>Database</td><td>SQL Server, PostgreSQL, MongoDB</td><td>Data connectors dan schema mapping</td></tr>
+            <tr><td>Semantic</td><td>Kode produk, mata uang, satuan beda</td><td>Ontology alignment dan semantic reasoning</td></tr>
+            <tr><td>Protocol</td><td>REST, SOAP, MQTT, gRPC</td><td>Protocol adapters dan API gateway</td></tr>
+            <tr><td>AI models</td><td>LLM, ML, RL, rule-based</td><td>Model routing dan agent collaboration</td></tr>
+            <tr><td>Governance</td><td>Hak akses, privasi, regulasi beda</td><td>Policy enforcement dan federated governance</td></tr>
+          </table>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 6 dimensi heterogeneity</span
+          ><br />
+          <strong>"Pak Dosen Suka Pisang Agak Gosong"</strong><br />
+          Platform, Database, Semantic, Protocol, AI models, Governance.
+        </div>
+        <div class="eq">
+          \[ D_i \neq D_j,\; i \neq j \qquad \phi_{ij} : D_i \to D_j \]
+          <p class="eq-note">Skema berbeda, jadi perlu fungsi transformasi antar pasangan perusahaan.</p>
+          \[ w_{\text{kg}} = 0.45359237\, w_{\text{lb}} \]
+          <p class="eq-note">Contoh: supplier simpan berat dalam pound, manufaktur dalam kilogram.</p>
+          \[ \phi_i : D_i \to D^{*} \]
+          <p class="eq-note">
+            \(D^{*}\) model data kanonik yang disepakati. Tiap perusahaan cukup
+            punya satu pemetaan ke \(D^{*}\), tidak perlu memetakan ke semua
+            pasangan.
+          </p>
+        </div>
+        <p>
+          Transformasi format saja tidak cukup. Agen harus memastikan identitas
+          produk, satuan, waktu, harga, mata uang, dan makna atribut tetap
+          benar. Inilah <b>semantic interoperability</b>: semua sistem
+          memahami informasi dengan makna bisnis yang konsisten. Contoh jebakan:
+          <code>available_stock</code> di satu perusahaan berarti stok fisik di
+          gudang, sedangkan <code>inventory_available</code> di perusahaan lain
+          berarti stok setelah dikurangi reservasi. Kalau dianggap sama, agen
+          bisa salah memutuskan pembelian.
+        </p>
+        <p>
+          Solusinya kombinasi: <b>schema registry, ontology, semantic
+          validation, API adapters, event-driven communication, dan human
+          approval</b> untuk keputusan berisiko tinggi.
+        </p>
+
+        <h3>10.5 Perbandingan homogeneous vs heterogeneous</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Aspek</th><th>Homogeneous</th><th>Heterogeneous</th></tr>
+            <tr><td>Platform</td><td>Relatif seragam</td><td>Beragam platform</td></tr>
+            <tr><td>Model data</td><td>Skema bersama</td><td>Butuh pemetaan</td></tr>
+            <tr><td>Komunikasi</td><td>Protokol relatif konsisten</td><td>Adapters dan interoperabilitas</td></tr>
+            <tr><td>Agent orchestration</td><td>Lebih sederhana</td><td>Lebih kompleks</td></tr>
+            <tr><td>Integrasi</td><td>Biasanya lebih mudah</td><td>Integrasi lintas sistem</td></tr>
+            <tr><td>Fleksibilitas teknologi</td><td>Terbatas pada standar bersama</td><td>Lebih tinggi</td></tr>
+            <tr><td>Vendor dependency</td><td>Berpotensi terkonsentrasi</td><td>Tersebar, integrasi lebih rumit</td></tr>
+            <tr><td>Adaptive planning</td><td>Fokus koordinasi operasi</td><td>Koordinasi dan adaptasi lintas platform</td></tr>
+            <tr><td>Tantangan utama</td><td>Standardisasi, ketergantungan bersama</td><td>Semantic mismatch, keamanan, governance</td></tr>
+          </table>
+        </div>
+        <p>
+          Keduanya bisa hadir bersamaan: satu ekosistem bisa homogeneous di
+          standar komunikasi tapi heterogeneous di infrastruktur cloud dan model
+          AI.
+        </p>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Definisi homogeneous dan heterogeneous, plus kenapa cloud yang sama belum tentu homogeneous.</li>
+            <li>Tuple \(e_i = (A_i, D_i, P_i, T_i, G_i)\) dan arti tiap huruf.</li>
+            <li>\(\phi_{ij}\) vs \(\phi_i : D_i \to D^*\), dan alasan model kanonik dipakai.</li>
+            <li>Semantic interoperability dengan contoh available_stock vs inventory_available.</li>
+            <li>Tabel 6 dimensi heterogeneity beserta solusinya.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="b10adapt">
+        <div class="bab-head">
+          <span class="bab-no">10.3</span>
+          <h2>Adaptive agentic AI untuk planning dan keputusan</h2>
+        </div>
+        <p class="lead">
+          Sistem adaptif memantau perubahan, menalar, memperbarui rencana,
+          berkoordinasi, lalu menyesuaikan tindakan. Workflow automation
+          menjalankan urutan instruksi yang relatif tetap. Adaptive agentic
+          system mengevaluasi ulang rencana ketika permintaan, kapasitas, harga,
+          pasar, atau layanan cloud berubah.
+        </p>
+        <div class="flow">
+          Perception → Reasoning → Planning → Decision → Action → Monitoring →
+          Feedback → Adaptasi (kembali ke Perception)
+        </div>
+
+        <h3>8 komponen kecerdasan adaptif</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Agen</th><th>Tugas</th><th>Contoh enterprise</th></tr>
+            <tr><td>Perception</td><td>Mengumpulkan kondisi lingkungan</td><td>Baca stok, pesanan, status kirim</td></tr>
+            <tr><td>Reasoning</td><td>Menafsirkan kondisi dan sebab-akibat</td><td>Cari penyebab produksi telat</td></tr>
+            <tr><td>Prediction</td><td>Memperkirakan kondisi masa depan</td><td>Ramal permintaan</td></tr>
+            <tr><td>Planning</td><td>Susun urutan tindakan dan alokasi sumber daya</td><td>Rencana pembelian</td></tr>
+            <tr><td>Negotiation</td><td>Tukar penawaran berdasarkan kebijakan</td><td>Negosiasi harga supplier</td></tr>
+            <tr><td>Decision</td><td>Evaluasi alternatif, pilih tindakan yang diizinkan</td><td>Pilih kombinasi supplier</td></tr>
+            <tr><td>Execution</td><td>Jalankan aksi lewat API atau aplikasi</td><td>Buat draft purchase order</td></tr>
+            <tr><td>Monitoring</td><td>Ukur hasil, deteksi penyimpangan</td><td>Deteksi kiriman terlambat</td></tr>
+          </table>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 8 agen adaptif berurutan</span
+          ><br />
+          <strong>"Pak Rudi Pergi Pulang Naik Delman, Eh Macet"</strong><br />
+          Perception, Reasoning, Prediction, Planning, Negotiation, Decision,
+          Execution, Monitoring.
+        </div>
+
+        <h3>Model MDP</h3>
+        <div class="eq">
+          \[ M = (S, A, P, R, \gamma), \qquad 0 \le \gamma \lt 1 \]
+          <p class="eq-note">
+            \(S\) state (stok, harga, kapasitas), \(A\) tindakan agen,
+            \(P(s' \mid s, a)\) peluang transisi, \(R(s, a, s')\) reward,
+            \(\gamma\) discount factor.
+          </p>
+          \[ \pi^{*} = \arg\max_{\pi}\; \mathbb{E}_{\pi}\!\left[\sum_{t=0}^{T} \gamma^{t} r_t\right] \]
+          \[ \begin{aligned} R_t = \;&\alpha\,\text{Profit}_t - \beta\,\text{Cost}_t \\ &- \delta\,\text{Delay}_t - \lambda\,\text{Risk}_t \end{aligned} \]
+          <p class="eq-note">
+            Koefisien \(\alpha, \beta, \delta, \lambda\) harus dinormalisasi
+            atau dikalibrasi supaya besaran yang satuannya beda bisa dibandingkan.
+          </p>
+        </div>
+
+        <h3>Contoh keputusan: pilih supplier untuk 1.000 unit</h3>
+        <div class="eq">
+          \[ J_i = p_i + 2.000\, d_i + 50.000\, r_i \]
+          <p class="eq-note">
+            \(p_i\) harga per unit, \(d_i\) hari kirim, \(r_i\) peluang gagal.
+            Koefisien penalti asumsi simulasi, tidak berlaku universal.
+          </p>
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Supplier</th><th>Harga/unit</th><th>Kirim</th><th>Risiko</th><th>Skor \(J_i\)</th></tr>
+            <tr><td>S1</td><td>Rp50.000</td><td>5 hari</td><td>4%</td><td>50.000 + 10.000 + 2.000 = Rp62.000</td></tr>
+            <tr><td>S2</td><td>Rp52.000</td><td>2 hari</td><td>1%</td><td><b>52.000 + 4.000 + 500 = Rp56.500</b></td></tr>
+            <tr><td>S3</td><td>Rp48.000</td><td>8 hari</td><td>8%</td><td>48.000 + 16.000 + 4.000 = Rp68.000</td></tr>
+          </table>
+        </div>
+        <p>
+          S2 dipilih walau harganya paling mahal, karena kirimnya cepat dan
+          risikonya kecil. Kalau kapasitas S2 turun jadi 600 unit, Planning
+          Agent melakukan <b>replanning</b>: bagi pesanan ke supplier lain atau
+          negosiasi ulang jadwal.
+        </p>
+
+        <h3>F. Multi-cloud agentic AI</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Cloud</th><th>Layanan yang disebut</th></tr>
+            <tr><td>Microsoft Azure</td><td>Azure AI Foundry, Azure Functions, identity management, layanan data</td></tr>
+            <tr><td>AWS</td><td>Amazon Bedrock, Lambda, event services, database cloud untuk agent orchestration</td></tr>
+            <tr><td>Google Cloud</td><td>Vertex AI, BigQuery, Cloud Run, analitik data</td></tr>
+            <tr><td>Private / on-prem</td><td>ERP legacy, database internal, local agents, kendali data sensitif</td></tr>
+          </table>
+        </div>
+        <p>
+          Beda cloud memunculkan masalah identitas pengguna, otorisasi, lokasi
+          data, format pesan, biaya, latensi, dan ketersediaan layanan. Tujuh
+          lapisan yang dibutuhkan:
+        </p>
+        <ol>
+          <li><b>Agent Discovery</b>: menemukan agen dan kemampuannya.</li>
+          <li><b>Agent Communication</b>: pesan antaragen lewat kontrak komunikasi yang disepakati.</li>
+          <li><b>Tool Connectivity</b>: API, function calling, atau MCP untuk tools dan data yang diizinkan.</li>
+          <li><b>Semantic Integration</b>: pemetaan makna data antarperusahaan.</li>
+          <li><b>Orchestration</b>: urutan, dependensi, koordinasi tugas.</li>
+          <li><b>Governance</b>: kontrol akses, audit, batas kewenangan, persetujuan manusia.</li>
+          <li><b>Adaptive Execution</b>: pilih ulang layanan atau rencana saat ada perubahan.</li>
+        </ol>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 7 lapisan multi-cloud</span
+          ><br />
+          <strong>"Dika Cari Teh Sama Om Gilang Aja"</strong><br />
+          Discovery, Communication, Tool connectivity, Semantic integration,
+          Orchestration, Governance, Adaptive execution.
+        </div>
+        <p>
+          Catatan penting dari slide: <b>MCP</b> menghubungkan agen dengan tools
+          dan sumber konteks. MCP tidak menggantikan komunikasi antaragen.
+          Protokol agent-to-agent (A2A), API, dan event messaging tetap
+          diperlukan. Di arsitektur multi-cloud, tiap perusahaan tetap memegang
+          kendali atas data, identitas, dan kewenangan eksekusinya.
+        </p>
+
+        <h3>H. Keputusan multi-agen lintas perusahaan</h3>
+        <div class="eq">
+          \[ \max_{\mathbf a}\; \sum_{i=1}^{n} w_i\, U_i(\mathbf a) \]
+          \[ \text{s.t.}\quad g_k(\mathbf a) \le 0,\quad k = 1, \dots, K \]
+          <p class="eq-note">
+            \(U_i\) utilitas perusahaan \(i\), \(w_i\) bobot yang disepakati,
+            \(g_k\) batasan biaya, kapasitas, keamanan, atau regulasi.
+          </p>
+        </div>
+        <p>
+          Kepentingan antarperusahaan bisa bertentangan, jadi utilitas bersama
+          ini tidak selalu bisa langsung dioptimalkan. Tetap perlu negosiasi,
+          kontrak, dan mekanisme tata kelola.
+        </p>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Beda workflow automation dan adaptive agentic system.</li>
+            <li>MDP lengkap, rumus \(\pi^*\), dan reward \(R_t\) dengan 4 koefisien.</li>
+            <li>Hitung \(J_i\) tiga supplier dan alasan S2 menang.</li>
+            <li>7 lapisan multi-cloud, dan posisi MCP vs A2A.</li>
+            <li>Kenapa \(\max \sum w_i U_i\) tidak cukup tanpa negosiasi dan governance.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="b10kasus">
+        <div class="bab-head">
+          <span class="bab-no">10.4</span>
+          <h2>Empat studi kasus multi-enterprise</h2>
+        </div>
+        <p class="lead">
+          Dua kasus homogeneous (H1, H2) dan dua heterogeneous (HE1, HE2). HE2
+          adalah Cross-Bank yang dibahas di bagian lab. Semuanya skenario
+          simulasi untuk belajar, tidak mengklaim perusahaan tertentu sudah
+          memakai arsitektur ini.
+        </p>
+
+        <h3>H1. Automotive Manufacturing Consortium</h3>
+        <p>
+          Lima perusahaan (ERP, model data, protokol agen distandarkan
+          konsorsium): \(E_H = \{M, S_1, S_2, S_3, L\}\), yaitu manufaktur utama,
+          tiga pemasok, dan logistik. Masalahnya: ERP sudah seragam, tapi
+          keputusan pembelian dan produksi masih jalan sendiri-sendiri. Tiap
+          perusahaan menjalankan Inventory, Production, Negotiation, dan
+          Decision Agent. Saat permintaan naik 20%, sistem menghitung ulang
+          kebutuhan material, cek kapasitas, dan alokasi ulang.
+        </p>
+        <div class="eq">
+          \[ \min \sum_{i=1}^{3} c_i x_i \]
+          \[ \text{s.t.}\quad \sum_{i=1}^{3} x_i \ge D,\quad 0 \le x_i \le C_i \]
+          <p class="eq-note">\(x_i\) jumlah dari supplier \(i\), \(c_i\) biaya per unit, \(D\) permintaan, \(C_i\) kapasitas.</p>
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Supplier</th><th>Kapasitas</th><th>Biaya/unit</th><th>Dibeli (D = 1.200)</th></tr>
+            <tr><td>S1</td><td>500</td><td>Rp100.000</td><td>500 → Rp50 juta</td></tr>
+            <tr><td>S2</td><td>400</td><td>Rp105.000</td><td>400 → Rp42 juta</td></tr>
+            <tr><td>S3</td><td>600</td><td>Rp110.000</td><td>300 → Rp33 juta</td></tr>
+          </table>
+        </div>
+        <p>
+          Isi dari yang termurah sampai kebutuhan terpenuhi. Total
+          <b>Rp125.000.000</b>, belum termasuk transportasi, risiko, dan
+          keterlambatan. KPI: total procurement cost, supplier fulfillment rate,
+          production downtime, order lead time.
+        </p>
+
+        <h3>H2. Retail Franchise and Distribution Network</h3>
+        <p>
+          Satu distributor dan lima toko waralaba dengan POS, ERP, dan kontrak
+          data bersama. Masalah: ada toko kehabisan stok, toko lain kelebihan,
+          dan perencanaan masih pakai laporan historis tanpa memperhitungkan
+          promosi. Agen: Demand Forecasting, Inventory, Allocation, Logistics.
+        </p>
+        <div class="eq">
+          \[ q_i = \max\!\left(0,\; \hat D_i + SS_i - I_i\right) \]
+          <p class="eq-note">\(q_i\) kebutuhan replenishment, \(\hat D_i\) prediksi permintaan, \(SS_i\) safety stock, \(I_i\) stok tersedia.</p>
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Toko</th><th>Prediksi</th><th>Safety</th><th>Stok</th><th>\(q_i\)</th></tr>
+            <tr><td>R1</td><td>200</td><td>30</td><td>100</td><td>130</td></tr>
+            <tr><td>R2</td><td>150</td><td>20</td><td>120</td><td>50</td></tr>
+            <tr><td>R3</td><td>300</td><td>40</td><td>180</td><td>160</td></tr>
+          </table>
+        </div>
+        <p>
+          Total <b>340 unit</b>. Kalau kapasitas distribusi cuma 300, Allocation
+          Agent memprioritaskan berdasarkan risiko stockout, margin, dan
+          komitmen layanan. Saat promosi menaikkan permintaan R3, forecast
+          diperbarui sebelum jadwal kirim berikutnya. KPI: stockout rate,
+          inventory turnover, forecast accuracy, distribution cost.
+        </p>
+
+        <h3>HE1. Global Supply Chain Multi-Cloud Ecosystem</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Enterprise</th><th>Teknologi</th><th>Agen utama</th></tr>
+            <tr><td>Manufacturer</td><td>Azure + SAP</td><td>Production Agent</td></tr>
+            <tr><td>Supplier</td><td>AWS + Oracle</td><td>Procurement Agent</td></tr>
+            <tr><td>Distributor</td><td>Google Cloud + PostgreSQL</td><td>Demand Agent</td></tr>
+            <tr><td>Logistics</td><td>Private cloud + legacy API</td><td>Routing Agent</td></tr>
+          </table>
+        </div>
+        <p>
+          Masalah: kiriman komponen terlambat karena gangguan pelabuhan, data
+          tersebar di empat sistem yang strukturnya beda. Solusi: Integration
+          Agent menerjemahkan data, Reasoning Agent menilai dampak, Negotiation
+          Agent minta alternatif, Planning Agent memilih rencana pemulihan.
+        </p>
+        <div class="eq">
+          \[ \min_{r \in \mathcal R} \left(C_r + \lambda T_r + \mu P_r\right) \]
+          <p class="eq-note">\(\lambda\) = Rp2 juta per hari, \(\mu\) = Rp10 juta per unit peluang risiko.</p>
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Rute</th><th>Biaya</th><th>Waktu</th><th>Risiko</th><th>Skor</th></tr>
+            <tr><td>A</td><td>Rp20 jt</td><td>8 hari</td><td>10%</td><td>20 + 16 + 1 = Rp37 jt</td></tr>
+            <tr><td>B</td><td>Rp25 jt</td><td>5 hari</td><td>5%</td><td><b>25 + 10 + 0,5 = Rp35,5 jt</b></td></tr>
+            <tr><td>C</td><td>Rp18 jt</td><td>12 hari</td><td>15%</td><td>18 + 24 + 1,5 = Rp43,5 jt</td></tr>
+          </table>
+        </div>
+        <p>
+          Rute B dipilih. Kalau B ikut terganggu, optimasi dijalankan ulang
+          dengan data terbaru. Agen <b>tidak boleh</b> mengubah kontrak
+          pengiriman yang sudah disetujui tanpa kewenangan. KPI: on-time
+          delivery, total landed cost, recovery time, interoperability success
+          rate.
+        </p>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Formulasi LP H1 dan hasil 500/400/300 = Rp125 juta.</li>
+            <li>Rumus replenishment \(q_i\) dan total 340 unit, lalu apa yang terjadi kalau kapasitas 300.</li>
+            <li>Skor rute HE1 dan kenapa B menang walau biayanya paling mahal kedua.</li>
+            <li>KPI tiap studi kasus.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="b10bank">
+        <div class="bab-head">
+          <span class="bab-no">10.6</span>
+          <h2>Lab: Cross-Bank Financial and Payment Ecosystem</h2>
+        </div>
+        <p class="lead">
+          Contoh heterogeneous (HE2) yang diberikan lengkap dengan kode Python.
+          Merchant memilih penyedia pembayaran terbaik di antara tiga bank dan
+          satu PSP, sambil memeriksa risiko dan kepatuhan.
+        </p>
+
+        <h3>Lima perusahaan dan satu pusat kontrol</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Entitas</th><th>Infrastruktur (konseptual)</th><th>Peran</th><th>Port</th></tr>
+            <tr><td>Bank A, Nusantara</td><td>Azure</td><td>Pembayaran, treasury, settlement, audit</td><td>8101</td></tr>
+            <tr><td>Bank B, Mandiri Digital</td><td>AWS</td><td>Pembayaran berbiaya rendah</td><td>8102</td></tr>
+            <tr><td>Bank C, Sentosa</td><td>On-premises (legacy)</td><td>Bank alternatif, fallback</td><td>8103</td></tr>
+            <tr><td>PSP C, PayLink</td><td>Google Cloud</td><td>Payment gateway</td><td>8104</td></tr>
+            <tr><td>Merchant M, BelanjaHub</td><td>Private cloud</td><td>Checkout dan pengambil keputusan</td><td>8105</td></tr>
+            <tr><td>Global Control Center</td><td>Streamlit</td><td>Monitoring ekosistem</td><td>8501</td></tr>
+          </table>
+        </div>
+        <p>
+          Teknologi: Python, FastAPI (server tiap perusahaan), Streamlit
+          (dashboard global). Cloud di tabel hanya representasi arsitektur;
+          semua jalan di localhost dengan port berbeda. Tiap perusahaan punya
+          UI, server, dataset, dan audit log sendiri. Merchant bicara ke bank dan
+          PSP lewat HTTP API.
+        </p>
+
+        <h3>Agen dan modelnya</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Agen</th><th>Model / algoritma</th></tr>
+            <tr><td>Risk Agent</td><td>Isolation Forest (80 trees, contamination 0,08) + risk scoring berbasis aturan</td></tr>
+            <tr><td>Compliance Agent</td><td>Policy-based rule engine (ALLOW / HOLD)</td></tr>
+            <tr><td>Payment Routing Agent</td><td>Constrained multi-criteria optimization</td></tr>
+            <tr><td>Decision Agent</td><td>Pilih rute skor minimum yang lolos syarat (guarded argmin)</td></tr>
+            <tr><td>Settlement Agent</td><td>Simulated ledger reconciliation</td></tr>
+            <tr><td>Monitoring Agent</td><td>Event monitoring, deteksi gangguan</td></tr>
+          </table>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: urutan agen Cross-Bank</span
+          ><br />
+          <strong>"Rina Cari Rute Dulu Sebelum Mudik"</strong><br />
+          Risk, Compliance, Routing, Decision, Settlement, Monitoring.
+        </div>
+
+        <h3>Alur checkout</h3>
+        <div class="flow">
+          Order masuk → Risk Agent (Isolation Forest + aturan) → Compliance Agent
+          (ALLOW / HOLD) → minta quote ke 4 penyedia → Routing Agent (filter
+          syarat, hitung skor) → Decision Agent (hanya jalan kalau ALLOW) →
+          Settlement (gross, fee, net) → audit event
+        </div>
+
+        <h3>Rumus routing</h3>
+        <div class="eq">
+          \[ r^{*} = \arg\min_{r \in R_{\text{valid}}} J(r) \]
+          \[ J(r) = C_r + \alpha L_r + \beta\,(1 - p_r) \]
+          <p class="eq-note">
+            \(C_r\) fee (Rp), \(L_r\) latency (detik), \(p_r\) success rate.
+            Default \(\alpha = 2.000\) Rp/detik, \(\beta = 250.000\) Rp per unit
+            peluang gagal, \(p_{\min} = 0.99\).
+          </p>
+          \[ \begin{aligned} R_{\text{valid}} = \{ r :\; &\text{available} \\ &\wedge \text{capacity\_ok} \\ &\wedge p_r \ge p_{\min} \} \end{aligned} \]
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Penyedia</th><th>Fee</th><th>Success</th><th>Latency</th><th>Kapasitas</th><th>Skor</th><th>Status</th></tr>
+            <tr><td>Bank A</td><td>15.000</td><td>99,0%</td><td>3,0 s</td><td>Rp80 jt</td><td>23.500</td><td>Eligible</td></tr>
+            <tr><td>Bank B</td><td>12.000</td><td>97,0%</td><td>2,0 s</td><td>Rp100 jt</td><td>23.500</td><td>Tidak eligible</td></tr>
+            <tr><td>Bank C</td><td>17.000</td><td>99,2%</td><td>2,4 s</td><td>Rp60 jt</td><td>23.800</td><td>Eligible</td></tr>
+            <tr><td>PSP C</td><td>18.000</td><td>99,5%</td><td>1,0 s</td><td>Rp90 jt</td><td><b>21.250</b></td><td><b>Terpilih</b></td></tr>
+          </table>
+        </div>
+        <p>
+          Bank B gugur karena 0,97 &lt; 0,99. Dokumen spesifikasi menyebut ini
+          contoh <b>constraint reasoning</b> yang memang disengaja. Kalau PSP down, kandidat
+          tinggal A (23.500) dan C (23.800), jadi Bank A dipilih. Kalau A dan
+          PSP sama-sama down, Bank C jadi fallback. Transaksi di atas Rp60 juta
+          membuat Bank C tidak eligible karena kapasitas. Kalau Compliance
+          HOLD, tidak ada routing sama sekali walau penyedia tersedia.
+        </p>
+        <p>
+          Settlement transaksi Rp10 juta lewat PSP: gross Rp10.000.000, fee
+          Rp18.000, <b>net Rp9.982.000</b>. Status SIMULATED_SETTLED hanya
+          catatan perhitungan, tidak ada uang yang berpindah.
+        </p>
+
+        <h3>Risk score dan aturan kepatuhan</h3>
+        <div class="eq">
+          \[ \begin{aligned} \text{Risk}(x) = \min\big(1,\; &0.06 + 0.27\, I_A \\ &+ 0.14\, I_{\text{amount} \gt 20\text{jt}} \\ &+ 0.12\, I_{\text{hour} \le 4} \\ &+ 0.17\, I_{\text{velocity} \ge 7} \\ &+ 0.14\, I_{\text{newDevice}} \\ &+ 0.12\, I_{\text{crossBorder}}\big) \end{aligned} \]
+          <p class="eq-note">
+            \(I_A = 1\) kalau Isolation Forest memprediksi anomali (output -1).
+            REVIEW kalau Risk \(\ge 0.55\), selain itu PASS. Skor ini heuristik,
+            tidak sama dengan peluang fraud yang terkalibrasi.
+          </p>
+        </div>
+        <p>
+          Compliance ALLOW hanya kalau semua terpenuhi: mata uang IDR, KYC
+          terverifikasi, tidak kena sanksi, \(0 \lt \text{amount} \le\) Rp100
+          juta, dan risk score \(\lt 0.55\). Selain itu HOLD dengan daftar
+          alasan.
+        </p>
+
+        <h3>Data contoh dan keputusan</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Tx</th><th>Amount</th><th>Risk</th><th>Keputusan</th><th>Status</th></tr>
+            <tr><td>TX001</td><td>Rp10 jt</td><td>0,12</td><td>Route to PSP</td><td>Approved (simulasi)</td></tr>
+            <tr><td>TX002</td><td>Rp25 jt</td><td>0,82</td><td>Hold for review</td><td>Pending</td></tr>
+            <tr><td>TX003</td><td>Rp5 jt</td><td>0,08</td><td>Route to Bank A</td><td>Approved (simulasi)</td></tr>
+          </table>
+        </div>
+
+        <h3>Batasan prototipe (sering ditanya)</h3>
+        <ul>
+          <li>Simulator akademik, tidak memproses transaksi finansial nyata.</li>
+          <li>Azure, AWS, GCP, on-prem baru representasi; belum di-deploy ke cloud.</li>
+          <li>Peran pengguna sudah dispesifikasikan, tapi login dan role-based access belum ada.</li>
+          <li>Hanya Risk Agent yang memakai ML (Isolation Forest). Routing, compliance, settlement, monitoring masih deterministik.</li>
+          <li>Negosiasi multi-bank yang benar-benar otonom belum diimplementasikan.</li>
+          <li>Hasil uji: 5 endpoint FastAPI bisa diakses, 5 unit test lulus.</li>
+        </ul>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Rumus \(J(r)\), syarat \(R_{\text{valid}}\), dan hitung skor empat penyedia.</li>
+            <li>Kenapa Bank B paling murah tapi tidak eligible.</li>
+            <li>Skenario gangguan: PSP down, A dan PSP down, amount di atas Rp60 juta, compliance HOLD.</li>
+            <li>Beda tugas Risk, Compliance, Routing, Decision, dan Monitoring Agent.</li>
+            <li>Batasan prototipe dan bagian mana yang sungguh pakai ML.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="b10proyek">
+        <div class="bab-head">
+          <span class="bab-no">10.7</span>
+          <h2>Proyek heterogeneous dan pertanyaan diskusi</h2>
+        </div>
+        <p class="lead">
+          Tugas akhir: tiap tim memilih satu studi kasus dengan minimal empat
+          perusahaan berbeda yang agennya saling berkomunikasi. Sistem harus
+          menunjukkan beda <b>local enterprise intelligence</b> (kecerdasan
+          tiap perusahaan) dan <b>global ecosystem intelligence</b> (kecerdasan
+          kolaboratif tingkat ekosistem).
+        </p>
+
+        <h3>Model tiap perusahaan di proyek</h3>
+        <div class="eq">
+          \[ E_i = (U_i, M_i, D_i, A_i, P_i, G_i) \]
+          <p class="eq-note">
+            \(U_i\) pengguna dan peran, \(M_i\) modul aplikasi, \(D_i\) dataset
+            lokal, \(A_i\) AI agents, \(P_i\) protokol/API, \(G_i\) kebijakan
+            tata kelola. Perhatikan beda dengan \(e_i\) di 10.1 yang memakai
+            \(T_i\) dan tidak punya \(U_i, M_i\).
+          </p>
+          \[ \begin{aligned} \min_{x \in \mathcal F} J(x) = \;&\alpha\, C(x) + \beta\, T(x) \\ &+ \gamma\, R(x) - \delta\, Q(x) \end{aligned} \]
+          <p class="eq-note">
+            Tujuan global: \(C\) biaya, \(T\) waktu, \(R\) risiko, \(Q\) kualitas
+            layanan, \(\mathcal F\) himpunan keputusan yang memenuhi semua
+            batasan bisnis dan governance.
+          </p>
+          \[ U_i = \text{Revenue}_i - \text{Cost}_i - \text{RiskPenalty}_i \]
+          <p class="eq-note">
+            Utilitas lokal menjaga otonomi tiap perusahaan. Keputusan harus
+            layak dan bisa diterima semua pihak, tidak boleh menguntungkan satu
+            perusahaan dengan merugikan yang lain.
+          </p>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: tuple proyek \(E_i\)</span
+          ><br />
+          <strong>"Udin Makan Durian Antar Pak Guru"</strong><br />
+          Users, Modules, Dataset, Agents, Protocol, Governance.
+        </div>
+
+        <h3>Syarat arsitektur semua proyek</h3>
+        <ul>
+          <li>Heterogeneous minimal di dua dimensi (model data, aplikasi, database, format API, cloud, atau kebijakan keputusan).</li>
+          <li>Dashboard UI/UX dan server API sendiri untuk tiap perusahaan, bisa dibuka di browser berbeda.</li>
+          <li>Tiap perusahaan punya database sendiri. Global Agentic Control Center hanya melihat data yang dibagikan lewat API sesuai izin.</li>
+          <li>Minimal satu model AI prediktif dan satu algoritma planning atau optimization, plus monitoring, reasoning, decision-making.</li>
+          <li>Simulasi kondisi normal, gangguan, negosiasi, adaptive replanning, dan evaluasi KPI.</li>
+          <li>Komunikasi antaragen boleh mengikuti konsep A2A; akses ke tools dan data lewat API atau MCP.</li>
+          <li>Kunci penilaian: ada keputusan yang <b>berubah secara terukur</b> saat lingkungan berubah. Itu pembeda simulasi adaptive agentic dari dashboard biasa.</li>
+        </ul>
+
+        <h3>Bobot penilaian</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Komponen</th><th>Bobot</th></tr>
+            <tr><td>Business problem dan enterprise specification</td><td>15%</td></tr>
+            <tr><td>Global dan local architectures</td><td>15%</td></tr>
+            <tr><td>UI/UX tiap perusahaan</td><td>15%</td></tr>
+            <tr><td>Model AI dan algoritma</td><td>20%</td></tr>
+            <tr><td>Dataset input-output</td><td>10%</td></tr>
+            <tr><td>Adaptive agentic simulation</td><td>15%</td></tr>
+            <tr><td>Testing dan dokumentasi</td><td>10%</td></tr>
+          </table>
+        </div>
+
+        <h3>Contoh pesan antaragen (kontrak JSON simulasi)</h3>
+        <div class="flow">
+          message_id, sender (enterprise_A.planning_agent), receiver
+          (enterprise_B.negotiation_agent), message_type REQUEST_PROPOSAL, task
+          resource_allocation, payload (resource, quantity 500, max_unit_price
+          105000, required_days 3), reply_required true
+        </div>
+        <p>Slide menegaskan ini kontrak buatan untuk simulasi, belum format pesan A2A standar yang lengkap.</p>
+
+        <h3>10 pilihan studi kasus</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>#</th><th>Studi kasus</th><th>Model AI kunci</th><th>Angka contoh</th><th>Standar acuan</th></tr>
+            <tr><td>1</td><td>Cross-Bank Payment</td><td>Isolation Forest, Logistic Regression, constrained optimization</td><td>TX002 risk 0,82 → hold</td><td>Open Banking UK, NIST AI RMF</td></tr>
+            <tr><td>2</td><td>Global Manufacturing &amp; Supply Chain</td><td>XGBoost, Linear Programming, Bayesian risk, shortest path</td><td>500×100rb + 500×105rb = Rp102,5 jt</td><td>GS1 EPCIS</td></tr>
+            <tr><td>3</td><td>Smart Healthcare &amp; Insurance</td><td>Queue forecasting, scheduling, classification</td><td>P003 → human review</td><td>HL7 FHIR</td></tr>
+            <tr><td>4</td><td>Smart Energy Trading</td><td>LSTM/XGBoost, LP + auction, Model Predictive Control</td><td>4.000 kWh → Rp4,4 jt</td><td>OpenADR</td></tr>
+            <tr><td>5</td><td>Tourism &amp; Travel</td><td>Dynamic pricing, delay prediction, recommender, VRP</td><td>Paket Rp2.450.000, pickup 11:30</td><td>IATA NDC</td></tr>
+            <tr><td>6</td><td>Smart Agriculture &amp; Food</td><td>Random Forest, CNN grading, XGBoost demand</td><td>Lot B+C 2.500 kg vs kapasitas 2.000</td><td>GS1 EPCIS, FAO 2019</td></tr>
+            <tr><td>7</td><td>Disaster Response &amp; Insurance</td><td>Remote sensing, graph optimization, CV</td><td>Kekurangan air 4.800 L</td><td>UNDRR, NIST AI RMF</td></tr>
+            <tr><td>8</td><td>University-Industry-Recruitment</td><td>Semantic matching, knowledge graph, Sentence-BERT</td><td>1.000 mahasiswa, 20 perusahaan</td><td>ESCO</td></tr>
+            <tr><td>9</td><td>Circular Manufacturing &amp; Waste</td><td>Waste forecasting, VRP, CNN, auction</td><td>Revenue Rp22 jt</td><td>Ellen MacArthur, GS1 EPCIS</td></tr>
+            <tr><td>10</td><td>Port, Cargo &amp; Customs</td><td>ETA prediction, Mixed-Integer Programming, document NLP</td><td>V001 telat 4 jam → realokasi dermaga</td><td>IATA ONE Record, IMO</td></tr>
+          </table>
+        </div>
+        <p>
+          Benang merah semua kasus soal batas kewenangan AI: di healthcare
+          diagnosis tetap di tangan tenaga medis, di bencana AI tidak menentukan
+          prioritas penyelamatan nyawa, di pelabuhan AI tidak bisa memberi
+          persetujuan bea cukai, dan di energi simulator tidak mengendalikan
+          jaringan listrik nyata.
+        </p>
+
+        <h3>10.7 Pertanyaan diskusi (latihan esai)</h3>
+        <details class="soal">
+          <summary>Mengapa perusahaan dengan platform cloud yang sama belum tentu membentuk homogeneous ecosystem?</summary>
+          <div class="ans">
+            Homogeneous diukur dari keseragaman di lapisan data, protokol,
+            proses, agen, atau governance. Dua perusahaan di AWS bisa punya
+            skema data, semantik atribut, protokol API, dan kebijakan akses yang
+            beda. Mereka hanya seragam di \(T_i\), sementara \(D_i\) dan
+            \(P_i\) tetap berbeda, jadi tetap butuh \(\phi_{ij}\) dan semantic
+            validation.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>Bagaimana Agentic AI menyelesaikan konflik supplier (maksimalkan margin) vs manufacturer (minimalkan biaya)?</summary>
+          <div class="ans">
+            Lewat Negotiation Agent yang bertukar penawaran sesuai kebijakan
+            masing-masing, lalu solusi dicari di ruang keputusan layak
+            \(\mathcal F\) dengan memperhitungkan utilitas lokal
+            \(U_i = \text{Revenue}_i - \text{Cost}_i - \text{RiskPenalty}_i\)
+            dan bobot yang disepakati \(\sum w_i U_i\). Kontrak dan governance
+            menjaga supaya tidak ada pihak yang dirugikan sepihak.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>Bagaimana proses bisnis tetap berjalan saat satu layanan cloud tidak tersedia?</summary>
+          <div class="ans">
+            Monitoring Agent mendeteksi gangguan, kandidat yang down dibuang dari
+            himpunan valid, lalu Planning/Routing Agent menjalankan optimasi
+            ulang (adaptive execution). Contoh Cross-Bank: PSP down → Bank A
+            dipilih; A dan PSP down → Bank C fallback.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>Kapan keputusan boleh otonom, kapan butuh persetujuan manusia?</summary>
+          <div class="ans">
+            Otonom untuk keputusan rutin yang berada dalam batas kewenangan,
+            memenuhi semua constraint, dan risikonya rendah (misal pilih rute
+            pembayaran skor terendah). Butuh manusia kalau risiko tinggi
+            (risk score \(\ge 0.55\), sanksi, KYC gagal), mengubah kontrak yang
+            sudah disetujui, atau menyangkut keselamatan dan regulasi (diagnosis,
+            prioritas penyelamatan, persetujuan bea cukai).
+          </div>
+        </details>
+        <details class="soal">
+          <summary>Bagaimana membuktikan adaptive agentic planning lebih baik dari perencanaan tradisional?</summary>
+          <div class="ans">
+            Bandingkan KPI pada skenario normal dan skenario gangguan: total
+            biaya, on-time delivery, recovery time, stockout rate,
+            interoperability success rate. Sistem adaptif harus menunjukkan
+            keputusan yang berubah secara terukur saat kondisi berubah dan hasil
+            KPI yang lebih baik dari rencana statis.
+          </div>
+        </details>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Beda local enterprise intelligence dan global ecosystem intelligence.</li>
+            <li>Tuple \(E_i = (U_i, M_i, D_i, A_i, P_i, G_i)\) dan fungsi tujuan global \(J(x)\).</li>
+            <li>Syarat minimal proyek heterogeneous (2 dimensi beda, server dan dashboard per perusahaan).</li>
+            <li>Lima pertanyaan diskusi 10.7, besar kemungkinan jadi soal esai.</li>
+          </ul>
+        </div>
+      </section>
+
       <!-- PETA CEPAT -->
-      <section class="bab" id="peta">
+      <section class="bab uts-only" id="peta">
         <div class="bab-head"><h2>Peta cepat 5 bab</h2></div>
         <p class="lead">
           Kalau cuma sempat baca satu bagian sebelum masuk ruang ujian, baca
@@ -1143,7 +2157,7 @@
       </section>
 
       <!-- BAB 1 -->
-      <section class="bab" id="bab1">
+      <section class="bab uts-only" id="bab1">
         <div class="bab-head">
           <span class="bab-no">I</span>
           <h2>Evolusi AI dan teknologi agentic</h2>
@@ -1619,7 +2633,7 @@
       </section>
 
       <!-- BAB 2 -->
-      <section class="bab" id="bab2">
+      <section class="bab uts-only" id="bab2">
         <div class="bab-head">
           <span class="bab-no">II</span>
           <h2>Fondasi intelligent agents</h2>
@@ -1966,7 +2980,7 @@
       </section>
 
       <!-- BAB 3 -->
-      <section class="bab" id="bab3">
+      <section class="bab uts-only" id="bab3">
         <div class="bab-head">
           <span class="bab-no">III</span>
           <h2>Sistem agen tunggal cerdas</h2>
@@ -2413,7 +3427,7 @@
       </section>
 
       <!-- BAB 4 -->
-      <section class="bab" id="bab4">
+      <section class="bab uts-only" id="bab4">
         <div class="bab-head">
           <span class="bab-no">IV</span>
           <h2>Intelligent multi-agent system</h2>
@@ -3026,7 +4040,7 @@
       </section>
 
       <!-- BAB 5 -->
-      <section class="bab" id="bab5">
+      <section class="bab uts-only" id="bab5">
         <div class="bab-head">
           <span class="bab-no">V</span>
           <h2>Intelligent mobile agent system</h2>
@@ -3324,7 +4338,7 @@
       </section>
 
       <!-- LEMBAR RUMUS -->
-      <section class="bab" id="kg">
+      <section class="bab uts-only" id="kg">
         <div class="bab-head"><h2>Knowledge graph materi</h2></div>
         <p class="lead">
           Peta hubungan antar konsep Bab I sampai V. Tiap garis adalah satu
@@ -3361,7 +4375,36 @@
           Close book berarti rumus harus di kepala. Tulis ulang tabel ini dua
           sampai tiga kali di kertas kosong.
         </p>
-        <div class="tbl">
+        <div class="tbl uas-only">
+          <table class="rumus">
+            <tr>
+              <th>Nama</th>
+              <th>Rumus</th>
+              <th>Bab</th>
+            </tr>
+            <tr><td>Ekosistem dan perusahaan</td><td>\(E = \{e_1, \dots, e_n\},\; e_i = (A_i, D_i, P_i, T_i, G_i)\)</td><td>10.1</td></tr>
+            <tr><td>Homogeneous ideal</td><td>\(D_1 = \dots = D_n,\; P_1 = \dots = P_n\)</td><td>10.1</td></tr>
+            <tr><td>Transformasi skema</td><td>\(D_i \neq D_j,\; \phi_{ij} : D_i \to D_j\)</td><td>10.2</td></tr>
+            <tr><td>Model kanonik</td><td>\(\phi_i : D_i \to D^{*}\)</td><td>10.2</td></tr>
+            <tr><td>Konversi satuan</td><td>\(w_{\text{kg}} = 0.45359237\, w_{\text{lb}}\)</td><td>10.2</td></tr>
+            <tr><td>MDP</td><td>\(M = (S, A, P, R, \gamma),\; 0 \le \gamma \lt 1\)</td><td>10.3</td></tr>
+            <tr><td>Policy optimal</td><td>\(\pi^{*} = \arg\max_{\pi} \mathbb{E}_{\pi}\big[\sum_{t=0}^{T} \gamma^{t} r_t\big]\)</td><td>10.3</td></tr>
+            <tr><td>Reward enterprise</td><td>\(R_t = \alpha \text{Profit}_t - \beta \text{Cost}_t - \delta \text{Delay}_t - \lambda \text{Risk}_t\)</td><td>10.3</td></tr>
+            <tr><td>Biaya efektif supplier</td><td>\(J_i = p_i + 2.000\, d_i + 50.000\, r_i\)</td><td>10.3</td></tr>
+            <tr><td>Utilitas bersama</td><td>\(\max_{\mathbf a} \sum_i w_i U_i(\mathbf a)\; \text{s.t.}\; g_k(\mathbf a) \le 0\)</td><td>10.3</td></tr>
+            <tr><td>Alokasi H1</td><td>\(\min \sum_i c_i x_i\; \text{s.t.}\; \sum_i x_i \ge D,\; 0 \le x_i \le C_i\)</td><td>10.4</td></tr>
+            <tr><td>Replenishment H2</td><td>\(q_i = \max(0,\; \hat D_i + SS_i - I_i)\)</td><td>10.4</td></tr>
+            <tr><td>Rute HE1</td><td>\(\min_{r} (C_r + \lambda T_r + \mu P_r)\)</td><td>10.4</td></tr>
+            <tr><td>Routing Cross-Bank</td><td>\(r^{*} = \arg\min_{r \in R_{\text{valid}}} C_r + \alpha L_r + \beta (1 - p_r)\)</td><td>10.6</td></tr>
+            <tr><td>Syarat valid</td><td>\(\text{available} \wedge \text{capacity\_ok} \wedge p_r \ge 0.99\)</td><td>10.6</td></tr>
+            <tr><td>Risk score</td><td>\(\min(1,\, 0.06 + 0.27 I_A + 0.14 I_{\gt 20\text{jt}} + 0.12 I_{h \le 4} + 0.17 I_{v \ge 7} + 0.14 I_{\text{dev}} + 0.12 I_{\text{cb}})\), REVIEW \(\ge 0.55\)</td><td>10.6</td></tr>
+            <tr><td>Settlement</td><td>\(\text{Net} = \text{Gross} - \text{Fee}\)</td><td>10.6</td></tr>
+            <tr><td>Perusahaan di proyek</td><td>\(E_i = (U_i, M_i, D_i, A_i, P_i, G_i)\)</td><td>10</td></tr>
+            <tr><td>Tujuan global</td><td>\(\min_{x \in \mathcal F} \alpha C(x) + \beta T(x) + \gamma R(x) - \delta Q(x)\)</td><td>10</td></tr>
+            <tr><td>Utilitas lokal</td><td>\(U_i = \text{Revenue}_i - \text{Cost}_i - \text{RiskPenalty}_i\)</td><td>10</td></tr>
+          </table>
+        </div>
+        <div class="tbl uts-only">
           <table class="rumus">
             <tr>
               <th>Nama</th>
@@ -3630,12 +4673,141 @@
       <!-- LATIHAN -->
       <section class="bab" id="latihan">
         <div class="bab-head"><h2>Latihan hitung</h2></div>
-        <p class="lead">
+        <p class="lead uts-only">
           Kerjakan dulu di kertas, baru buka jawabannya. Soal 1-8 pakai angka
           dari slide, soal 9-12 angka baru supaya kamu benar-benar paham
           caranya.
         </p>
 
+        <p class="lead uas-only">
+          Kerjakan dulu di kertas, baru buka jawabannya. Soal 1-10 pakai angka
+          dari materi Bab 10, soal 11-19 angka baru supaya caranya benar-benar
+          nempel.
+        </p>
+        <div class="uas-only">
+        <details class="soal">
+          <summary>1. Supplier untuk 1.000 unit: S1 (Rp50.000, 5 hari, 4%), S2 (Rp52.000, 2 hari, 1%), S3 (Rp48.000, 8 hari, 8%). Pakai \(J_i = p_i + 2.000 d_i + 50.000 r_i\). Siapa dipilih?</summary>
+          <div class="ans">
+            \[ \begin{aligned} J_1 &= 50.000 + 10.000 + 2.000 = 62.000 \\ J_2 &= 52.000 + 4.000 + 500 = \mathbf{56.500} \\ J_3 &= 48.000 + 16.000 + 4.000 = 68.000 \end{aligned} \]
+            Suku kedua \(2.000 \times d_i\), suku ketiga \(50.000 \times r_i\).
+            S2 dipilih karena skor biaya efektifnya terkecil.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>2. H1: permintaan 1.200 unit. S1 kapasitas 500 (Rp100.000), S2 400 (Rp105.000), S3 600 (Rp110.000). Alokasi dan total biaya?</summary>
+          <div class="ans">
+            Isi dari yang termurah: S1 500, S2 400, sisa 300 dari S3.
+            \[ \begin{aligned} C &= 500(100.000) + 400(105.000) \\ &\quad + 300(110.000) \\ &= 50 + 42 + 33 \text{ juta} \\ &= \mathbf{Rp125.000.000} \end{aligned} \]
+          </div>
+        </details>
+        <details class="soal">
+          <summary>3. H2: R1 (prediksi 200, safety 30, stok 100), R2 (150, 20, 120), R3 (300, 40, 180). Hitung \(q_i\) dan total.</summary>
+          <div class="ans">
+            \[ \begin{aligned} q_1 &= \max(0, 200 + 30 - 100) = 130 \\ q_2 &= \max(0, 150 + 20 - 120) = 50 \\ q_3 &= \max(0, 300 + 40 - 180) = 160 \\ \textstyle\sum q_i &= \mathbf{340} \end{aligned} \]
+            Kapasitas distribusi 300 tidak cukup, jadi Allocation Agent harus memprioritaskan.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>4. HE1: \(\lambda\) = Rp2 jt/hari, \(\mu\) = Rp10 jt. Rute A (20 jt, 8 hari, 10%), B (25 jt, 5 hari, 5%), C (18 jt, 12 hari, 15%). Rute terbaik?</summary>
+          <div class="ans">
+            \[ \begin{aligned} A &= 20 + 2(8) + 10(0.10) = 37 \\ B &= 25 + 2(5) + 10(0.05) = \mathbf{35.5} \\ C &= 18 + 2(12) + 10(0.15) = 43.5 \end{aligned} \]
+            (dalam juta rupiah). Rute B.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>5. Cross-Bank, \(\alpha = 2.000,\ \beta = 250.000,\ p_{\min} = 0.99\). Hitung skor Bank A, B, C, PSP dan tentukan pemenang.</summary>
+          <div class="ans">
+            \[ \begin{aligned} A &= 15.000 + 6.000 + 2.500 = 23.500 \\ B &= 12.000 + 4.000 + 7.500 = 23.500 \\ C &= 17.000 + 4.800 + 2.000 = 23.800 \\ \text{PSP} &= 18.000 + 2.000 + 1.250 = \mathbf{21.250} \end{aligned} \]
+            Suku kedua \(2.000 \times L\), suku ketiga \(250.000 \times (1 - p)\).
+            Bank B dibuang dulu (0,97 &lt; 0,99). Dari yang valid, PSP paling kecil.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>6. Transaksi Rp10 juta disettle lewat PSP C. Berapa net-nya?</summary>
+          <div class="ans">\(\text{Net} = 10.000.000 - 18.000 = \mathbf{Rp9.982.000}\), status SIMULATED_SETTLED.</div>
+        </details>
+        <details class="soal">
+          <summary>7. Kasus 02 manufaktur: butuh 1.000 unit, maksimal 4 hari. SteelOne 500 unit (Rp100.000, 3 hari), ComponentPro 700 (Rp105.000, 2 hari), alternatif 400 (Rp98.000, 6 hari). Biaya pembelian?</summary>
+          <div class="ans">
+            Supplier alternatif gugur karena 6 hari melewati batas 4 hari. Ambil
+            500 dari SteelOne, 500 dari ComponentPro.
+            \[ \begin{aligned} C &= 500(100.000) + 500(105.000) \\ &= \mathbf{Rp102.500.000} \end{aligned} \]
+          </div>
+        </details>
+        <details class="soal">
+          <summary>8. Kasus 04 energi: butuh 4.000 kWh. SolarGreen 1.500 kWh (Rp900), PowerGrid 2.000 (Rp1.300), BatteryFlex 1.000 (Rp1.100). Biaya minimum?</summary>
+          <div class="ans">
+            Urut termurah: Solar 1.500, Battery 1.000, sisa 1.500 dari Grid.
+            \[ \begin{aligned} C &= 1.500(900) + 1.000(1.100) \\ &\quad + 1.500(1.300) \\ &= \mathbf{Rp4.400.000} \end{aligned} \]
+          </div>
+        </details>
+        <details class="soal">
+          <summary>9. Kasus 07 bencana: Z01 (stok 500 L, butuh 2.000 L), Z02 (200, 3.000), Z03 (1.000, 1.500). Total kekurangan air?</summary>
+          <div class="ans">1.500 + 2.800 + 500 = <b>4.800 L</b>. Z02 aksesnya terputus, jadi dieskalasi ke petugas.</div>
+        </details>
+        <details class="soal">
+          <summary>10. Kasus 09 limbah: PET 2.000 kg (Rp5.000), aluminium 500 kg (Rp18.000), plastik campuran 1.500 kg (Rp2.000). Revenue kalau semua terjual?</summary>
+          <div class="ans">\(2.000(5.000) + 500(18.000) + 1.500(2.000) = 10 + 9 + 3 = \mathbf{Rp22 \text{ juta}}\).</div>
+        </details>
+        <details class="soal">
+          <summary>11. (Angka baru) H1 saat permintaan naik 20% dari 1.200. Alokasi dan biaya baru?</summary>
+          <div class="ans">
+            \(D = 1.2 \times 1.200 = 1.440\). Kapasitas total 1.500, masih cukup.
+            \[ \begin{aligned} C &= 500(100.000) + 400(105.000) \\ &\quad + 540(110.000) \\ &= 50 + 42 + 59.4 \text{ juta} \\ &= \mathbf{Rp151.400.000} \end{aligned} \]
+          </div>
+        </details>
+        <details class="soal">
+          <summary>12. (Angka baru) Soal 1, tapi kapasitas S2 turun jadi 600 unit. Rencana baru dan biayanya?</summary>
+          <div class="ans">
+            Replanning: S2 600 unit, sisa 400 ke skor terbaik berikutnya (S1, 62.000).
+            \[ \begin{aligned} \text{Beli} &= 600(52.000) + 400(50.000) \\ &= \mathbf{Rp51.200.000} \\ \text{Efektif} &= 600(56.500) + 400(62.000) \\ &= Rp58.700.000 \end{aligned} \]
+          </div>
+        </details>
+        <details class="soal">
+          <summary>13. (Angka baru) HE1 dengan \(\lambda\) turun jadi Rp1 jt/hari. Apakah pilihan rute berubah?</summary>
+          <div class="ans">
+            \[ \begin{aligned} A &= 20 + 8 + 1 = \mathbf{29} \\ B &= 25 + 5 + 0.5 = 30.5 \\ C &= 18 + 12 + 1.5 = 31.5 \end{aligned} \]
+            Berubah ke rute A. Pelajaran: pilihan sangat bergantung pada bobot penalti, makanya koefisien harus dikalibrasi.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>14. (Angka baru) Cross-Bank: PSP down dan \(p_{\min}\) diturunkan jadi 0,97. Siapa terpilih?</summary>
+          <div class="ans">
+            Valid: A (23.500), B (23.500, sekarang lolos), C (23.800). A dan B
+            seri. Di kode, kandidat diurutkan berdasarkan (skor, nama rute),
+            jadi <b>Bank A</b> menang karena "bank_a" lebih dulu dari "bank_b".
+          </div>
+        </details>
+        <details class="soal">
+          <summary>15. (Angka baru) Transaksi Rp25 juta, jam 02.00, velocity 3, device baru, domestik, Isolation Forest menandai anomali. Risk score dan keputusannya?</summary>
+          <div class="ans">
+            \[ \begin{aligned} \text{Risk} &= 0.06 + 0.27 + 0.14 + 0.12 \\ &\quad + 0 + 0.14 + 0 = \mathbf{0.73} \end{aligned} \]
+            \(0.73 \ge 0.55\) → REVIEW, Compliance HOLD, tidak ada routing dan
+            settlement. Kalau tanpa flag anomali: \(0.46\) → PASS.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>16. (Angka baru) Transaksi Rp70 juta saat PSP down, \(p_{\min} = 0.99\). Rute dan net settlement?</summary>
+          <div class="ans">
+            Bank B gugur (success 97%), Bank C gugur (kapasitas Rp60 juta), PSP
+            down. Tersisa <b>Bank A</b> (kapasitas Rp80 juta).
+            \(\text{Net} = 70.000.000 - 15.000 = \mathbf{Rp69.985.000}\).
+          </div>
+        </details>
+        <details class="soal">
+          <summary>17. (Angka baru) Reward tiga langkah \(r_0 = r_1 = r_2 = 10\), \(\gamma = 0.9\). Hitung return terdiskon.</summary>
+          <div class="ans">\(10 + 0.9(10) + 0.9^2(10) = 10 + 9 + 8.1 = \mathbf{27.1}\).</div>
+        </details>
+        <details class="soal">
+          <summary>18. (Angka baru) Supplier kirim 2.200 lb. Berapa kg di model kanonik?</summary>
+          <div class="ans">\(2.200 \times 0.45359237 \approx \mathbf{997.9 \text{ kg}}\).</div>
+        </details>
+        <details class="soal">
+          <summary>19. (Angka baru) H2: promosi menaikkan prediksi R3 dari 300 jadi 360. Kebutuhan baru R3 dan total?</summary>
+          <div class="ans">\(q_3 = 360 + 40 - 180 = 220\). Total \(130 + 50 + 220 = \mathbf{400}\) unit, makin jauh di atas kapasitas 300.</div>
+        </details>
+        </div>
+        <div class="uts-only">
         <details class="soal">
           <summary>
             1. Q-learning: \(Q = 2,\ \alpha = 0.2,\ r = 5,\ \gamma = 0.9,\
@@ -3783,6 +4955,7 @@
             = adil sempurna, 1/3 ≈ 0.33 = paling timpang).
           </div>
         </details>
+      </div>
       </section>
 
       <!-- FLASHCARD -->
@@ -3802,6 +4975,7 @@
               <option value="3">Bab 3</option>
               <option value="4">Bab 4</option>
               <option value="5">Bab 5</option>
+              <option value="10">Bab 10</option>
             </select>
             <label for="fcMode">Tampilkan</label>
             <select id="fcMode">
@@ -3833,11 +5007,23 @@
       </section>
 
       <footer>
+        <p class="uas-only">
+          Bahan UAS disusun dari dokumen BAB 10 Enterprise Ecosystem Intelligence
+          and Adaptive Agentic AI Systems (file tanpa awalan Copy of, isinya
+          paling lengkap) beserta paket simulator HE2 Cross-Bank v2 (kode dan
+          SPESIFIKASI_PER_PERUSAHAAN_DAN_ARSITEKTUR.md). Semua contoh angka di Bab
+          10 sudah dihitung ulang dan cocok. Rumus tujuan global proyek di
+          dokumen hanya berupa gambar; versi tertulis di sini mengikuti
+          keterangan C, T, R, Q di bawah gambar itu. Laporan contoh kelompok
+          yang ditempel di akhir dokumen tidak ikut dirangkum.
+        </p>
+        <p class="uts-only">
         Disusun dari slide Chapter 1-5 mata kuliah AI Agentic Technology Systems
         for Digital Enterprise Ecosystem (Prof. Dr. Azhari, MT, DIKE FMIPA UGM).
         Angka contoh mengikuti slide. Di slide smart home, nilai AC 26°C
         tertulis 0.78; kalau dihitung ulang hasilnya 0.80, tetap kalah dari AC
         23°C (0.82).
+        </p>
       </footer>
     </div>
 
@@ -4274,6 +5460,42 @@
             q: "KPI vector untuk mengukur MAS?",
             a: "K = [latency, throughput, cost, robustness, utility, trust]. MAS diukur sebagai sistem, bukan dari akurasi satu model.",
           },
+          { b: 10, q: "Definisi Homogeneous Enterprise Ecosystem?", a: "Ekosistem beberapa perusahaan/unit dengan keseragaman tinggi pada standar teknologi, model data, protokol komunikasi, atau proses bisnis. Seragamnya bisa hanya di satu lapisan (misal semua pakai SAP ERP)." },
+          { b: 10, q: "5 jenis homogeneous ecosystem?", a: "Technology, Data, Process, Agent, Governance homogeneous (Tedi Pagi)." },
+          { b: 10, q: "Isi tuple \\(e_i\\) pada 10.1?", a: "\\(e_i = (A_i, D_i, P_i, T_i, G_i)\\): agents, skema data, protokol, teknologi, governance." },
+          { b: 10, q: "Kondisi ideal homogeneous di lapisan data dan protokol?", a: "\\(D_1 = \\dots = D_n\\) dan \\(P_1 = \\dots = P_n\\). Kondisi ideal, tidak menuntut semua aspek identik." },
+          { b: 10, q: "Kelebihan dan risiko homogeneous?", a: "Interoperabilitas mudah, data konsisten, koordinasi sederhana. Risiko: tergantung satu standar dan common-mode failure." },
+          { b: 10, q: "7 langkah koordinasi homogeneous saat butuh bahan baku?", a: "Inventory Agent → Planning → Procurement → Supplier Agents → Negotiation → Decision → ERP Agent (catat PO setelah otorisasi)." },
+          { b: 10, q: "Definisi Heterogeneous Enterprise Ecosystem?", a: "Perusahaan berbeda di platform cloud, aplikasi, database, protokol, model AI, proses bisnis, dan kebijakan keamanan." },
+          { b: 10, q: "6 dimensi heterogeneity dan solusinya?", a: "Platform (multi-cloud orchestration), Database (connectors, schema mapping), Semantic (ontology alignment), Protocol (adapters, API gateway), AI models (model routing), Governance (policy enforcement, federated governance)." },
+          { b: 10, q: "Apa \\(\\phi_{ij}\\) dan \\(\\phi_i\\)?", a: "\\(\\phi_{ij}: D_i \\to D_j\\) transformasi antar dua perusahaan. \\(\\phi_i: D_i \\to D^*\\) pemetaan ke model data kanonik bersama." },
+          { b: 10, q: "Apa semantic interoperability? Beri contoh jebakannya.", a: "Kemampuan sistem berbeda memahami informasi dengan makna bisnis yang konsisten. Contoh: available_stock (stok fisik) vs inventory_available (stok dikurangi reservasi)." },
+          { b: 10, q: "Kombinasi solusi untuk tantangan heterogeneous?", a: "Schema registry, ontology, semantic validation, API adapters, event-driven communication, human approval untuk keputusan berisiko tinggi." },
+          { b: 10, q: "Beda workflow automation dan adaptive agentic system?", a: "Workflow menjalankan urutan instruksi relatif tetap. Adaptive agentic mengevaluasi ulang rencana saat permintaan, kapasitas, harga, pasar, atau layanan cloud berubah." },
+          { b: 10, q: "8 komponen kecerdasan adaptif?", a: "Perception, Reasoning, Prediction, Planning, Negotiation, Decision, Execution, Monitoring (Pak Rudi Pergi Pulang Naik Delman, Eh Macet)." },
+          { b: 10, q: "Tuple MDP dan syarat \\(\\gamma\\)?", a: "\\(M = (S, A, P, R, \\gamma)\\), dengan \\(0 \\le \\gamma \\lt 1\\)." },
+          { b: 10, q: "Rumus reward enterprise \\(R_t\\)?", a: "\\(R_t = \\alpha \\text{Profit}_t - \\beta \\text{Cost}_t - \\delta \\text{Delay}_t - \\lambda \\text{Risk}_t\\). Koefisien harus dinormalisasi/dikalibrasi." },
+          { b: 10, q: "Rumus biaya efektif supplier dan pemenangnya?", a: "\\(J_i = p_i + 2.000 d_i + 50.000 r_i\\). S1 62.000, S2 56.500, S3 68.000. S2 menang walau harga termahal." },
+          { b: 10, q: "7 lapisan sistem multi-cloud adaptif?", a: "Agent Discovery, Agent Communication, Tool Connectivity, Semantic Integration, Orchestration, Governance, Adaptive Execution." },
+          { b: 10, q: "Posisi MCP dibanding komunikasi antaragen?", a: "MCP menghubungkan agen ke tools dan sumber konteks. MCP tidak menggantikan komunikasi antaragen; A2A, API, dan event messaging tetap perlu." },
+          { b: 10, q: "Layanan agentic tiap cloud?", a: "Azure: AI Foundry, Functions. AWS: Bedrock, Lambda. Google Cloud: Vertex AI, BigQuery, Cloud Run. Private: ERP legacy, local agents, data sensitif." },
+          { b: 10, q: "Kenapa \\(\\max \\sum w_i U_i\\) tidak cukup?", a: "Kepentingan perusahaan bisa bertentangan, jadi tetap butuh negosiasi, kontrak, dan tata kelola." },
+          { b: 10, q: "H1: anggota ekosistem, model, dan hasil?", a: "\\(E_H = \\{M, S_1, S_2, S_3, L\\}\\). LP \\(\\min \\sum c_i x_i\\). D = 1.200 → 500/400/300 = Rp125 juta." },
+          { b: 10, q: "H2: rumus replenishment dan hasil?", a: "\\(q_i = \\max(0, \\hat D_i + SS_i - I_i)\\). R1 130, R2 50, R3 160, total 340 (kapasitas cuma 300)." },
+          { b: 10, q: "HE1: teknologi 4 perusahaan?", a: "Manufacturer Azure + SAP, Supplier AWS + Oracle, Distributor GCP + PostgreSQL, Logistics private cloud + legacy API." },
+          { b: 10, q: "HE1: rumus rute dan pemenang?", a: "\\(\\min (C_r + \\lambda T_r + \\mu P_r)\\), \\(\\lambda\\) Rp2 jt/hari, \\(\\mu\\) Rp10 jt. A 37, B 35,5, C 43,5 juta. Rute B." },
+          { b: 10, q: "Cross-Bank: 5 perusahaan dan port-nya?", a: "Bank A Nusantara 8101, Bank B Mandiri Digital 8102, Bank C Sentosa 8103, PSP C PayLink 8104, Merchant BelanjaHub 8105, Global Control Center 8501." },
+          { b: 10, q: "Cross-Bank: rumus routing dan parameter default?", a: "\\(J(r) = C_r + \\alpha L_r + \\beta(1 - p_r)\\), \\(\\alpha = 2.000\\), \\(\\beta = 250.000\\), \\(p_{\\min} = 0.99\\). PSP terpilih 21.250." },
+          { b: 10, q: "Kenapa Bank B tidak eligible?", a: "Success rate 97% di bawah ambang 99%. Fee-nya paling murah, tapi gugur di constraint." },
+          { b: 10, q: "Model tiap agen di Cross-Bank?", a: "Risk: Isolation Forest + aturan. Compliance: rule engine. Routing: constrained multi-criteria optimization. Decision: guarded argmin. Settlement: ledger reconciliation. Monitoring: event rules." },
+          { b: 10, q: "Ambang risk score dan syarat Compliance ALLOW?", a: "REVIEW kalau risk \\(\\ge 0.55\\). ALLOW: IDR, KYC verified, tidak kena sanksi, 0 < amount ≤ Rp100 juta, risk < 0.55. Selain itu HOLD." },
+          { b: 10, q: "Skenario gangguan Cross-Bank?", a: "PSP down → Bank A. A dan PSP down → Bank C. Amount > Rp60 juta → Bank C gugur. Compliance HOLD → tidak ada routing." },
+          { b: 10, q: "Batasan prototipe Cross-Bank?", a: "Simulator akademik, cloud hanya representasi, belum ada login/RBAC, hanya Risk Agent pakai ML, negosiasi multi-bank otonom belum ada." },
+          { b: 10, q: "Tuple perusahaan di proyek?", a: "\\(E_i = (U_i, M_i, D_i, A_i, P_i, G_i)\\): users, modules, dataset, agents, protocol, governance." },
+          { b: 10, q: "Local vs global ecosystem intelligence?", a: "Local: kecerdasan tiap perusahaan dengan data dan agennya sendiri. Global: kecerdasan kolaboratif tingkat ekosistem lewat Control Center dan komunikasi antaragen." },
+          { b: 10, q: "Bobot penilaian proyek?", a: "Business problem 15, arsitektur 15, UI/UX 15, model AI 20, dataset 10, adaptive simulation 15, testing/dokumentasi 10 (%)." },
+          { b: 10, q: "Pembeda simulasi adaptive agentic dari dashboard biasa?", a: "Ada keputusan yang berubah secara terukur ketika kondisi lingkungan berubah." },
+          { b: 10, q: "Standar acuan per studi kasus proyek?", a: "Banking: Open Banking UK. Supply chain/agri/limbah: GS1 EPCIS. Healthcare: HL7 FHIR. Energi: OpenADR. Travel: IATA NDC. Talent: ESCO. Pelabuhan: IATA ONE Record, IMO." },
         ];
 
         var KEY = "uts-agentic-known";
@@ -4303,11 +5525,32 @@
           pos = 0,
           flipped = false;
 
+        function inMode(c) {
+          var m = document.documentElement.getAttribute("data-mode");
+          if (m === "uas") return c.b === 10;
+          if (m === "uts") return c.b !== 10;
+          return true;
+        }
+        function syncBab() {
+          [].forEach.call(babSel.options, function (o) {
+            var v = +o.value;
+            var ok = v === 0 || inMode({ b: v });
+            o.hidden = !ok;
+            o.disabled = !ok;
+          });
+          if (babSel.selectedOptions[0] && babSel.selectedOptions[0].disabled)
+            babSel.value = "0";
+        }
         function build() {
+          syncBab();
           var b = +babSel.value,
             todo = modeSel.value === "todo";
           deck = order.filter(function (i) {
-            return (b === 0 || cards[i].b === b) && (!todo || !known[i]);
+            return (
+              inMode(cards[i]) &&
+              (b === 0 || cards[i].b === b) &&
+              (!todo || !known[i])
+            );
           });
           if (pos >= deck.length) pos = 0;
           flipped = false;
@@ -4315,11 +5558,15 @@
         }
         function render() {
           var total = cards.filter(function (c) {
-            return +babSel.value === 0 || c.b === +babSel.value;
+            return inMode(c) && (+babSel.value === 0 || c.b === +babSel.value);
           }).length;
           var done = 0;
           cards.forEach(function (c, i) {
-            if ((+babSel.value === 0 || c.b === +babSel.value) && known[i])
+            if (
+              inMode(c) &&
+              (+babSel.value === 0 || c.b === +babSel.value) &&
+              known[i]
+            )
               done++;
           });
           if (!deck.length) {
@@ -4416,6 +5663,10 @@
           build();
         });
         window.__fcRender = render;
+        window.__fcBuild = function () {
+          pos = 0;
+          build();
+        };
         build();
       })();
     </script>
@@ -4462,6 +5713,32 @@
         renderMathInElement(document.querySelector(".wrap"), opts);
         if (window.__fcRender) window.__fcRender();
       });
+    </script>
+    <script>
+      (function () {
+        var btns = [].slice.call(document.querySelectorAll(".mode-seg button"));
+        function apply(m, save) {
+          document.documentElement.setAttribute("data-mode", m);
+          btns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-m") === m ? "true" : "false");
+          });
+          if (save) {
+            try {
+              localStorage.setItem("agentic-mode", m);
+            } catch (e) {}
+          }
+          if (window.__fcBuild) window.__fcBuild();
+          try {
+            window.dispatchEvent(new Event("resize"));
+          } catch (e) {}
+        }
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            apply(b.getAttribute("data-m"), true);
+          });
+        });
+        apply(document.documentElement.getAttribute("data-mode") || "uas", false);
+      })();
     </script>
     <a
       class="totop"
