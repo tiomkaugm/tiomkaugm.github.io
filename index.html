@@ -29,6 +29,11 @@
         } catch (e) {}
         if (m !== "uas" && m !== "uts" && m !== "all") m = "uas";
         document.documentElement.setAttribute("data-mode", m);
+        var v = "ringkas";
+        try {
+          v = localStorage.getItem("agentic-view") || "ringkas";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-view", v === "lengkap" ? "lengkap" : "ringkas");
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1177,6 +1182,344 @@
           }
         }
       }
+
+      /* ===== lapisan visual UAS ===== */
+      html[data-view="ringkas"] .bab.uas-only:not(.keep) > p:not(.lead),
+      html[data-view="ringkas"] .bab.uas-only:not(.keep) > ul,
+      html[data-view="ringkas"] .bab.uas-only:not(.keep) > ol:not(.stairs) {
+        display: none;
+      }
+      html[data-view="ringkas"] .bab.uas-only .eq .eq-note {
+        display: none;
+      }
+      .viz {
+        margin: 22px 0 26px;
+      }
+      .viz svg {
+        display: block;
+        width: 100%;
+        max-width: 560px;
+        height: auto;
+        margin: 0 auto;
+        overflow: visible;
+      }
+      .viz figcaption {
+        text-align: center;
+        font-size: 0.92rem;
+        color: var(--graphite);
+        margin-top: 6px;
+      }
+      .viz .hubline {
+        stroke: var(--graphite);
+        stroke-width: 1.4;
+        stroke-dasharray: 4 3;
+      }
+      .viz .node {
+        fill: var(--sheet);
+        stroke: var(--ink);
+        stroke-width: 1.6;
+      }
+      .viz .hub {
+        fill: var(--blue);
+        stroke: var(--blue);
+      }
+      .viz .chip {
+        fill: var(--stabilo);
+      }
+      .viz text {
+        font-family: var(--f-display);
+        fill: var(--ink);
+        font-size: 15px;
+        font-weight: 650;
+      }
+      .viz text.sub {
+        font-size: 12.5px;
+        font-weight: 500;
+        fill: var(--stabilo-ink);
+      }
+      .viz .ringbg {
+        fill: var(--paper);
+        stroke: var(--rule);
+      }
+      .viz text.ring {
+        fill: var(--graphite);
+      }
+      .viz text.hubt {
+        fill: var(--paper);
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .viz text.cyc {
+        font-size: 15px;
+      }
+      .viz text.ctr {
+        font-size: 15px;
+        fill: var(--blue);
+      }
+      .viz .arc {
+        fill: none;
+        stroke: var(--blue);
+        stroke-width: 2;
+      }
+      .viz .arrowhead {
+        fill: var(--blue);
+      }
+      .viz .cnode {
+        fill: var(--blue-wash);
+        stroke: var(--blue);
+        stroke-width: 1.5;
+      }
+
+      /* tangga dan spektrum */
+      .stairs {
+        list-style: none;
+        margin: 20px 0;
+        padding: 0;
+        display: grid;
+        gap: 6px;
+      }
+      .stairs li {
+        margin: 0;
+        display: grid;
+        grid-template-columns: minmax(0, var(--w)) 1fr;
+        align-items: center;
+        gap: 10px;
+      }
+      .stairs .bar {
+        background: var(--blue);
+        color: var(--paper);
+        font-family: var(--f-display);
+        font-weight: 650;
+        font-size: 1rem;
+        padding: 8px 12px;
+        border-radius: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .stairs .what {
+        font-size: 0.9rem;
+        color: var(--graphite);
+        line-height: 1.3;
+      }
+      .spectrum {
+        margin: 22px 0;
+      }
+      .spectrum .track {
+        display: grid;
+        grid-template-columns: repeat(var(--n), 1fr);
+        gap: 3px;
+      }
+      .spectrum .track > div {
+        padding: 10px 4px 8px;
+        text-align: center;
+        font-family: var(--f-display);
+        font-weight: 650;
+        font-size: 0.92rem;
+        line-height: 1.2;
+        color: var(--ink);
+        background: color-mix(in srgb, var(--blue) calc(var(--k) * 1%), var(--sheet));
+        border-radius: 3px;
+      }
+      .spectrum .track > div[data-dark] {
+        color: var(--paper);
+      }
+      .spectrum .track small {
+        display: block;
+        font-weight: 450;
+        font-size: 0.75rem;
+        margin-top: 3px;
+      }
+      .spectrum .track > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 600px) {
+        .spectrum .track {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .spectrum .ends {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        color: var(--graphite);
+        margin-top: 6px;
+      }
+
+      /* gerbang keputusan */
+      .gate {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 6px;
+        margin: 22px 0;
+        font-family: var(--f-display);
+        font-weight: 650;
+        font-size: 1rem;
+      }
+      .gate > span {
+        padding: 9px 12px;
+        border: 1.6px solid var(--ink);
+        border-radius: 3px;
+        background: var(--sheet);
+      }
+      .gate > span.q {
+        border-color: var(--blue);
+        color: var(--blue);
+        background: var(--blue-wash);
+        border-radius: 22px;
+      }
+      .gate > span.ok {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: var(--paper);
+      }
+      .gate > i {
+        font-style: normal;
+        color: var(--graphite);
+      }
+      .gate-no {
+        margin: -12px 0 18px;
+        font-size: 0.92rem;
+        color: var(--redpen);
+      }
+
+      /* batang kontribusi */
+      .bars {
+        margin: 20px 0;
+        display: grid;
+        gap: 6px;
+      }
+      .bars > div {
+        display: grid;
+        grid-template-columns: 5.2em 1fr;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--f-display);
+        font-size: 0.95rem;
+      }
+      .bars .b {
+        height: 26px;
+        display: flex;
+        align-items: center;
+        padding: 0 8px;
+        font-weight: 650;
+        width: 100%;
+        border-radius: 3px;
+        white-space: nowrap;
+        color: var(--ink);
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--blue) 38%, var(--sheet)) calc(var(--v) * 1%),
+          transparent 0
+        );
+        box-shadow: inset 0 0 0 1px var(--rule);
+      }
+      .bars .b.neg {
+        background: linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--redpen) 38%, var(--sheet)) calc(var(--v) * 1%),
+          transparent 0
+        );
+      }
+
+      /* template jawaban */
+      .steps {
+        list-style: none;
+        counter-reset: st;
+        margin: 22px 0;
+        padding: 0;
+        display: grid;
+        gap: 0;
+        border-left: 3px solid var(--blue);
+      }
+      .steps li {
+        counter-increment: st;
+        margin: 0;
+        padding: 10px 0 12px 46px;
+        position: relative;
+      }
+      .steps li::before {
+        content: counter(st);
+        position: absolute;
+        left: -17px;
+        top: 8px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: var(--paper);
+        font-family: var(--f-display);
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+      }
+      .steps b {
+        display: block;
+        font-family: var(--f-display);
+        font-size: 1.12rem;
+      }
+      .steps span {
+        color: var(--graphite);
+        font-size: 0.95rem;
+        line-height: 1.45;
+      }
+
+      /* setuju vs tidak setuju */
+      .debate {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 18px 0 8px;
+      }
+      @media (min-width: 700px) {
+        .debate {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .debate > div {
+        padding: 12px 14px 6px;
+        border-top: 4px solid var(--blue);
+        background: var(--sheet);
+      }
+      .debate > div.con {
+        border-top-color: var(--redpen);
+      }
+      .debate h4 {
+        margin: 0 0 4px;
+        font-family: var(--f-display);
+        font-size: 1.05rem;
+      }
+      .debate ul {
+        margin: 0 0 8px;
+        padding-left: 1.1em;
+        font-size: 0.97rem;
+      }
+      .aichips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0 14px;
+      }
+      .aichips span {
+        font-family: var(--f-display);
+        font-size: 0.92rem;
+        padding: 5px 10px;
+        background: var(--stabilo);
+        color: var(--stabilo-ink);
+        border-radius: 3px;
+      }
+      .aichips span b {
+        font-weight: 700;
+      }
+      .team-why {
+        font-size: 1.05rem;
+        border-left: 3px solid var(--stabilo);
+        padding-left: 12px;
+        margin: 10px 0 14px;
+      }
     </style>
   </head>
   <body>
@@ -1194,13 +1537,20 @@
             ><button type="button" data-m="uts" aria-pressed="false">UTS</button
             ><button type="button" data-m="all" aria-pressed="false">Semua</button>
           </div>
+          <span id="viewLbl" class="uas-only">Tampilan</span>
+          <div class="mode-seg uas-only" role="group" aria-labelledby="viewLbl">
+            <button type="button" data-v="ringkas" aria-pressed="true">Ringkas</button
+            ><button type="button" data-v="lengkap" aria-pressed="false">Lengkap</button>
+          </div>
         </div>
         <p class="meta uas-only">
           Rangkuman bahan UAS mata kuliah AI Agentic Technology Systems for
           Digital Enterprise Ecosystem (Prof. Dr. Azhari, MT) dari folder mas
           Nanta: Agentic AI for Enterprise Systems, Human-AI Collaboration,
           Agentic RAG dan knowledge graph, Embodied AI, dan Bab 10. Bab I sampai
-          V sudah keluar di UTS, jadi disembunyikan dulu. Tekan UTS atau Semua di atas kalau mau membukanya lagi. Teks
+          V sudah keluar di UTS, jadi disembunyikan dulu. Tampilan Ringkas
+          menyembunyikan paragraf panjang dan menyisakan diagram, rumus, tabel,
+          dan poin rawan keluar; tekan Lengkap untuk membaca semuanya. Tekan UTS atau Semua di atas kalau mau membukanya lagi. Teks
           berstabilo kuning adalah jembatan keledai buatan sendiri, daftar
           aslinya tetap dari materi. Bagian bergaris merah kemungkinan besar
           keluar di soal.
@@ -1310,7 +1660,10 @@
       </header>
 
       <nav class="chips" aria-label="Lompat ke bagian">
-        <a href="#peta10" class="uas-only">Peta UAS</a
+        <a href="#soal" class="uas-only">Cara jawab</a
+        ><a href="#rf" class="uas-only">Random Forest</a
+        ><a href="#tim" class="uas-only">Tim teman</a
+        ><a href="#peta10" class="uas-only">Peta UAS</a
         ><a href="#e6a" class="uas-only"><span class="rn">6.1</span>Enterprise</a
         ><a href="#e6b" class="uas-only"><span class="rn">6.4</span>Keputusan</a
         ><a href="#e6c" class="uas-only"><span class="rn">6.7</span>Operasi</a
@@ -1334,6 +1687,278 @@
       </nav>
 
       <!-- ===== UAS: BAB 10 ===== -->
+      <section class="bab uas-only keep" id="soal">
+        <div class="bab-head"><h2>Cara menjawab soal UAS</h2></div>
+        <p class="lead">
+          Disusun dari catatan pertemuan terakhir: soal ada 3, tiap soal ada 2
+          opsi. Yang disebut dosen: diagram arsitektur, AI apa, tulisan
+          dibesarkan, Random Forest (gambar, alasan, rumus), skenario kenapa
+          ada beberapa perusahaan, contoh tim teman, setuju atau tidak setuju
+          dengan tim lain, dan rumus matematika. Urutan di bawah adalah satu
+          cara menyusun jawaban yang mencakup semuanya.
+        </p>
+        <ol class="steps">
+          <li><b>Gambar arsitektur, tulisan besar</b><span>Kotak tiap perusahaan mengelilingi Control Center. Di tiap kotak tulis nama, database, dan AI-nya. Garis = API/pesan JSON. Tambahkan lapisan interoperabilitas dan human approval.</span></li>
+          <li><b>Kenapa harus beberapa perusahaan</b><span>Data, kapasitas, dan kepentingan tersebar. Tidak ada satu perusahaan yang melihat semuanya. Sebut konflik tujuannya (penjual ingin margin, pembeli ingin murah).</span></li>
+          <li><b>AI apa di tiap perusahaan</b><span>Satu model prediktif per perusahaan + satu algoritma optimasi/planning di tingkat ekosistem. Sebut tugasnya: prediksi apa, klasifikasi apa.</span></li>
+          <li><b>Model kunci: gambar, alasan, rumus</b><span>Contoh Random Forest: gambar bootstrap → pohon → voting, alasan memilihnya, rumus Gini dan agregasi.</span></li>
+          <li><b>Rumus keputusan ekosistem</b><span>Fungsi tujuan (biaya, waktu, risiko, kualitas) ditambah batasan, atau skor routing. Hitung satu contoh angka.</span></li>
+          <li><b>Skenario gangguan dan replanning</b><span>Apa yang berubah, agen mana yang mendeteksi, keputusan apa yang berubah secara terukur.</span></li>
+          <li><b>Setuju atau tidak setuju dengan tim lain</b><span>Ambil posisi, beri 2 sampai 3 alasan teknis (data, model, arsitektur, governance), lalu usul perbaikan.</span></li>
+        </ol>
+
+        <figure class="viz" aria-label="Template diagram arsitektur multi-enterprise"
+          data-hub='{"c":["Global","Control Center"],"ring":"API / pesan JSON","n":[{"t":["Perusahaan A"],"s":"DB + AI prediksi"},{"t":["Perusahaan B"],"s":"DB + AI klasifikasi"},{"t":["Perusahaan C"],"s":"DB + optimasi"},{"t":["Perusahaan D"],"s":"DB + AI prediksi"},{"t":["Interoperabilitas","D*"],"s":"schema mapping"},{"t":["Manusia"],"s":"approval, audit"}]}'>
+          <figcaption>Kerangka yang bisa digambar ulang di kertas ujian. Ganti A sampai D dengan perusahaan di soal.</figcaption>
+        </figure>
+
+        <h3>Latihan gaya UAS: 3 soal, pilih satu opsi per soal</h3>
+        <p>Soal di bawah buatan sendiri dari catatan dosen, bukan soal asli. Kerangka jawabannya ada di balik tiap soal.</p>
+        <details class="soal">
+          <summary>Soal 1A. Gambar arsitektur ekosistem Smart Agriculture (5 perusahaan). Sebutkan AI tiap perusahaan dan jelaskan kenapa perlu 5 perusahaan.</summary>
+          <div class="ans">
+            Diagram: AgroFarm (PostgreSQL, Random Forest Regression, prediksi panen), Koperasi Tani (MySQL, price forecasting + auction), FreshFood (MongoDB, CNN grading), ColdChain (PostgreSQL/time-series, route optimization + anomaly detection), SuperMart (MySQL, XGBoost demand). Pusat: Global Orchestrator + Planning Agent (LP/MILP) + Negotiation Agent. Alasan 5 perusahaan: panen 4.500 kg, permintaan SuperMart 2.000 kg, kapasitas olah 2.000 kg, cold storage 3.000 kg; tiap angka hanya diketahui pemiliknya, jadi alokasi hanya bisa lewat koordinasi.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>Soal 1B. Gambar arsitektur ekosistem Tourism (5 perusahaan + Control Center). Tunjukkan di mana heterogenitasnya.</summary>
+          <div class="ans">
+            Nusantara Airways (JSON, USD, UTC, gradient boosting delay), JogjaStay (CSV, IDR per malam, WIB, random forest okupansi + dynamic pricing), MoveFast (JSON, detik/epoch, VRP), WisataExperience (CSV, random forest pengunjung), TravelCerdas (recommender skor, yang memutuskan). Control Center: Integration (terjemah ke model kanonik), Planning (MILP), Negotiation, Monitoring, Decision. Heterogen di 4 dimensi: platform, format, mata uang, waktu.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>Soal 2A. AgroFarm memakai Random Forest Regression untuk prediksi panen. Gambar cara kerjanya, beri alasan, dan tulis rumusnya.</summary>
+          <div class="ans">
+            Gambar: data historis → bootstrap \(D_1..D_B\) → pohon \(h_1..h_B\) (tiap split pilih \(m\) fitur acak) → rata-rata. Alasan: hubungan cuaca, kelembapan, pupuk ke panen tidak linear dan saling berinteraksi; lebih stabil dari satu pohon; ada feature importance. Rumus: \(\hat y = \frac1B \sum_b h_b(x)\), split dengan MSE/variance reduction (regresi) atau Gini (klasifikasi). Contoh: tiga pohon 4.400, 4.600, 4.500 kg → 4.500 kg. Kelemahan: tidak bisa ekstrapolasi cuaca di luar data latih.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>Soal 2B. Penjual di BIZ DISTRICT memakai Random Forest untuk memutuskan Layani/Tunda. Gambar, alasan, rumus, dan apakah RF tepat di sini?</summary>
+          <div class="ans">
+            Gambar sama (bootstrap → pohon → majority vote). Rumus: \(\hat y = \text{mode}\{h_b(x)\}\), Gini \(1 - \sum_k p_k^2\). Kritik: label Layani dibuat dari aturan "stok ≥ permintaan", jadi aturan satu baris sudah benar 100%. RF hanya meniru aturan itu dan bisa salah di tepi; nilai tambahnya kecil. Tim sendiri tetap memasang guardrail stok nyata, jadi keputusan sebenarnya dikunci aturan.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>Soal 3A. BIZ DISTRICT menjalankan 7 agen dan 5 vendor dalam satu server dan satu SQLite. Setuju atau tidak bahwa ini ekosistem heterogeneous multi-enterprise?</summary>
+          <div class="ans">
+            Posisi contoh: tidak setuju sepenuhnya. Alasan: (1) heterogen hanya secara logis (model dan kebijakan beda), belum ada server, database, dan API terpisah per perusahaan seperti syarat proyek; (2) 7 algoritma dipaksa berbeda demi kriteria, tidak dari kebutuhan data; (3) satu model vendor dipakai 5 vendor. Yang disetujui: guardrail keuangan eksplisit, negosiasi 3 ronde + backoff 18 tick, split data kronologis. Usul: pisahkan tiap vendor jadi FastAPI + DB sendiri.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>Soal 3B. Pada cuaca buruk, TravelCerdas menolak paket Rp3.096.850 (skor 0,4129 &lt; 0,45). Setuju atau tidak dengan keputusan dan desain ambangnya?</summary>
+          <div class="ans">
+            Setuju keputusan diserahkan ke TravelCerdas (koordinasi, bukan komando; pemilik permintaan yang memutuskan). Tapi kritik: penolakan tidak memicu negosiasi ulang (hanya satu putaran), sehingga wisatawan tidak mendapat alternatif; ambang 0,45 sangat sensitif (varian +120 menit ditolak hanya selisih 0,0034); prediksi delay 68 menit meremehkan nilai sebenarnya (~109) karena model berbasis pohon (gradient boosting) tidak bisa ekstrapolasi. Usul: negosiasi multi-putaran dan ambang berbasis rentang.
+          </div>
+        </details>
+      </section>
+
+      <section class="bab uas-only keep" id="rf">
+        <div class="bab-head"><h2>Random Forest: gambar, alasan, rumus</h2></div>
+        <p class="lead">
+          Dipakai di tiga laporan tim: AgroFarm (prediksi panen), JogjaStay dan
+          WisataExperience (okupansi dan pengunjung), Penjual BIZ DISTRICT
+          (Layani/Tunda). Rujukannya Breiman (2001).
+        </p>
+        <figure class="viz">
+          <svg viewBox="0 0 420 360" role="img" aria-label="Random forest: data, bootstrap, pohon, voting">
+            <rect x="130" y="8" width="160" height="44" rx="5" class="node" />
+            <text x="210" y="31" text-anchor="middle" dominant-baseline="middle">Data latih D</text>
+            <line x1="180" y1="52" x2="70" y2="92" class="hubline" />
+            <line x1="210" y1="52" x2="210" y2="92" class="hubline" />
+            <line x1="240" y1="52" x2="350" y2="92" class="hubline" />
+            <rect x="20" y="92" width="100" height="34" rx="4" class="cnode" />
+            <text x="70" y="110" text-anchor="middle" dominant-baseline="middle" class="cyc">bootstrap D₁</text>
+            <rect x="160" y="92" width="100" height="34" rx="4" class="cnode" />
+            <text x="210" y="110" text-anchor="middle" dominant-baseline="middle" class="cyc">bootstrap D₂</text>
+            <rect x="300" y="92" width="100" height="34" rx="4" class="cnode" />
+            <text x="350" y="110" text-anchor="middle" dominant-baseline="middle" class="cyc">bootstrap Dʙ</text>
+            <g>
+              <circle cx="70" cy="156" r="9" class="node" /><line x1="70" y1="165" x2="50" y2="190" class="hubline" /><line x1="70" y1="165" x2="90" y2="190" class="hubline" />
+              <circle cx="50" cy="196" r="8" class="node" /><circle cx="90" cy="196" r="8" class="node" /><line x1="90" y1="204" x2="78" y2="226" class="hubline" /><line x1="90" y1="204" x2="102" y2="226" class="hubline" />
+              <circle cx="78" cy="231" r="7" class="chip" /><circle cx="102" cy="231" r="7" class="chip" /><circle cx="50" cy="214" r="0" />
+              <circle cx="210" cy="156" r="9" class="node" /><line x1="210" y1="165" x2="190" y2="190" class="hubline" /><line x1="210" y1="165" x2="230" y2="190" class="hubline" />
+              <circle cx="190" cy="196" r="8" class="node" /><circle cx="230" cy="196" r="8" class="node" /><line x1="190" y1="204" x2="178" y2="226" class="hubline" /><line x1="190" y1="204" x2="202" y2="226" class="hubline" />
+              <circle cx="178" cy="231" r="7" class="chip" /><circle cx="202" cy="231" r="7" class="chip" />
+              <circle cx="350" cy="156" r="9" class="node" /><line x1="350" y1="165" x2="330" y2="190" class="hubline" /><line x1="350" y1="165" x2="370" y2="190" class="hubline" />
+              <circle cx="330" cy="196" r="8" class="node" /><circle cx="370" cy="196" r="8" class="node" /><line x1="330" y1="204" x2="318" y2="226" class="hubline" /><line x1="330" y1="204" x2="342" y2="226" class="hubline" />
+              <circle cx="318" cy="231" r="7" class="chip" /><circle cx="342" cy="231" r="7" class="chip" />
+            </g>
+            <text x="70" y="258" text-anchor="middle" class="sub">h₁(x) = 4.400</text>
+            <text x="210" y="258" text-anchor="middle" class="sub">h₂(x) = 4.600</text>
+            <text x="350" y="258" text-anchor="middle" class="sub">hʙ(x) = 4.500</text>
+            <line x1="70" y1="268" x2="190" y2="300" class="hubline" />
+            <line x1="210" y1="268" x2="210" y2="300" class="hubline" />
+            <line x1="350" y1="268" x2="230" y2="300" class="hubline" />
+            <rect x="105" y="300" width="210" height="50" rx="6" class="hub" />
+            <text x="210" y="318" text-anchor="middle" dominant-baseline="middle" class="hubt">rata-rata = 4.500 kg</text>
+            <text x="210" y="338" text-anchor="middle" dominant-baseline="middle" class="hubt" style="font-size:12.5px;font-weight:500">klasifikasi: voting mayoritas</text>
+          </svg>
+          <figcaption>Tiap pohon dilatih pada sampel bootstrap dan di tiap split hanya melihat m fitur acak. Angka panen ilustrasi buatan sendiri.</figcaption>
+        </figure>
+
+        <h3>Kenapa dipilih</h3>
+        <div class="aichips">
+          <span><b>Non-linear</b> dan interaksi fitur (cuaca × pupuk)</span>
+          <span><b>Lebih stabil</b> dari satu decision tree (variance turun)</span>
+          <span><b>Sedikit tuning</b>, tahan outlier</span>
+          <span><b>Feature importance</b> untuk menjelaskan</span>
+          <span><b>OOB error</b> tanpa data validasi terpisah</span>
+        </div>
+        <div class="rawan">
+          <span class="eyebrow">Kelemahan yang bisa jadi bahan "tidak setuju"</span>
+          <ul>
+            <li>Tidak bisa ekstrapolasi: prediksi selalu dalam rentang data latih. Ini berlaku untuk semua model berbasis pohon; contohnya model delay Tourism (gradient boosting) hanya memprediksi 68 menit saat nilai sebenarnya sekitar 109.</li>
+            <li>Kurang interpretable dibanding satu pohon atau aturan.</li>
+            <li>Kalau label berasal dari aturan sederhana, RF hanya meniru aturan itu (kasus Penjual BIZ DISTRICT).</li>
+            <li>R² tinggi bisa menipu kalau targetnya hampir biner (okupansi JogjaStay R² 0,988).</li>
+          </ul>
+        </div>
+
+        <h3>Rumus</h3>
+        <div class="eq">
+          \[ D_b \sim \text{bootstrap}(D), \quad b = 1, \dots, B \]
+          \[ \hat y_{\text{reg}}(x) = \frac{1}{B} \sum_{b=1}^{B} h_b(x) \]
+          \[ \hat y_{\text{cls}}(x) = \operatorname{mode}\{h_b(x)\}_{b=1}^{B} \]
+          \[ \text{Gini}(t) = 1 - \sum_{k} p_k^2 \]
+          \[ H(t) = -\sum_k p_k \log_2 p_k \]
+          \[ \Delta = I(\text{parent}) - \sum_{j \in \{L,R\}} \frac{n_j}{n} I(j) \]
+          <p class="eq-note">Split dipilih yang \(\Delta\) terbesar. Regresi memakai pengurangan MSE/variance. Jumlah fitur acak per split biasanya \(m \approx \sqrt p\) (klasifikasi) atau \(p/3\) (regresi).</p>
+        </div>
+        <details class="soal">
+          <summary>Contoh hitung Gini: node 10 data (6 Beli, 4 Lewat), split ke kiri (5 Beli, 1 Lewat) dan kanan (1 Beli, 3 Lewat).</summary>
+          <div class="ans">
+            \[ \begin{aligned} \text{Gini}_{\text{parent}} &= 1 - (0.6^2 + 0.4^2) = 0.48 \\ \text{Gini}_L &= 1 - \big((5/6)^2 + (1/6)^2\big) = 0.278 \\ \text{Gini}_R &= 1 - (0.25^2 + 0.75^2) = 0.375 \\ \text{tertimbang} &= 0.6(0.278) + 0.4(0.375) = 0.317 \\ \Delta &= 0.48 - 0.317 = \mathbf{0.163} \end{aligned} \]
+            Voting 3 pohon: Beli, Beli, Lewat → <b>Beli</b>.
+          </div>
+        </details>
+
+        <h3>AI lain yang muncul di tim</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Model</th><th>Dipakai untuk</th><th>Satu kalimat</th></tr>
+            <tr><td>XGBoost / Gradient Boosting</td><td>Demand SuperMart, delay Nusantara, vendor BIZ</td><td>Pohon dibangun berurutan, tiap pohon memperbaiki error sebelumnya</td></tr>
+            <tr><td>CNN</td><td>Grading tomat FreshFood</td><td>Konvolusi untuk klasifikasi gambar</td></tr>
+            <tr><td>Isolation Forest</td><td>Risk Agent Cross-Bank</td><td>Data anomali lebih cepat terisolasi oleh split acak</td></tr>
+            <tr><td>Logistic Regression</td><td>Agen Stock BIZ</td><td>\(p = \sigma(w^\top x + b)\)</td></tr>
+            <tr><td>SVM / KNN / CatBoost</td><td>Pengadaan, Negosiasi, Pembeli BIZ</td><td>Hyperplane margin maksimum / tetangga terdekat k=19 / boosting untuk fitur kategorik</td></tr>
+            <tr><td>LP / MILP</td><td>Alokasi Agriculture, paket Tourism, H1</td><td>Optimasi dengan fungsi tujuan + batasan, variabel biner</td></tr>
+            <tr><td>VRP</td><td>MoveFast, EcoCollect</td><td>Rute kendaraan terpendek</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="bab uas-only keep" id="tim">
+        <div class="bab-head"><h2>Arsitektur tim teman dan posisi setuju/tidak setuju</h2></div>
+        <p class="lead">
+          Tiga laporan kelompok yang ditempel di dokumen BAB 10, plus contoh
+          Cross-Bank dari dosen. Poin setuju/tidak setuju adalah analisis
+          sendiri dari isi laporan, untuk latihan berargumen.
+        </p>
+
+        <h3>Smart Agriculture &amp; Food Supply Chain (Kelompok 5)</h3>
+        <figure class="viz" aria-label="Arsitektur Smart Agriculture"
+          data-hub='{"c":["Global","Orchestrator"],"ring":"REST/JSON, A2A-inspired","n":[{"t":["AgroFarm"],"s":"Random Forest"},{"t":["Koperasi Tani"],"s":"Forecast + Auction"},{"t":["FreshFood"],"s":"CNN grading"},{"t":["ColdChain"],"s":"Route + Anomaly"},{"t":["SuperMart"],"s":"XGBoost demand"}]}'>
+          <figcaption>DB: PostgreSQL, MySQL, MongoDB, time-series, MySQL. Pusat menjalankan Planning (LP/MILP) dan Negotiation Agent.</figcaption>
+        </figure>
+        <p class="team-why"><b>Kenapa 5 perusahaan:</b> panen 4.500 kg, permintaan SuperMart 2.000 kg, kapasitas olah 2.000 kg, cold storage 3.000 kg. Tiap angka dimiliki perusahaan berbeda, dan tomat Grade C hanya tahan 2 hari.</p>
+        <div class="eq">
+          \[ FLR = \frac{\text{produk rusak}}{\text{total produk}} \times 100\% \]
+          \[ OFR = \frac{\text{pesanan terpenuhi}}{\text{total permintaan}} \times 100\% \]
+          \[ \begin{aligned} C_{\text{total}} = \;&C_{\text{prod}} + C_{\text{proc}} \\ &+ C_{\text{storage}} + C_{\text{transport}} \end{aligned} \]
+        </div>
+        <div class="bars" aria-label="Alokasi lot tomat">
+          <div><span>H001 A</span><span class="b" style="--v: 80">2.000 → SuperMart</span></div>
+          <div><span>H002 B</span><span class="b" style="--v: 60">1.500 → FreshFood</span></div>
+          <div><span>H003 C</span><span class="b" style="--v: 20">500 → FreshFood</span></div>
+          <div><span>H003 C</span><span class="b neg" style="--v: 20">500 belum ada</span></div>
+        </div>
+        <div class="debate">
+          <div><h4>Setuju</h4><ul>
+            <li>Heterogen jelas: 3 jenis database, 5 model AI berbeda sesuai tugas.</li>
+            <li>KPI lokal dan global terukur (FLR, OFR, NSR).</li>
+            <li>Skenario cold storage turun 3.000 → 1.000 kg memprioritaskan umur simpan terpendek.</li>
+          </ul></div>
+          <div class="con"><h4>Tidak setuju / kritik</h4><ul>
+            <li>Alokasi awal bukan hasil optimasi (diakui tim), dan 500 kg Grade C yang paling cepat busuk justru dibiarkan menunggu.</li>
+            <li>Orchestrator terpusat: single point of failure.</li>
+            <li>Random Forest panen tidak bisa ekstrapolasi saat cuaca ekstrem di luar data latih.</li>
+          </ul></div>
+        </div>
+
+        <h3>BIZ DISTRICT procurement elektronik (Grup1, Case 02)</h3>
+        <figure class="viz" aria-label="Arsitektur BIZ DISTRICT"
+          data-hub='{"c":["server.step()","+ SQLite world"],"ring":"satu server HTTP","n":[{"t":["Pembeli L1"],"s":"CatBoost"},{"t":["Penjual L2"],"s":"Random Forest"},{"t":["Stock L3"],"s":"Logistic Reg."},{"t":["Keuangan L4"],"s":"XGBoost"},{"t":["Pengadaan L5"],"s":"SVM"},{"t":["Negosiasi L6"],"s":"KNN k=19"},{"t":["5 Vendor"],"s":"Gradient Boost"}]}'>
+          <figcaption>7 agen, 7 algoritma berbeda (dipilih dari 63 classifier), guardrail aturan bisnis, UI dunia 3D.</figcaption>
+        </figure>
+        <p class="team-why"><b>Kenapa banyak pihak:</b> pembeli ingin markup ≥ 15%, vendor membuka di 110% katalog dengan floor 90%, kas dan fund terbatas, kualitas kiriman tidak pasti.</p>
+        <div class="eq">
+          \[ F \le \text{cash}_{\text{bebas}} - \text{reserved}, \quad F \le \text{fund} \]
+          \[ R_{\text{pot}} \ge 1.15\, C_{\text{dasar}} \]
+          \[ 0.9\, p_{\text{kat}} \le p_{\text{tawar}} \le p_{\text{batas}} \]
+          \[ 6 \le q \le \min(14, K_v), \quad v^* = \arg\min_v p_v \]
+        </div>
+        <div class="debate">
+          <div><h4>Setuju</h4><ul>
+            <li>Hybrid ML + guardrail: tidak bisa menjual stok fiktif atau menyetujui harga di bawah floor.</li>
+            <li>Split data kronologis 100/23/23 mencegah kebocoran.</li>
+            <li>Negosiasi 3 ronde dan backoff 18 tick saat semua vendor gagal.</li>
+          </ul></div>
+          <div class="con"><h4>Tidak setuju / kritik</h4><ul>
+            <li>Semua dalam satu server dan satu SQLite, belum multi-enterprise sungguhan.</li>
+            <li>33.600 label dibuat dari aturan, jadi ML hanya meniru aturan; 7 algoritma dipaksa beda demi kriteria.</li>
+            <li>Satu model vendor untuk 5 vendor; tabel metrik masih kosong.</li>
+          </ul></div>
+        </div>
+
+        <h3>Intelligent Tourism &amp; Travel (Kelompok 4)</h3>
+        <figure class="viz" aria-label="Arsitektur Tourism"
+          data-hub='{"c":["Control Center","MILP · Streamlit"],"ring":"model kanonik: IDR, UTC, menit","n":[{"t":["Nusantara","Airways"],"s":"GBoost delay"},{"t":["JogjaStay"],"s":"RF okupansi"},{"t":["MoveFast"],"s":"VRP"},{"t":["Wisata","Experience"],"s":"RF pengunjung"},{"t":["TravelCerdas"],"s":"skor, memutuskan"}]}'>
+          <figcaption>Port 8101 sampai 8105 + Control Center 8501. Control Center hanya mengusulkan, TravelCerdas yang menerima atau menolak.</figcaption>
+        </figure>
+        <p class="team-why"><b>Kenapa 5 perusahaan:</b> maskapai, hotel, transport, atraksi punya sistem sendiri. Delay pesawat merambat ke penjemputan, check-in, dan sesi atraksi.</p>
+        <div class="tbl">
+          <table>
+            <tr><th>Jebakan semantik</th><th>Lokal → kanonik</th><th>Galat kalau diabaikan</th></tr>
+            <tr><td>Tarif Nusantara</td><td>USD → Rupiah</td><td>×16.000</td></tr>
+            <tr><td>Waktu Nusantara</td><td>UTC → menit sejak WIB</td><td>7 jam</td></tr>
+            <tr><td>Durasi MoveFast</td><td>detik → menit</td><td>×60</td></tr>
+            <tr><td>Tarif JogjaStay</td><td>per malam → paket 2 malam</td><td>×2</td></tr>
+          </table>
+        </div>
+        <div class="eq">
+          \[ S = 0.5\, v_b + 0.3\, v_n + 0.2\, v_l \]
+          \[ v_b = 1 - \frac{C}{B}, \quad v_l = \frac{1}{1 + W/\tau} \]
+          <p class="eq-note">Normal: \(v_b = 0.1611,\ v_n = 0.7867,\ v_l = 1/(1 + 23/180) = 0.8867\) → \(S = 0.4939 \ge 0.45\), diterima.</p>
+          \[ \Delta\% = \frac{C_1 - C_0}{C_0} \times 100\% \]
+        </div>
+        <div class="bars" aria-label="Skor enam skenario terhadap ambang 0,45">
+          <div><span>Normal</span><span class="b" style="--v: 98.8">0,4939</span></div>
+          <div><span>Macet</span><span class="b" style="--v: 90.9">0,4544</span></div>
+          <div><span>Berganda</span><span class="b" style="--v: 92.2">0,4609</span></div>
+          <div><span>Cuaca</span><span class="b neg" style="--v: 82.6">0,4129</span></div>
+          <div><span>Batal</span><span class="b neg" style="--v: 78.5">0,3923</span></div>
+          <div><span>Sesi tutup</span><span class="b neg" style="--v: 76.7">0,3837</span></div>
+        </div>
+        <div class="debate">
+          <div><h4>Setuju</h4><ul>
+            <li>Lapisan terjemahan terbukti perlu: tanpa itu 8 peringatan dan perencana gagal.</li>
+            <li>Pemisahan wewenang: Control Center mengusulkan, TravelCerdas memutuskan.</li>
+            <li>MILP 48 variabel diverifikasi dengan pencacahan 1.296 kombinasi.</li>
+          </ul></div>
+          <div class="con"><h4>Tidak setuju / kritik</h4><ul>
+            <li>R² okupansi 0,988 tidak bermakna karena 176 dari 180 target ada di batas (hampir biner).</li>
+            <li>Model delay meremehkan cuaca ekstrem (68 vs ~109 menit), efek covariate shift.</li>
+            <li>Negosiasi satu putaran: penolakan tidak memicu alternatif; diskon saat badai berlawanan intuisi.</li>
+          </ul></div>
+        </div>
+
+        <h3>Contoh acuan dosen: Cross-Bank Payment</h3>
+        <figure class="viz" aria-label="Arsitektur Cross-Bank"
+          data-hub='{"c":["Merchant M","BelanjaHub"],"ring":"HTTP API, port 8101-8105","n":[{"t":["Bank A","Azure"],"s":"fee 15.000"},{"t":["Bank B","AWS"],"s":"success 97%"},{"t":["Bank C","on-prem"],"s":"fallback"},{"t":["PSP C","GCP"],"s":"terpilih 21.250"},{"t":["Control","Center 8501"],"s":"Streamlit"}]}'>
+          <figcaption>Merchant menjalankan Risk (Isolation Forest), Compliance, Routing, Decision, Settlement, Monitoring Agent.</figcaption>
+        </figure>
+      </section>
+
       <section class="bab uas-only" id="peta10">
         <div class="bab-head"><h2>Peta cepat bahan UAS</h2></div>
         <p class="lead">
@@ -1424,6 +2049,14 @@
             <tr><td>Agentic System</td><td>Ekosistem agen + aplikasi enterprise + manusia + governance</td><td>Business outcome</td><td>Autonomous supply chain</td></tr>
           </table>
         </div>
+        <ol class="stairs" aria-label="Enam tahap evolusi">
+          <li style="--w: 30%"><span class="bar">Rule-Based</span><span class="what">IF-THEN</span></li>
+          <li style="--w: 42%"><span class="bar">Predictive AI</span><span class="what">prediksi dari data</span></li>
+          <li style="--w: 54%"><span class="bar">Intelligent Agent</span><span class="what">perceive, act</span></li>
+          <li style="--w: 66%"><span class="bar">AI Agent</span><span class="what">reason + tools</span></li>
+          <li style="--w: 78%"><span class="bar">Agentic AI</span><span class="what">plan → goal</span></li>
+          <li style="--w: 90%"><span class="bar">Agentic System</span><span class="what">outcome bisnis</span></li>
+        </ol>
         <div class="hafal">
           <span class="eyebrow">Jembatan keledai: 6 tahap evolusi</span><br />
           <strong>"Rina Pergi Ikut Aji Ambil Sate"</strong><br />
@@ -1469,10 +2102,9 @@
         </div>
 
         <h3>Cognitive loop dan struktur internal agen</h3>
-        <div class="flow">
-          Observe → Understand → Reason → Plan → Act → Evaluate → Adapt →
-          Observe lagi
-        </div>
+        <figure class="viz" data-cycle="Observe|Understand|Reason|Plan|Act|Evaluate|Adapt" data-center="cognitive\nloop">
+          <figcaption>Tujuh langkah berulang. Adapt memicu replanning lalu kembali ke Observe.</figcaption>
+        </figure>
         <div class="hafal">
           <span class="eyebrow">Jembatan keledai: 7 langkah loop</span><br />
           <strong>"Om Udin Rajin Pergi Antar Es Alpukat"</strong><br />
@@ -1556,6 +2188,17 @@
           <strong>"Pak Ahmad Hobi Angkat Galon"</strong><br />
           Policy, Authorization, Human oversight, Auditability, Guardrail.
         </div>
+        <div class="spectrum" aria-label="Level otonomi L0 sampai L5">
+          <div class="track" style="--n: 6">
+            <div style="--k: 5">L0<small>manual</small></div>
+            <div style="--k: 20">L1<small>manusia putuskan</small></div>
+            <div style="--k: 38">L2<small>manusia approve</small></div>
+            <div style="--k: 56" data-dark>L3<small>exception</small></div>
+            <div style="--k: 76" data-dark>L4<small>supervisi</small></div>
+            <div style="--k: 100" data-dark>L5<small>governance</small></div>
+          </div>
+          <div class="ends"><span>kontrol manusia penuh</span><span>otonomi terbatas aturan</span></div>
+        </div>
         <div class="tbl">
           <table>
             <tr><th>Level</th><th>Mode</th><th>Peran manusia</th></tr>
@@ -1567,7 +2210,10 @@
             <tr><td>L5</td><td>Bounded autonomy</td><td>Governance oversight</td></tr>
           </table>
         </div>
-        <p>Contoh procurement: agen membuat PO, kalau PO &gt; $100.000 maka HumanApproval = TRUE; di bawahnya auto execute.</p>
+        <div class="gate" aria-label="Alur persetujuan PO">
+          <span>Agen buat PO</span><i>→</i><span class="q">PO ≤ $100k?</span><i>ya →</i><span class="ok">Auto execute</span>
+        </div>
+        <p class="gate-no">tidak → Human approval → execute</p>
 
         <h3>Enam level arsitektur AI agent (PDF)</h3>
         <div class="tbl">
@@ -1632,6 +2278,10 @@
           bobot \(w_1\) sampai \(w_5\), jadi skor ini tidak bisa dihitung ulang
           dari tabel.
         </p>
+        <figure class="viz" aria-label="Orkestrasi supply chain"
+          data-hub='{"c":["Supply Chain","Orchestrator"],"ring":"ERP · SCM · WMS · TMS","n":[{"t":["Demand"],"s":"forecast"},{"t":["Inventory"],"s":"stock gap"},{"t":["Production"],"s":"reschedule"},{"t":["Procurement"],"s":"cari supplier"},{"t":["Logistics"],"s":"ganti carrier"}]}'>
+          <figcaption>Pola hierarchical: satu orchestrator, lima agen spesialis.</figcaption>
+        </figure>
         <p>
           Kasus ERP/SCM: Supply Chain Orchestrator membawahi Demand, Inventory,
           Production, Procurement, Logistics Agent. Demand surge → Demand +
@@ -1670,7 +2320,9 @@
           \[ \text{Trust}(\text{Source}_i) = \alpha R_i + \beta A_i + \gamma C_i \]
           <p class="eq-note">\(R\) reliability, \(A\) authority, \(C\) consistency. Data dipakai kalau \(\text{Trust} \ge \tau\).</p>
         </div>
-        <div class="flow">Retrieve Knowledge → Validate Trust → Reason → Call API/Tool → Execute Action</div>
+        <div class="gate" aria-label="Gerbang trust">
+          <span>Retrieve</span><i>→</i><span class="q">Trust ≥ τ?</span><i>→</i><span>Reason</span><i>→</i><span>Call API</span><i>→</i><span class="ok">Execute</span>
+        </div>
         <p>
           Versi PDF: manajemen belief &amp; trust (verifikasi sumber, kepercayaan
           dinamis, mitigasi halusinasi lewat cross-referencing, audit trail),
@@ -1739,6 +2391,12 @@
             <tr><td><b>Total</b></td><td>1,00</td><td></td><td><b>+49,5</b></td></tr>
           </table>
         </div>
+        <div class="bars" aria-label="Kontribusi expected utility">
+          <div><span>Growth</span><span class="b" style="--v: 100">+60</span></div>
+          <div><span>Stable</span><span class="b" style="--v: 12.5">+7,5</span></div>
+          <div><span>Loss</span><span class="b neg" style="--v: 30">−18</span></div>
+          <div><span><b>EU</b></span><span class="b" style="--v: 82.5">+49,5</span></div>
+        </div>
         <p>
           Hybrid decision: Decision = f(ML score, Rules, KG, Context, Risk
           limits). Contoh agen kredit: probabilitas bayar tinggi + exposure di
@@ -1756,7 +2414,10 @@
         </p>
 
         <h3>6.5 Adaptive learning, context awareness, meta-learning</h3>
-        <div class="flow">Experience → Feedback → Learning → Adaptation → Improved Policy</div>
+        <figure class="viz" data-cycle="Experience|Feedback|Learning|Adaptation|Improved\npolicy" data-center="adaptive\nlearning">
+          <figcaption>Agen belajar dari pengalaman lalu memperbaiki policy.</figcaption>
+        </figure>
+
         <div class="eq">
           \[ \begin{aligned} Q(s_t,a_t) \leftarrow\; &Q(s_t,a_t) + \alpha\big[r_t \\ &+ \gamma \max_a Q(s_{t+1},a) - Q(s_t,a_t)\big] \end{aligned} \]
           <p class="eq-note">Contoh slide: \(Q = 4,\ \alpha = 0.2,\ r = 3,\ \gamma = 0.9,\ \max Q' = 5\) → \(Q_{\text{baru}} = 4.7\).</p>
@@ -1843,7 +2504,10 @@
         </p>
 
         <h3>6.7 Agentic engineering and system construction</h3>
-        <div class="flow">Discover → Design → Build → Integrate → Test → Deploy → Observe</div>
+        <figure class="viz" data-cycle="Discover|Design|Build|Integrate|Test|Deploy|Observe" data-center="lifecycle\nengineering">
+          <figcaption>Hasil Observe kembali jadi masukan Discover berikutnya.</figcaption>
+        </figure>
+
         <div class="hafal">
           <span class="eyebrow">Jembatan keledai: lifecycle 7 tahap</span><br />
           <strong>"Dua Dara Beli Ikan Tongkol Di Oasis"</strong><br />
@@ -1924,7 +2588,10 @@
           \[ \begin{aligned} P = \;&w_1 \text{Accuracy} + w_2 \text{TaskSuccess} \\ &+ w_3 \text{Latency}^{-1} + w_4 \text{Compliance} \\ &- w_5 \text{ErrorRate} \end{aligned} \]
           \[ \begin{aligned} \text{Log}_t = \langle &\text{Agent}, \text{Input}, \text{Decision}, \\ &\text{Action}, \text{Time}, \text{Result} \rangle \end{aligned} \]
         </div>
-        <div class="flow">Proposed action → Authorization → Policy check → Risk gate (≤ τ?) → Execute, atau ke Human</div>
+        <div class="gate" aria-label="Gerbang responsible autonomy">
+          <span>Aksi diusulkan</span><i>→</i><span class="q">Authorized?</span><i>→</i><span class="q">Policy valid?</span><i>→</i><span class="q">Risk ≤ τ?</span><i>→</i><span class="ok">Execute</span>
+        </div>
+        <p class="gate-no">salah satu "tidak" → eskalasi ke manusia</p>
         <p>
           Komponen assurance: performance evaluation, trust, alignment,
           governance, compliance, auditability. Metrik PDF: Goal Completion
@@ -1994,8 +2661,8 @@
           Dua konsep yang mirip tapi beda fokus. <b>Collaboration</b>: kerja
           sama manusia dan AI lewat pembagian tugas, pertukaran informasi,
           koordinasi, dan keputusan. <b>Co-Intelligence</b>: integrasi kemampuan
-          kognitif manusia dan AI sehingga lahir kecerdasan gabungan. Co-
-          intelligence tidak otomatis tercapai hanya karena manusia memakai AI.
+          kognitif manusia dan AI sehingga lahir kecerdasan gabungan. Co-intelligence
+           tidak otomatis tercapai hanya karena manusia memakai AI.
         </p>
 
         <div class="tbl">
@@ -2016,11 +2683,9 @@
         </p>
 
         <h3>9 tahap mekanisme co-intelligence</h3>
-        <div class="flow">
-          Perception → Understanding → Reasoning → Knowledge Sharing → Joint
-          Planning → Negotiation → Decision-Making → Action → Evaluation &amp;
-          Learning
-        </div>
+        <figure class="viz" data-cycle="Perception|Understanding|Reasoning|Knowledge\nsharing|Joint\nplanning|Negotiation|Decision|Action|Evaluation\n&amp; learning" data-center="manusia\n+ AI">
+          <figcaption>Sembilan tahap co-intelligence.</figcaption>
+        </figure>
 
         <h3>Model matematika</h3>
         <div class="eq">
@@ -2075,6 +2740,17 @@
         </p>
 
         <h3>6 jenis Human-AI Collaboration</h3>
+        <div class="spectrum" aria-label="Enam jenis kolaborasi dari kontrol manusia ke otonomi AI">
+          <div class="track" style="--n: 6">
+            <div style="--k: 8">Assistive<small>AI bantu</small></div>
+            <div style="--k: 22">Advisory<small>AI saran</small></div>
+            <div style="--k: 38">Interactive<small>dua arah</small></div>
+            <div style="--k: 56" data-dark>Supervisory<small>manusia awasi</small></div>
+            <div style="--k: 76" data-dark>Delegative<small>agen eksekusi</small></div>
+            <div style="--k: 95" data-dark>Physical<small>robot</small></div>
+          </div>
+          <div class="ends"><span>manusia memegang kendali</span><span>AI/robot bertindak</span></div>
+        </div>
         <div class="tbl">
           <table>
             <tr><th>Jenis</th><th>Manusia</th><th>AI</th><th>Mekanisme</th><th>Contoh nyata</th></tr>
@@ -2242,6 +2918,9 @@
         </p>
 
         <h3>Agentic RAG</h3>
+        <figure class="viz" data-cycle="Understand|Decide|Retrieve\nmulti-sumber|Reason|Verify|Answer\natau abstain" data-center="agentic\nRAG">
+          <figcaption>Berbeda dari RAG biasa yang retrieve sekali lalu menjawab.</figcaption>
+        </figure>
         <div class="eq">
           \[ s_t = (q, E_t, H_t, B_t), \qquad u_t = \pi_\theta(s_t) \]
           \[ \begin{aligned} \pi^{*} = \arg\max_\pi \mathbb E_\pi\big[&Q_{\text{answer}} - \lambda C_{\text{retrieval}} \\ &- \mu R_{\text{unsupported}}\big] \end{aligned} \]
@@ -2503,7 +3182,10 @@
           \[ u^* = \arg\min_u \lVert u - u_{\text{nominal}} \rVert^2 \]
           <p class="eq-note">Control Barrier Function: safe set \(\{x : h(x) \ge 0\}\). Safety filter memisahkan learned policy dari batas aman. Chance constraint \(P(s_t \in \mathcal S_{\text{safe}}) \ge 1 - \delta\).</p>
         </div>
-        <div class="flow">Observasi → Belief update → Policy → Safety filter → Eksekusi fisik</div>
+        <figure class="viz" data-cycle="Observe|Estimate\n(belief)|Plan|Control|Safety\nfilter|Execute" data-center="closed\nloop">
+          <figcaption>Siklus navigasi embodied: aksi fisik selalu lewat safety filter.</figcaption>
+        </figure>
+
         <p>
           Industri: Amazon Vulcan (picking + tactile, 2025), BMW + Figure 02 di
           Spartanburg (2025). Bukti industri harus dibedakan dari demo
@@ -2628,6 +3310,10 @@
           <strong>"Pak Dosen Suka Pisang Agak Gosong"</strong><br />
           Platform, Database, Semantic, Protocol, AI models, Governance.
         </div>
+        <figure class="viz" aria-label="Model data kanonik sebagai pusat"
+          data-hub='{"c":["Model kanonik","D*"],"ring":"φᵢ : Dᵢ → D*","n":[{"t":["Manufaktur"],"s":"SAP · Azure"},{"t":["Supplier"],"s":"Oracle · AWS"},{"t":["Distributor"],"s":"Python · GCP"},{"t":["Logistik"],"s":"legacy · on-prem"}]}'>
+          <figcaption>Tiap perusahaan cukup satu pemetaan ke D*, tidak perlu memetakan ke semua pasangan.</figcaption>
+        </figure>
         <div class="eq">
           \[ D_i \neq D_j,\; i \neq j \qquad \phi_{ij} : D_i \to D_j \]
           <p class="eq-note">Skema berbeda, jadi perlu fungsi transformasi antar pasangan perusahaan.</p>
@@ -2701,10 +3387,9 @@
           system mengevaluasi ulang rencana ketika permintaan, kapasitas, harga,
           pasar, atau layanan cloud berubah.
         </p>
-        <div class="flow">
-          Perception → Reasoning → Planning → Decision → Action → Monitoring →
-          Feedback → Adaptasi (kembali ke Perception)
-        </div>
+        <figure class="viz" data-cycle="Perception|Reasoning|Planning|Decision|Action|Monitoring|Feedback" data-center="adaptive\nenterprise">
+          <figcaption>Siklus adaptive agentic enterprise Bab 10.</figcaption>
+        </figure>
 
         <h3>8 komponen kecerdasan adaptif</h3>
         <div class="tbl">
@@ -6318,8 +7003,11 @@
           SPESIFIKASI_PER_PERUSAHAAN_DAN_ARSITEKTUR.md). Semua contoh angka di Bab
           10 sudah dihitung ulang dan cocok. Rumus tujuan global proyek di
           dokumen hanya berupa gambar; versi tertulis di sini mengikuti
-          keterangan C, T, R, Q di bawah gambar itu. Laporan contoh kelompok
-          yang ditempel di akhir dokumen tidak ikut dirangkum.
+          keterangan C, T, R, Q di bawah gambar itu. Laporan kelompok
+          yang ditempel di akhir dokumen (Smart Agriculture, BIZ DISTRICT,
+          Tourism) dirangkum di bagian "Tim teman"; poin setuju dan tidak setuju
+          di sana analisis sendiri. Format soal di bagian "Cara jawab" berasal
+          dari catatan pertemuan terakhir, dan soal latihannya buatan sendiri.
         </p>
         <p class="uts-only">
         Disusun dari slide Chapter 1-5 mata kuliah AI Agentic Technology Systems
@@ -7084,7 +7772,23 @@
     </script>
     <script>
       (function () {
-        var btns = [].slice.call(document.querySelectorAll(".mode-seg button"));
+        var btns = [].slice.call(document.querySelectorAll(".mode-seg button[data-m]"));
+        var vb = [].slice.call(document.querySelectorAll(".mode-seg button[data-v]"));
+        function view(v) {
+          document.documentElement.setAttribute("data-view", v);
+          vb.forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false");
+          });
+          try {
+            localStorage.setItem("agentic-view", v);
+          } catch (e) {}
+        }
+        vb.forEach(function (b) {
+          b.addEventListener("click", function () {
+            view(b.getAttribute("data-v"));
+          });
+        });
+        view(document.documentElement.getAttribute("data-view") || "ringkas");
         function apply(m, save) {
           document.documentElement.setAttribute("data-mode", m);
           btns.forEach(function (b) {
@@ -7106,6 +7810,90 @@
           });
         });
         apply(document.documentElement.getAttribute("data-mode") || "uas", false);
+      })();
+    </script>
+
+    <script>
+      /* Generator diagram: data-hub (pusat + perusahaan) dan data-cycle (siklus). */
+      (function () {
+        var NS = "http://www.w3.org/2000/svg";
+        function el(tag, attrs, parent) {
+          var e = document.createElementNS(NS, tag);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function lines(parent, arr, x, y, cls, lh) {
+          var t = el("text", { x: x, "text-anchor": "middle", class: cls || "" }, parent);
+          var y0 = y - ((arr.length - 1) * lh) / 2;
+          arr.forEach(function (s, i) {
+            var ts = el("tspan", { x: x, y: y0 + i * lh, "dominant-baseline": "middle" }, t);
+            ts.textContent = s;
+          });
+          return t;
+        }
+        function hub(fig) {
+          var d = JSON.parse(fig.getAttribute("data-hub"));
+          var W = 420, H = 420, cx = 210, cy = 210, R = 150;
+          var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": fig.getAttribute("aria-label") || "Diagram arsitektur" });
+          var n = d.n.length;
+          var pos = d.n.map(function (_, i) {
+            var a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+            return [cx + R * Math.cos(a), cy + R * Math.sin(a)];
+          });
+          pos.forEach(function (p) {
+            el("line", { x1: cx, y1: cy, x2: p[0], y2: p[1], class: "hubline" }, svg);
+          });
+          if (d.ring) {
+            var rw = d.ring.length * 6.6 + 14;
+            el("rect", { x: cx - rw / 2, y: cy + 41, width: rw, height: 20, rx: 3, class: "ringbg" }, svg);
+            var rt = el("text", { x: cx, y: cy + 52, "text-anchor": "middle", "dominant-baseline": "middle", class: "sub ring" }, svg);
+            rt.textContent = d.ring;
+          }
+          el("rect", { x: cx - 66, y: cy - 30, width: 132, height: 60, rx: 6, class: "hub" }, svg);
+          lines(svg, d.c, cx, cy, "hubt", 18);
+          d.n.forEach(function (node, i) {
+            var p = pos[i], w = 128, h = node.s ? 66 : 46;
+            el("rect", { x: p[0] - w / 2, y: p[1] - h / 2, width: w, height: h, rx: 5, class: "node" }, svg);
+            lines(svg, node.t, p[0], p[1] - (node.s ? 11 : 0), "", 17);
+            if (node.s) {
+              var cw = Math.min(w - 10, node.s.length * 7.2 + 12);
+              el("rect", { x: p[0] - cw / 2, y: p[1] + 12, width: cw, height: 19, rx: 3, class: "chip" }, svg);
+              var st = el("text", { x: p[0], y: p[1] + 22, "text-anchor": "middle", "dominant-baseline": "middle", class: "sub" }, svg);
+              st.textContent = node.s;
+            }
+          });
+          fig.insertBefore(svg, fig.firstChild);
+        }
+        function cycle(fig) {
+          var labels = fig.getAttribute("data-cycle").split("|");
+          var center = (fig.getAttribute("data-center") || "").split("\\n");
+          var W = 420, H = 400, cx = 210, cy = 200, R = 148, n = labels.length;
+          var svg = el("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": labels.join(", ") });
+          var defs = el("defs", {}, svg);
+          var mk = el("marker", { id: "ah" + Math.random().toString(36).slice(2, 7), viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+          el("path", { d: "M0,0 L10,5 L0,10 z", class: "arrowhead" }, mk);
+          var mid = "url(#" + mk.id + ")";
+          var ang = labels.map(function (_, i) { return -Math.PI / 2 + (i * 2 * Math.PI) / n; });
+          var gap = Math.min(0.42, (Math.PI / n) * 0.62);
+          ang.forEach(function (a, i) {
+            var a1 = a + gap, a2 = ang[(i + 1) % n] + (i === n - 1 ? 2 * Math.PI : 0) - gap;
+            var p1 = [cx + R * Math.cos(a1), cy + R * Math.sin(a1)], p2 = [cx + R * Math.cos(a2), cy + R * Math.sin(a2)];
+            el("path", { d: "M" + p1[0] + "," + p1[1] + " A" + R + "," + R + " 0 0 1 " + p2[0] + "," + p2[1], class: "arc", "marker-end": mid }, svg);
+          });
+          labels.forEach(function (lab, i) {
+            var a = ang[i], x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+            var parts = lab.split("\\n");
+            var w = Math.max.apply(null, parts.map(function (s) { return s.length; })) * 8.4 + 18;
+            var h = parts.length * 17 + 12;
+            el("rect", { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: h / 2 > 16 ? 10 : h / 2, class: "cnode" }, svg);
+            lines(svg, parts, x, y, "cyc", 17);
+          });
+          if (center[0]) lines(svg, center, cx, cy, "ctr", 19);
+          fig.insertBefore(svg, fig.firstChild);
+        }
+        [].forEach.call(document.querySelectorAll("figure[data-hub]"), hub);
+        [].forEach.call(document.querySelectorAll("figure[data-cycle]"), cycle);
       })();
     </script>
     <a
