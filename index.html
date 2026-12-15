@@ -1196,10 +1196,11 @@
           </div>
         </div>
         <p class="meta uas-only">
-          Rangkuman Bab 10 mata kuliah AI Agentic Technology Systems for Digital
-          Enterprise Ecosystem (Prof. Dr. Azhari, MT), satu-satunya bahan baru
-          setelah UTS. Bab I sampai V sudah keluar di UTS, jadi disembunyikan
-          dulu. Tekan UTS atau Semua di atas kalau mau membukanya lagi. Teks
+          Rangkuman bahan UAS mata kuliah AI Agentic Technology Systems for
+          Digital Enterprise Ecosystem (Prof. Dr. Azhari, MT) dari folder mas
+          Nanta: Agentic AI for Enterprise Systems, Human-AI Collaboration,
+          Agentic RAG dan knowledge graph, Embodied AI, dan Bab 10. Bab I sampai
+          V sudah keluar di UTS, jadi disembunyikan dulu. Tekan UTS atau Semua di atas kalau mau membukanya lagi. Teks
           berstabilo kuning adalah jembatan keledai buatan sendiri, daftar
           aslinya tetap dari materi. Bagian bergaris merah kemungkinan besar
           keluar di soal.
@@ -1251,9 +1252,10 @@
           <span><i style="background: var(--redpen)"></i>β × (1 − success)</span>
         </p>
         <p class="ladder-cap uas-only">
-          Pola inti Bab 10 dalam satu gambar: buang dulu kandidat yang
-          melanggar batasan, baru pilih skor terkecil dari yang tersisa. Bank B
-          paling murah, tetap gugur karena tidak lolos ambang success rate.
+          Pola yang muncul di hampir semua bahan UAS, dari studi kasus
+          Cross-Bank Bab 10: buang dulu kandidat yang melanggar batasan, baru
+          pilih skor terkecil dari yang tersisa. Bank B paling murah, tetap
+          gugur karena tidak lolos ambang success rate.
         </p>
         <p class="meta uts-only">
           Rangkuman Bab I sampai V mata kuliah AI Agentic Technology Systems for
@@ -1309,6 +1311,12 @@
 
       <nav class="chips" aria-label="Lompat ke bagian">
         <a href="#peta10" class="uas-only">Peta UAS</a
+        ><a href="#e6a" class="uas-only"><span class="rn">6.1</span>Enterprise</a
+        ><a href="#e6b" class="uas-only"><span class="rn">6.4</span>Keputusan</a
+        ><a href="#e6c" class="uas-only"><span class="rn">6.7</span>Operasi</a
+        ><a href="#hai" class="uas-only"><span class="rn">H</span>Human-AI</a
+        ><a href="#rag" class="uas-only"><span class="rn">R</span>RAG &amp; KG</a
+        ><a href="#emb" class="uas-only"><span class="rn">E</span>Embodied</a
         ><a href="#b10eko" class="uas-only"><span class="rn">10.1</span>Homo vs hetero</a
         ><a href="#b10adapt" class="uas-only"><span class="rn">10.3</span>Adaptive</a
         ><a href="#b10kasus" class="uas-only"><span class="rn">10.4</span>Studi kasus</a
@@ -1327,59 +1335,1197 @@
 
       <!-- ===== UAS: BAB 10 ===== -->
       <section class="bab uas-only" id="peta10">
-        <div class="bab-head"><h2>Peta cepat Bab 10</h2></div>
+        <div class="bab-head"><h2>Peta cepat bahan UAS</h2></div>
         <p class="lead">
-          Bahan UAS cuma satu bab, tapi isinya panjang: teori ekosistem, model
-          matematika keputusan, empat studi kasus, satu simulator Cross-Bank,
-          dan sepuluh pilihan proyek. Baca bagian ini dulu kalau waktunya
-          mepet.
+          Bahan UAS dari folder mas Nanta ada lima: Agentic AI for Enterprise
+          Systems (6.1 sampai 6.10), Human-AI Collaboration, Agentic RAG dan
+          knowledge graph, Embodied AI, dan Bab 10 ekosistem multi-enterprise.
+          Baca bagian ini dulu kalau waktunya mepet.
         </p>
         <div class="map">
           <div>
-            <span class="eyebrow">10.1 Homogeneous</span><b>Seragam</b> pada
-            teknologi, data, proses, agen, atau governance. Ideal:
-            \(D_1 = \dots = D_n\) dan \(P_1 = \dots = P_n\). Koordinasi mudah,
-            risikonya common-mode failure.
+            <span class="eyebrow">6.1 sampai 6.3 Enterprise</span>Evolusi
+            <b>Rule-based → Predictive → Intelligent agent → AI agent → Agentic
+            AI → Agentic system</b>. Cognitive loop 7 langkah, struktur
+            \(\langle G,B,M,C,P,T,R \rangle\), level otonomi L0 sampai L5,
+            organisasi agen, trust score.
           </div>
           <div>
-            <span class="eyebrow">10.2 Heterogeneous</span><b>Beragam</b>
-            platform, database, semantik, protokol, model AI, governance. Butuh
-            fungsi transformasi \(\phi_{ij}\) dan model data kanonik \(D^*\).
-            Masalah utamanya semantic interoperability.
+            <span class="eyebrow">6.4 sampai 6.6 Keputusan</span>Rule-based,
+            probabilistic (Bayes + expected utility +49,5), neuro-symbolic.
+            Q-learning (4,7), meta-learning, emergent behavior positif vs
+            berisiko.
           </div>
           <div>
-            <span class="eyebrow">10.3 Adaptive agentic</span><b>8 agen
-            adaptif</b>, siklus Perception, Reasoning, Planning, Decision,
-            Action plus feedback. Dimodelkan sebagai MDP
-            \((S, A, P, R, \gamma)\). Contoh: supplier S2 menang dengan skor
-            biaya efektif Rp56.500.
+            <span class="eyebrow">6.7 sampai 6.10 Operasi</span>Lifecycle
+            engineering, quality gate, CI/CD + rollback, auto-scaling
+            \(\lceil \lambda/\mu \rceil\), responsible autonomy, agentic economy,
+            \(EAS = A+D+T+W+I+G+H\).
           </div>
           <div>
-            <span class="eyebrow">10.4 Studi kasus</span><b>H1</b> konsorsium
-            otomotif (LP alokasi, Rp125 juta), <b>H2</b> retail waralaba
-            (replenishment 340 unit), <b>HE1</b> supply chain multi-cloud (rute
-            B, Rp35,5 juta).
+            <span class="eyebrow">Human-AI</span>Collaboration vs
+            co-intelligence. <b>6 jenis collaboration</b>, <b>4 jenis
+            co-intelligence</b>, HITL/HOTL/HOOTL, \(d^*\), augmentation vs
+            synergy.
           </div>
           <div>
-            <span class="eyebrow">10.5 dan 10.6</span>Tabel perbandingan homo vs
-            hetero. Lab: simulator <b>Cross-Bank</b> 5 perusahaan, Python +
-            FastAPI + Streamlit, routing \(J = C + \alpha L + \beta(1-p)\), PSP
-            terpilih Rp21.250.
+            <span class="eyebrow">Agentic RAG &amp; KG</span>RAG, 8 jenis RAG,
+            cosine, BM25, RRF, GraphRAG, open-world, neuro-symbolic, CSP/SAT/SMT,
+            Precision/Recall/MRR.
           </div>
           <div>
-            <span class="eyebrow">Pola yang terus diulang dosen</span>Data
-            diterjemahkan dulu ke makna yang sama, kandidat yang melanggar
-            batasan dibuang, baru dipilih skor terbaik. Keputusan berisiko
-            tinggi tetap lewat <b>persetujuan manusia</b>, dan agen tidak boleh
-            mengubah kontrak tanpa kewenangan.
+            <span class="eyebrow">Embodied AI</span>Kinematika, dinamika, MPC,
+            VLA, behavior cloning, world model, Kalman, A*, differential drive,
+            CBF.
           </div>
+          <div>
+            <span class="eyebrow">Bab 10 Ekosistem</span>Homogeneous vs
+            heterogeneous, \(\phi_i : D_i \to D^*\), MDP, studi kasus H1, H2,
+            HE1, simulator Cross-Bank, proyek 10 studi kasus.
+          </div>
+          <div>
+            <span class="eyebrow">Pola yang terus diulang dosen</span>Aksi hanya
+            jalan kalau <b>Authorized ∧ PolicyValid ∧ Risk ≤ τ</b>. Kandidat
+            yang melanggar batasan dibuang dulu, baru pilih skor terbaik.
+            Keputusan berisiko tinggi tetap ke manusia, dan semua langkah
+            dicatat di audit log.
+          </div>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="e6a">
+        <div class="bab-head">
+          <span class="bab-no">6</span>
+          <h2>Agentic AI for Enterprise Systems: evolusi dan struktur</h2>
+        </div>
+        <p class="lead">
+          Sumbernya dua file Prof. Azhari: PDF "Bab 5, Agentic AI for Enterprise
+          Systems" (81 halaman, 10 bagian) dan PPTX "Subbab 6.1" yang membahas
+          10 bagian yang sama dengan nomor 6.1 sampai 6.10 dan lebih banyak
+          rumus. Catatan ini mengikuti penomoran PPTX.
+        </p>
+
+        <h3>6.1 Evolusi autonomous intelligence</h3>
+        <p>
+          <b>Autonomous Intelligence</b>: kemampuan AI mengamati lingkungan,
+          memahami kondisi, mengambil keputusan, dan bertindak untuk mencapai
+          tujuan dengan tingkat intervensi manusia tertentu. Pesan kuncinya: AI
+          berubah dari <i>prediction engine</i> menjadi <i>goal-oriented action
+          system</i>.
+        </p>
+        <div class="tbl">
+          <table>
+            <tr><th>Tahap</th><th>Pengertian</th><th>Fokus</th><th>Contoh</th></tr>
+            <tr><td>Rule-Based AI</td><td>Aturan eksplisit IF-THEN</td><td>Menjalankan aturan</td><td>Credit approval rules</td></tr>
+            <tr><td>Predictive AI</td><td>Belajar dari data untuk memperkirakan hasil</td><td>Prediction</td><td>Churn prediction</td></tr>
+            <tr><td>Intelligent Agent</td><td>Mengamati lingkungan dan memilih tindakan</td><td>Perception-Action</td><td>Replenishment agent</td></tr>
+            <tr><td>AI Agent</td><td>Reasoning, memory, tools untuk satu task</td><td>Task completion</td><td>Procurement agent</td></tr>
+            <tr><td>Agentic AI</td><td>Menyusun plan dan rangkaian aksi sendiri menuju goal</td><td>Goal achievement</td><td>Customer resolution</td></tr>
+            <tr><td>Agentic System</td><td>Ekosistem agen + aplikasi enterprise + manusia + governance</td><td>Business outcome</td><td>Autonomous supply chain</td></tr>
+          </table>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 6 tahap evolusi</span><br />
+          <strong>"Rina Pergi Ikut Aji Ambil Sate"</strong><br />
+          Rule-based, Predictive, Intelligent agent, AI agent, Agentic AI,
+          Agentic System.
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Dimensi</th><th>Intelligent Agent</th><th>AI Agent</th><th>Agentic AI System</th></tr>
+            <tr><td>Tujuan</td><td>Aksi lokal</td><td>Menyelesaikan task</td><td>Business objective end-to-end</td></tr>
+            <tr><td>Reasoning</td><td>Rules, search, ML</td><td>LLM/ML + context</td><td>Hybrid, multi-stage, lintas agen</td></tr>
+            <tr><td>Planning</td><td>Terbatas/reaktif</td><td>Multi-step</td><td>Adaptif/hierarkis</td></tr>
+            <tr><td>Memory</td><td>State pendek</td><td>Context + task memory</td><td>Persistent short + long term</td></tr>
+            <tr><td>Tool use</td><td>Terbatas</td><td>API, DB, search</td><td>ERP, CRM, SCM, payment</td></tr>
+            <tr><td>Autonomy</td><td>Low-Medium</td><td>Medium-High</td><td>Governed autonomy</td></tr>
+            <tr><td>Governance</td><td>Minimal</td><td>Guardrails/permissions</td><td>Policy, audit, security, human oversight</td></tr>
+          </table>
+        </div>
+        <p>
+          Versi PDF memakai tiga kolom: Intelligent Agents (rule-based, otonomi
+          sangat rendah, terisolasi), AI Agents generatif (probabilistik/LLM,
+          co-pilot, plugin-based), dan Agentic AI System (reasoning &amp; action
+          loops, otonomi tinggi, deep enterprise fabric).
+        </p>
+
+        <h3>Lima pendorong enterprise menuju agentic AI</h3>
+        <div class="flow">
+          Prediction → Recommendation → Decision → Planning → Action →
+          Autonomous Workflow
+        </div>
+        <ol>
+          <li><b>Business Process Complexity</b>: banyak aktivitas, actor, dan dependency (Order → Payment → Inventory → Delivery → Service).</li>
+          <li><b>Dynamic Environment</b>: harga, demand, stok, risiko supplier berubah terus.</li>
+          <li><b>Long-Horizon Task</b>: goal butuh rangkaian keputusan (cari supplier → evaluasi → negosiasi → approve → PO).</li>
+          <li><b>Cross-System Integration</b>: data dan aksi tersebar di CRM, ERP, SCM, WMS, payment, API luar.</li>
+          <li><b>Autonomous Execution</b>: reasoning diubah jadi aksi nyata (buat PO, refund, reschedule shipment).</li>
+        </ol>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 5 driver</span><br />
+          <strong>"Bapak Dodi Lari Cepat Aja"</strong><br />
+          Business process complexity, Dynamic environment, Long-horizon task,
+          Cross-system integration, Autonomous execution.
+        </div>
+
+        <h3>Cognitive loop dan struktur internal agen</h3>
+        <div class="flow">
+          Observe → Understand → Reason → Plan → Act → Evaluate → Adapt →
+          Observe lagi
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 7 langkah loop</span><br />
+          <strong>"Om Udin Rajin Pergi Antar Es Alpukat"</strong><br />
+          Observe, Understand, Reason, Plan, Act, Evaluate, Adapt.
+        </div>
+        <div class="eq">
+          \[ o_t = \text{Observe}(E_t), \qquad c_t = f(o_t, h_t) \]
+          \[ P_t = (a_1, \dots, a_n), \qquad e_t = \text{Eval}(s_{t+1}, G) \]
+          \[ P_{t+1} = \text{Replan}(P_t, e_t) \]
+          <p class="eq-note">Observation, context awareness, plan, evaluasi terhadap goal, dan replanning.</p>
+          \[ A_t = \langle G, B_t, M_t, C_t, P_t, T, R_t \rangle \]
+          <p class="eq-note">
+            Goal, Belief, Memory, Context, Plan, Tools, Reasoning state. Keputusan
+            \(a_t = \pi(G, B_t, M_t, C_t, P_t, T)\), belief update
+            \(B_{t+1} = \text{Update}(B_t, o_t)\).
+          </p>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: isi \(A_t\)</span><br />
+          <strong>"Gajah Biru Makan Cilok Pakai Tusuk Rotan"</strong><br />
+          Goal, Belief, Memory, Context, Plan, Tools, Reasoning state.
+        </div>
+
+        <h3>Kasus: chatbot jadi agentic customer service</h3>
+        <p>
+          Permintaan: "pesanan belum sampai, kalau tidak bisa sampai besok,
+          batalkan dan refund". Alur: Customer Service Agent → Planner → agen
+          spesialis (CRM, Logistics, Policy, Refund) → Verify Outcome. Aturan
+          keputusannya:
+        </p>
+        <div class="eq">
+          \[ \begin{aligned} &\text{jika } P(\text{tiba besok}) \lt 0.30: \\ &\text{CancelOrder} \to \text{RefundPayment} \\ &\to \text{UpdateCRM} \to \text{NotifyCustomer} \end{aligned} \]
+        </div>
+        <p>
+          Chatbot tradisional menjelaskan status dan memberi link, lalu
+          pelanggan menyelesaikan sendiri. Agen memeriksa status dan kebijakan,
+          memanggil API logistik dan payment, dan menjalankan resolusi
+          multi-langkah.
+        </p>
+
+        <h3>Goal-driven autonomy</h3>
+        <div class="eq">
+          \[ G = \{\text{ServiceLevel} \ge 0.95,\ \text{Cost} \to \min\} \]
+          \[ a^{*} = \arg\max_a U(a) \]
+          \[ U(a) = w_1\,\text{ServiceLevel} - w_2\,\text{Cost} - w_3\,\text{Risk} \]
+          <p class="eq-note">Kandidat aksi: IncreaseOrder, ChangeSupplier, ExpediteDelivery, DelayPromotion.</p>
+        </div>
+        <p>
+          Fixed automation: IF inventory &lt; 20 → SendEmail, satu aksi tetap.
+          Agentic automation memilih di antara beberapa aksi menurut goal dan
+          state. Contoh: supplier A (cost 8, risk 2, 5 hari) vs B (cost 10, risk
+          1, 2 hari). Saat risiko stockout tinggi, B masuk akal dipilih walau
+          lebih mahal.
+        </p>
+
+        <h3>Single agent, MAS, enterprise agentic system</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Dimensi</th><th>Single-Agent</th><th>MAS</th><th>Enterprise Agentic System</th></tr>
+            <tr><td>Definisi</td><td>Satu agen persepsi sampai aksi</td><td>Banyak agen berinteraksi</td><td>Agen + sistem + workflow + policy + manusia</td></tr>
+            <tr><td>Cocok untuk</td><td>Task terbatas, sedikit tools</td><td>Masalah butuh spesialisasi</td><td>Outcome bisnis lintas fungsi</td></tr>
+            <tr><td>Koordinasi</td><td>Rendah</td><td>Menengah-tinggi</td><td>Tinggi + governance</td></tr>
+            <tr><td>Risiko inti</td><td>Overload satu agen</td><td>Konflik koordinasi</td><td>Kontrol dan akuntabilitas sistem</td></tr>
+          </table>
+        </div>
+        <p>Orchestration = task allocation + sequencing + communication + conflict handling. Menambah otonomi butuh spesialisasi plus orkestrasi, tidak cukup menambah jumlah agen.</p>
+
+        <h3>Governed autonomy</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Kontrol</th><th>Arti</th><th>Mekanisme</th></tr>
+            <tr><td>Policy</td><td>Aksi yang boleh dan tidak</td><td>Business rules, compliance, spending limit</td></tr>
+            <tr><td>Authorization</td><td>Izin akses data dan aksi</td><td>Role-based access, API scope</td></tr>
+            <tr><td>Human Oversight</td><td>Supervisi, approval, intervensi</td><td>Approval gate, exception handling</td></tr>
+            <tr><td>Auditability</td><td>Jejak keputusan dan aksi</td><td>Log, decision record</td></tr>
+            <tr><td>Guardrail</td><td>Batas teknis yang memblokir aksi tidak aman</td><td>Validation, rate limit, tool restriction</td></tr>
+          </table>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 5 kontrol governance</span><br />
+          <strong>"Pak Ahmad Hobi Angkat Galon"</strong><br />
+          Policy, Authorization, Human oversight, Auditability, Guardrail.
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Level</th><th>Mode</th><th>Peran manusia</th></tr>
+            <tr><td>L0</td><td>Manual</td><td>Mengerjakan semua</td></tr>
+            <tr><td>L1</td><td>Assistive AI</td><td>Manusia memutuskan</td></tr>
+            <tr><td>L2</td><td>Recommendation AI</td><td>Manusia menyetujui</td></tr>
+            <tr><td>L3</td><td>Semi-autonomous</td><td>Menangani exception</td></tr>
+            <tr><td>L4</td><td>Highly autonomous</td><td>Mengawasi</td></tr>
+            <tr><td>L5</td><td>Bounded autonomy</td><td>Governance oversight</td></tr>
+          </table>
+        </div>
+        <p>Contoh procurement: agen membuat PO, kalau PO &gt; $100.000 maka HumanApproval = TRUE; di bawahnya auto execute.</p>
+
+        <h3>Enam level arsitektur AI agent (PDF)</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Level</th><th>Alur</th><th>Contoh</th></tr>
+            <tr><td>01 Simple Chatbot</td><td>User → Prompt → LLM → Response</td><td>Chatbot deadline tesis</td></tr>
+            <tr><td>02 RAG Application</td><td>Query → Embed → Search vector DB → Retrieve → LLM</td><td>Asisten riset jurnal (Pinecone/Qdrant)</td></tr>
+            <tr><td>03 Single AI Agent</td><td>Goal → Planner → Agent core → Tools</td><td>Coding assistant CSV cleaning</td></tr>
+            <tr><td>04 Multi-Agent System</td><td>Share state → tiap agen jalankan peran → agregasi</td><td>Researcher, Writer, Reviewer</td></tr>
+            <tr><td>05 Autonomous Workflow</td><td>Trigger → Planner → Executor → Validator → HITL → Output</td><td>Supply chain restock, manajer approve</td></tr>
+            <tr><td>06 Enterprise AI Agent</td><td>AI gateway + runtime + SSO + audit + monitoring</td><td>HR onboarding di Azure AI</td></tr>
+          </table>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 6 level</span><br />
+          <strong>"Cari Rumah Sewa Murah Agak Elit"</strong><br />
+          Chatbot, RAG, Single agent, MAS, Autonomous workflow, Enterprise
+          agent.
+        </div>
+        <p>
+          PDF juga memuat pola agentic: ReAct loop, Reflection, Multi-agent
+          debate, Plan-and-execute, Tool use, Hierarchical agents; serta 9
+          workflow LLM: Prompt chaining, Parallelization, Orchestrator-worker,
+          Evaluator-optimizer, Router, Autonomous workflow, Reflexion, ReWOO
+          (reasoning tanpa observasi), Plan-and-execute. Arsitektur
+          "harness" di sekitar LLM: User Goal → Context Builder → LLM → Policy
+          Gate → Tools/Runtime → Verify → Accepted Result, dengan observability
+          dan constraints di setiap tahap.
+        </p>
+
+        <h3>6.2 Structural intelligence dan organisasi agen</h3>
+        <p>
+          Kemampuan mengorganisasi agen, fungsi, tools, dan workflow ke dalam
+          struktur modular. Konsepnya: modular design, agent specialization,
+          orchestration, hierarchy, task delegation. Alurnya:
+        </p>
+        <div class="flow">Enterprise Goal → Decomposition → Delegation → Coordination → Execution</div>
+        <div class="tbl">
+          <table>
+            <tr><th>Pola</th><th>Arti</th><th>Kelebihan</th><th>Risiko</th></tr>
+            <tr><td>Hierarchical</td><td>Supervisor mengatur specialist</td><td>Kontrol jelas, audit mudah</td><td>Bottleneck di supervisor</td></tr>
+            <tr><td>Peer-to-Peer</td><td>Agen setara berkoordinasi</td><td>Fleksibel, resilient</td><td>Koordinasi kompleks</td></tr>
+            <tr><td>Hybrid</td><td>Hierarki + kolaborasi peer</td><td>Seimbang kontrol dan agility</td><td>Desain lebih rumit</td></tr>
+          </table>
+        </div>
+        <div class="eq">
+          \[ A_i = \langle \text{Role}_i, \text{Capability}_i, \text{Goal}_i, \text{Tool}_i \rangle \]
+          \[ A^{*} = \arg\max_{A_i} \text{Score}(A_i, T_j) \]
+          \[ \begin{aligned} \text{Score} = \;&w_1 \text{Capability} + w_2 \text{Availability} \\ &+ w_3 \text{Performance} - w_4 \text{Cost} - w_5 \text{Risk} \end{aligned} \]
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Agen</th><th>Cap</th><th>Avail</th><th>Perf</th><th>Cost</th><th>Risk</th><th>Skor</th></tr>
+            <tr><td>A Procurement</td><td>0,95</td><td>0,80</td><td>0,90</td><td>0,60</td><td>0,20</td><td><b>0,79</b></td></tr>
+            <tr><td>B Sourcing</td><td>0,88</td><td>0,95</td><td>0,82</td><td>0,55</td><td>0,25</td><td>0,78</td></tr>
+            <tr><td>C Finance</td><td>0,55</td><td>0,90</td><td>0,95</td><td>0,40</td><td>0,15</td><td>0,67</td></tr>
+          </table>
+        </div>
+        <p>
+          Agent A dipilih walau availability B lebih tinggi: delegasi
+          mengoptimalkan objective keseluruhan. Catatan: slide tidak menulis
+          bobot \(w_1\) sampai \(w_5\), jadi skor ini tidak bisa dihitung ulang
+          dari tabel.
+        </p>
+        <p>
+          Kasus ERP/SCM: Supply Chain Orchestrator membawahi Demand, Inventory,
+          Production, Procurement, Logistics Agent. Demand surge → Demand +
+          Inventory hitung ulang forecast; stok di bawah safety → Procurement
+          cari supplier; kendala produksi → Production reschedule (ERP/MES);
+          risiko kiriman → Logistics pilih carrier lain (TMS).
+        </p>
+        <p>
+          Saran praktis (PDF): prinsip <b>loose coupling</b>, pakai satu
+          <b>orchestrator</b> sebagai "manajer", bangun <b>monitoring
+          dashboard</b>, dan <b>standardisasi API</b>. Contoh di ERP: agen jadi
+          auditor real-time laporan keuangan; SCM: pesan bahan baku otomatis di
+          titik kritis; CRM: promosi per segmen; akses data lewat API gateway.
+        </p>
+
+        <h3>6.3 Knowledge, action, and connectivity fabric</h3>
+        <p>
+          Lapisan yang menghubungkan knowledge, memory, data, API, tools, dan
+          mekanisme trust supaya agen memutuskan berdasarkan informasi valid dan
+          bisa bertindak nyata. Prinsipnya: Knowledge + Trust + Connectivity +
+          Tools → Reliable Agentic Action.
+        </p>
+        <div class="tbl">
+          <table>
+            <tr><th>Komponen</th><th>Contoh</th></tr>
+            <tr><td>Belief</td><td>"Customer X = premium"</td></tr>
+            <tr><td>Knowledge Graph</td><td>Customer → Order → Product → Supplier</td></tr>
+            <tr><td>Trust Management</td><td>Reliability, authority, consistency sumber</td></tr>
+            <tr><td>External Knowledge</td><td>Tren pasar, cuaca, berita, kompetitor</td></tr>
+            <tr><td>API Connectivity</td><td>CRM, ERP, payment, logistics API</td></tr>
+            <tr><td>Tool Use</td><td>Search, query database, transaksi</td></tr>
+          </table>
+        </div>
+        <div class="eq">
+          \[ KG = (V, E) \qquad B_{t+1} = \text{Update}(B_t, o_t) \]
+          \[ \text{Trust}(\text{Source}_i) = \alpha R_i + \beta A_i + \gamma C_i \]
+          <p class="eq-note">\(R\) reliability, \(A\) authority, \(C\) consistency. Data dipakai kalau \(\text{Trust} \ge \tau\).</p>
+        </div>
+        <div class="flow">Retrieve Knowledge → Validate Trust → Reason → Call API/Tool → Execute Action</div>
+        <p>
+          Versi PDF: manajemen belief &amp; trust (verifikasi sumber, kepercayaan
+          dinamis, mitigasi halusinasi lewat cross-referencing, audit trail),
+          peran knowledge graph (representasi entitas, pencarian semantik,
+          analisis dampak gangguan supplier, integrasi data silo jadi single
+          source of truth), dan Enterprise Data Fabric (API connectivity, data
+          virtualization, security protocol seperti OAuth2, real-time streaming
+          dengan Kafka). Saran: kurasi data kontinu, implementasi RAG, skema
+          metadata, feedback loop dari subject matter expert.
+        </p>
+        <p>
+          Kasus CRM + data pasar: premium + demand naik → penawaran premium;
+          riwayat komplain + sinyal pasar negatif → intervensi retensi;
+          engagement rendah + sensitif harga → diskon terarah dengan batas.
+        </p>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Beda Intelligent Agent, AI Agent, Agentic AI System (tabel 7 dimensi).</li>
+            <li>5 driver enterprise menuju agentic AI dan 7 langkah cognitive loop.</li>
+            <li>Struktur \(A_t = \langle G, B_t, M_t, C_t, P_t, T, R_t \rangle\).</li>
+            <li>Level otonomi L0 sampai L5 dan aturan PO &gt; $100k.</li>
+            <li>Pola organisasi hierarchical / peer-to-peer / hybrid, rumus delegation score, rumus trust score.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="e6b">
+        <div class="bab-head">
+          <span class="bab-no">6.4</span>
+          <h2>Keputusan kognitif, adaptive learning, emergent behavior</h2>
+        </div>
+        <p class="lead">
+          Bagaimana agen menalar di bawah ketidakpastian, belajar dari
+          feedback, dan apa yang terjadi saat banyak agen berinteraksi.
+        </p>
+
+        <h3>6.4 Cognitive-autonomous decision mechanisms</h3>
+        <div class="flow">Observe → Infer → Evaluate → Decide → Act</div>
+        <div class="tbl">
+          <table>
+            <tr><th>Model penalaran</th><th>Cocok untuk</th><th>Contoh</th></tr>
+            <tr><td>Rule-Based</td><td>Policy, compliance, logika deterministik</td><td>Aturan kredit</td></tr>
+            <tr><td>Probabilistic</td><td>Risiko, fraud, forecasting</td><td>Peluang fraud</td></tr>
+            <tr><td>Neuro-Symbolic</td><td>Penalaran kompleks + constraint</td><td>Agen finansial/compliance</td></tr>
+          </table>
+        </div>
+        <p>
+          PDF menambahkan <b>Hybrid Approach</b>: kombinasi model supaya agen
+          kreatif tapi tetap patuh batasan bisnis. Saran: untuk risiko hukum
+          tinggi pakai model simbolik/rule-based yang hasilnya bisa diprediksi
+          100%, pasang threshold kepercayaan untuk human-in-the-loop, pastikan
+          traceability, dan benchmark rutin terhadap data historis.
+        </p>
+        <div class="eq">
+          \[ P(H \mid E) = \frac{P(E \mid H)\, P(H)}{P(E)} \]
+          \[ a^{*} = \arg\max_a \sum_s P(s \mid E)\, U(a, s) \]
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Outcome</th><th>Posterior</th><th>Utility invest</th><th>Kontribusi</th></tr>
+            <tr><td>Growth</td><td>0,60</td><td>+100</td><td>+60,0</td></tr>
+            <tr><td>Stable</td><td>0,25</td><td>+30</td><td>+7,5</td></tr>
+            <tr><td>Loss</td><td>0,15</td><td>−120</td><td>−18,0</td></tr>
+            <tr><td><b>Total</b></td><td>1,00</td><td></td><td><b>+49,5</b></td></tr>
+          </table>
+        </div>
+        <p>
+          Hybrid decision: Decision = f(ML score, Rules, KG, Context, Risk
+          limits). Contoh agen kredit: probabilitas bayar tinggi + exposure di
+          bawah limit → auto-approve; menengah + transaksi besar → human
+          review; rendah + melanggar policy → reject. Alur risk management:
+          Market/Financial data → Bayesian inference → Expected utility →
+          Policy gate → Action.
+        </p>
+        <p>
+          Aplikasi di PDF: risk management (deteksi anomali, simulasi skenario
+          what-if, mitigasi otomatis, prioritas risiko) dan supply chain
+          (dynamic re-routing, load balancing gudang, inventory replenishment
+          dengan negosiasi otomatis, penyelesaian sengketa lewat smart
+          contract).
+        </p>
+
+        <h3>6.5 Adaptive learning, context awareness, meta-learning</h3>
+        <div class="flow">Experience → Feedback → Learning → Adaptation → Improved Policy</div>
+        <div class="eq">
+          \[ \begin{aligned} Q(s_t,a_t) \leftarrow\; &Q(s_t,a_t) + \alpha\big[r_t \\ &+ \gamma \max_a Q(s_{t+1},a) - Q(s_t,a_t)\big] \end{aligned} \]
+          <p class="eq-note">Contoh slide: \(Q = 4,\ \alpha = 0.2,\ r = 3,\ \gamma = 0.9,\ \max Q' = 5\) → \(Q_{\text{baru}} = 4.7\).</p>
+          \[ a_t = \pi(G, M_t, C_t, s_t) \]
+          <p class="eq-note">Context-aware policy: goal + memory + context + state.</p>
+          \[ \theta' = \theta - \alpha \nabla_\theta L_{\text{task}}, \qquad \theta \leftarrow \theta - \beta \nabla_\theta L_{\text{meta}}(\theta') \]
+          <p class="eq-note">Meta-learning: belajar cara belajar supaya cepat beradaptasi ke task baru.</p>
+        </div>
+        <p>
+          Konteks dalam PDF: situational adaptation (gaya komunikasi sesuai
+          urgensi), market dynamics (harga kompetitor memicu diskon), temporal
+          context (jam kerja vs libur), user persona (manajer vs staf teknis).
+          Mekanisme self-improvement: feedback reflection, hyperparameter
+          tuning, efisiensi data (few-shot), cross-task transfer. Saran: enable
+          continual learning tanpa catastrophic forgetting, diversifikasi sumber
+          belajar, monitoring drift, evaluasi berkala. Kasus adaptive marketing:
+          \(a^* = \arg\max_a Q(\text{Context}, a)\), email personal yang
+          berhasil memberi reward positif, iklan yang diabaikan dikurangi.
+        </p>
+        <p>
+          PDF juga membandingkan <b>batch inference</b> (latensi tinggi,
+          throughput besar, murah; contoh scoring malam hari) dan
+          <b>real-time inference</b> (latensi milidetik, lebih mahal; contoh
+          chatbot, fraud detection live).
+        </p>
+
+        <h3>6.6 Emergent behavior</h3>
+        <p>
+          Perilaku tingkat sistem yang tidak diprogram di satu agen, tapi muncul
+          dari interaksi, koordinasi, kompetisi, feedback, dan adaptasi.
+        </p>
+        <div class="eq">
+          \[ a_i(t) = \pi_i(s_i(t), M_i(t)) \]
+          \[ S_{t+1} = F(S_t, a_1, \dots, a_n) \]
+          \[ E \neq \text{Behavior}(A_1) + \dots + \text{Behavior}(A_n) \]
+          <p class="eq-note">Emergence tidak aditif. Optimasi lokal tidak menjamin optimum global.</p>
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Positive emergence</th><th>Risky emergence</th></tr>
+            <tr><td>Dynamic route optimization</td><td>Stok bergerak terlalu agresif</td></tr>
+            <tr><td>Adaptive load balancing</td><td>Perebutan sumber daya</td></tr>
+            <tr><td>Supplier baru ditemukan</td><td>Eskalasi harga</td></tr>
+            <tr><td>Koordinasi lebih cepat</td><td>Feedback amplification</td></tr>
+          </table>
+        </div>
+        <p>
+          Kontrol: monitoring, guardrail, governance, human escalation, kill
+          switch/safe mode. Aturan:
+          \(\text{Allow} \iff \text{PolicyValid} \wedge \text{Authorized} \wedge
+          \text{Risk} \le \text{Limit}\); eskalasi kalau RiskIndex
+          \(\gt \tau_{\text{risk}}\). Kasus logistik: tiap agen meminimalkan
+          biaya kirim lokal, hasilnya efisien tapi stok menumpuk di satu gudang
+          (high local efficiency ≠ optimal global inventory).
+        </p>
+        <p>
+          PDF: fenomenanya swarm intelligence (seperti koloni semut), unplanned
+          synergy, visualisasi pola, kompleksitas adaptif; risikonya efek domino
+          dan instabilitas (loop); etikanya akuntabilitas, bias tersembunyi,
+          keselarasan nilai, transparansi (explainable AI). Saran: simulasi
+          sandbox, monitoring anomali, kill-switch, review manusia.
+        </p>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Tiga model penalaran + hybrid/neuro-symbolic, kapan pakai yang mana.</li>
+            <li>Teorema Bayes dan expected utility (contoh +49,5).</li>
+            <li>Q-learning update (contoh 4,7) dan meta-gradient.</li>
+            <li>Definisi emergent behavior, positif vs berisiko, dan mekanisme kontrolnya.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="e6c">
+        <div class="bab-head">
+          <span class="bab-no">6.7</span>
+          <h2>Engineering, produksi, assurance, transformasi</h2>
+        </div>
+        <p class="lead">
+          Empat lapisan terakhir: membangun (6.7), menjalankan (6.8),
+          mengendalikan (6.9), dan mengubah enterprise (6.10). Build it → Run it
+          → Control it → Transform the enterprise.
+        </p>
+
+        <h3>6.7 Agentic engineering and system construction</h3>
+        <div class="flow">Discover → Design → Build → Integrate → Test → Deploy → Observe</div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: lifecycle 7 tahap</span><br />
+          <strong>"Dua Dara Beli Ikan Tongkol Di Oasis"</strong><br />
+          Discover, Design, Build, Integrate, Test, Deploy, Observe.
+        </div>
+        <div class="eq">
+          \[ A_i = \langle \text{Role}_i, \text{Goal}_i, \text{Tool}_i, \text{Memory}_i, \text{Policy}_i \rangle \]
+          <p class="eq-note">Rancang tiap agen sebagai komponen software yang terbatas, tidak sebagai prompt yang berdiri sendiri.</p>
+        </div>
+        <p>
+          Legacy integration: Finance Agent → Integration layer (API, adapter,
+          data mapper ke canonical model) → legacy accounting + cloud analytics.
+          Prinsipnya: logika agen jangan bergantung pada protokol internal yang
+          rapuh, pertahankan nilai sistem lama dan modernkan antarmukanya. PDF
+          menyebut empat strategi: wrapper API, RPA sebagai "tangan" agen, data
+          synchronization ke data lake, phased migration.
+        </p>
+        <div class="tbl">
+          <table>
+            <tr><th>Quality gate</th><th>Pertanyaan</th><th>Metrik</th></tr>
+            <tr><td>Functional</td><td>Task selesai sesuai requirement?</td><td>Task success</td></tr>
+            <tr><td>Integration</td><td>Interaksi benar dengan ERP/API/legacy?</td><td>Contract test, schema validation</td></tr>
+            <tr><td>Safety</td><td>Tetap dalam policy dan otorisasi?</td><td>Policy violation rate</td></tr>
+            <tr><td>Load</td><td>Stabil saat concurrency naik?</td><td>Throughput, latency</td></tr>
+            <tr><td>Regression</td><td>Perubahan baru merusak perilaku lama?</td><td>Scenario benchmark</td></tr>
+          </table>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 5 quality gate</span><br />
+          <strong>"Fifi Ingin Sate Lontong Rebus"</strong><br />
+          Functional, Integration, Safety, Load, Regression.
+        </div>
+        <p>
+          AgentOps (PDF): continuous integration, versioning penalaran
+          (rollback logika), continuous monitoring, automated testing. Praktik
+          cloud: serverless agents, containerization Docker/K8s, auto-scaling,
+          distributed orchestration via service mesh. Saran: modularitas
+          logika, standardisasi logging langkah penalaran, security by design
+          (least privilege), framework matang (LangChain, Haystack, Semantic
+          Kernel). Kapasitas \(\propto\) instances × throughput per instance.
+        </p>
+
+        <h3>6.8 Production intelligence infrastructure</h3>
+        <p>Agent + Runtime + Infrastructure + Deployment + Monitoring = Production Agentic System.</p>
+        <div class="flow">Code → Build → Test → Security scan → Deploy → Monitor</div>
+        <div class="eq">
+          \[ \text{FailureDetected} \Rightarrow \text{Rollback}(v_n \to v_{n-1}) \]
+          \[ N_t \ge \left\lceil \frac{\lambda_t}{\mu} \right\rceil \]
+          <p class="eq-note">\(\lambda_t\) laju request, \(\mu\) kapasitas satu instance, \(N_t\) jumlah instance minimum (auto-scaling).</p>
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Metrik produksi</th><th>KPI</th></tr>
+            <tr><td>Availability</td><td>Uptime / SLO</td></tr>
+            <tr><td>Latency</td><td>p50 / p95 / p99</td></tr>
+            <tr><td>Throughput</td><td>Tasks/minute</td></tr>
+            <tr><td>Error rate</td><td>% gagal</td></tr>
+            <tr><td>Cost per task</td><td>$/task</td></tr>
+            <tr><td>Recovery time</td><td>MTTR</td></tr>
+          </table>
+        </div>
+        <p>
+          Tantangan runtime (PDF): latensi penalaran, konsumsi sumber daya
+          (token, GPU), state management di sistem terdistribusi, concurrency
+          (dua agen update record yang sama). Optimasi edge &amp; cloud: edge
+          inference, cloud heavy-lifting, caching hasil penalaran, load
+          balancing cerdas. Data: vector database, pipeline efisien, cold vs hot
+          data, governance (GDPR/UU PDP). Saran: health checks, multi-model
+          (model cadangan), limit token per departemen, disaster recovery plan.
+          Multi-cloud: control plane terpusat (routing, policy, scaling), agen
+          tersebar di Cloud A, Cloud B, private cloud.
+        </p>
+
+        <h3>6.9 Operational assurance and responsible autonomy</h3>
+        <div class="eq">
+          \[ \begin{aligned} &\text{Autonomy} + \text{Control} \\ &+ \text{Audit} + \text{Accountability} \\ &= \text{Responsible Autonomy} \end{aligned} \]
+          \[ \begin{aligned} \text{Action}(a) \text{ allowed} \iff\; &\text{Authorized}(a) \\ &\wedge \text{PolicyValid}(a) \\ &\wedge \text{Risk}(a) \le \tau \end{aligned} \]
+          \[ \begin{aligned} P = \;&w_1 \text{Accuracy} + w_2 \text{TaskSuccess} \\ &+ w_3 \text{Latency}^{-1} + w_4 \text{Compliance} \\ &- w_5 \text{ErrorRate} \end{aligned} \]
+          \[ \begin{aligned} \text{Log}_t = \langle &\text{Agent}, \text{Input}, \text{Decision}, \\ &\text{Action}, \text{Time}, \text{Result} \rangle \end{aligned} \]
+        </div>
+        <div class="flow">Proposed action → Authorization → Policy check → Risk gate (≤ τ?) → Execute, atau ke Human</div>
+        <p>
+          Komponen assurance: performance evaluation, trust, alignment,
+          governance, compliance, auditability. Metrik PDF: Goal Completion
+          Rate, Reasoning Accuracy (vs golden set), Resource Efficiency, Safety
+          Violation Count. Strategi trust &amp; alignment: stakeholder
+          transparency, value constraints, RLHF, Constitutional AI. Audit: log
+          traceability (provenance), compliance automation, bias auditing,
+          standar ISO/IEC. Saran: role-based access, red teaming, jelaskan
+          "why", audit pihak ketiga. Sifat audit log: traceability,
+          reproducibility, evidence, accountability.
+        </p>
+
+        <h3>6.10 Enterprise transformation and agentic economy</h3>
+        <div class="flow">Automation → Intelligent Workflow → Agentic Enterprise → Agentic Economy</div>
+        <div class="tbl">
+          <table>
+            <tr><th>Dimensi</th><th>Traditional</th><th>Agentic Enterprise</th></tr>
+            <tr><td>Process</td><td>Manual/workflow</td><td>Goal-driven autonomous workflow</td></tr>
+            <tr><td>Decision</td><td>Human-centered</td><td>Human + agent</td></tr>
+            <tr><td>Organization</td><td>Silo fungsional</td><td>Human-agent teams</td></tr>
+            <tr><td>Business model</td><td>Produk/jasa</td><td>Intelligent service</td></tr>
+            <tr><td>Operations</td><td>Reaktif</td><td>Adaptif dan prediktif</td></tr>
+          </table>
+        </div>
+        <div class="eq">
+          \[ \text{Value}_A = \text{LaborSaving} + \text{ProcessSpeed} \]
+          \[ \begin{aligned} \text{Value}_{\text{Agentic}} = \;&\text{Automation} \\ &+ \text{DecisionQuality} \\ &+ \text{Scalability} \\ &+ \text{Personalization} \\ &+ \text{NewRevenue} \end{aligned} \]
+        </div>
+        <p>
+          Model bisnis baru (PDF): Outcome-as-a-Service, hyper-personalization
+          scale, direct-to-agent marketing, subscription for autonomy. Agentic
+          economy: agent-to-agent negotiation, autonomous procurement,
+          micro-payments antar agen, ekosistem terdesentralisasi. Tenaga kerja
+          (urut tangga 1 sampai 4): shift to supervision, new roles (Agent
+          Orchestrator, AI Ethicist, Knowledge Engineer), reskilling, augmented
+          productivity. Kasus HR &amp; payroll: Attendance + Contract + Overtime
+          + Tax + Benefits → PayrollCalculation.
+        </p>
+
+        <h3>Sintesis: komponen sistem enterprise agentic</h3>
+        <div class="eq">\[ EAS = A + D + T + W + I + G + H \]</div>
+        <p>Agents, Data, Tools, Workflows, Infrastructure, Governance, Human oversight.</p>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: EAS</span><br />
+          <strong>"Ada Dua Tukang Warung Ingin Gaji Harian"</strong><br />
+          Agents, Data, Tools, Workflows, Infrastructure, Governance, Human.
+        </div>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Lifecycle engineering 7 tahap dan 5 quality gate.</li>
+            <li>Rumus auto-scaling \(N_t \ge \lceil \lambda_t / \mu \rceil\) dan rollback.</li>
+            <li>Rumus responsible autonomy (Authorized ∧ PolicyValid ∧ Risk ≤ τ) dan isi audit log.</li>
+            <li>Model bisnis era agentic dan perubahan struktur tenaga kerja.</li>
+            <li>EAS = A + D + T + W + I + G + H.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="hai">
+        <div class="bab-head">
+          <span class="bab-no">H</span>
+          <h2>Human-AI Collaboration dan Co-Intelligence</h2>
+        </div>
+        <p class="lead">
+          Dua konsep yang mirip tapi beda fokus. <b>Collaboration</b>: kerja
+          sama manusia dan AI lewat pembagian tugas, pertukaran informasi,
+          koordinasi, dan keputusan. <b>Co-Intelligence</b>: integrasi kemampuan
+          kognitif manusia dan AI sehingga lahir kecerdasan gabungan. Co-
+          intelligence tidak otomatis tercapai hanya karena manusia memakai AI.
+        </p>
+
+        <div class="tbl">
+          <table>
+            <tr><th>Dimensi</th><th>Human</th><th>AI</th><th>Collaboration</th><th>Co-Intelligence</th></tr>
+            <tr><td>Subjek</td><td>Manusia</td><td>Sistem AI</td><td>Manusia dan AI</td><td>Kecerdasan gabungan</td></tr>
+            <tr><td>Penalaran</td><td>Pengalaman, intuisi</td><td>Model, data</td><td>Pembagian aktivitas penalaran</td><td>Integrasi penalaran</td></tr>
+            <tr><td>Keputusan</td><td>Manusia</td><td>AI dalam ruang otorisasi</td><td>Sesuai peran</td><td>Sintesis penalaran keduanya</td></tr>
+            <tr><td>Contoh</td><td>Dokter diagnosis</td><td>AI deteksi tumor</td><td>AI membantu dokter</td><td>Dokter dan AI menyusun keputusan klinis bersama</td></tr>
+          </table>
+        </div>
+        <p>
+          Kenapa perlu: AI unggul di komputasi, pola, otomasi skala besar;
+          manusia unggul di konteks sosial, tujuan organisasi, nilai, tanggung
+          jawab, etika. Contoh: jutaan transaksi (AI deteksi anomali, manusia
+          menilai legalitas), krisis (AI prediksi risiko, manusia menentukan
+          kebijakan).
+        </p>
+
+        <h3>9 tahap mekanisme co-intelligence</h3>
+        <div class="flow">
+          Perception → Understanding → Reasoning → Knowledge Sharing → Joint
+          Planning → Negotiation → Decision-Making → Action → Evaluation &amp;
+          Learning
+        </div>
+
+        <h3>Model matematika</h3>
+        <div class="eq">
+          \[ \mathcal S_{HA} = \langle H, A, E, G, K, C, D, F \rangle \]
+          <p class="eq-note">
+            Manusia, agen AI, lingkungan enterprise, tujuan, pengetahuan
+            bersama, komunikasi/koordinasi, mekanisme keputusan, umpan balik.
+          </p>
+          \[ K_{HA} = \Phi(K_H, K_A, E) \]
+          <p class="eq-note">\(\Phi\) fungsi integrasi pengetahuan, termasuk rekonsiliasi konflik informasi.</p>
+          \[ d^{*} = \arg\max_{d \in \mathcal D_{\text{valid}}} \big[\alpha U_H(d) + \beta U_A(d) - \lambda R(d)\big] \]
+          <p class="eq-note">
+            \(\alpha + \beta = 1\) bobot kontribusi manusia dan AI, \(\lambda\)
+            bobot risiko, \(\mathcal D_{\text{valid}}\) keputusan yang memenuhi
+            regulasi dan kebijakan. Materi menegaskan ini satu formulasi untuk
+            belajar, tidak berlaku universal.
+          </p>
+        </div>
+
+        <h3>Studi kasus utama: global supply chain</h3>
+        <p>
+          Retail 500 toko, 20 gudang, 100 supplier, 50.000 produk. Pasangan
+          manusia-agen: CEO ↔ Strategic Agent, CFO ↔ Financial Agent, Marketing
+          Director ↔ Market Intelligence, Procurement Manager ↔ Negotiation,
+          Inventory Manager ↔ Inventory, Logistics Manager ↔ Logistics,
+          Warehouse Operator ↔ Robotics, Risk Manager ↔ Risk Intelligence.
+          <b>Co-Intelligence Orchestrator</b> membagi tugas, mengatur otorisasi,
+          dan menyelesaikan konflik.
+        </p>
+        <div class="tbl">
+          <table>
+            <tr><th>Agen</th><th>Model</th></tr>
+            <tr><td>Demand Prediction</td><td>LSTM, Temporal Fusion Transformer</td></tr>
+            <tr><td>Financial</td><td>XGBoost, Monte Carlo</td></tr>
+            <tr><td>Inventory</td><td>Reinforcement Learning</td></tr>
+            <tr><td>Negotiation</td><td>Game theory, multi-agent negotiation</td></tr>
+            <tr><td>Logistics</td><td>Vehicle Routing Problem</td></tr>
+            <tr><td>Strategic</td><td>LLM, Agentic RAG</td></tr>
+            <tr><td>Monitoring</td><td>Isolation Forest</td></tr>
+            <tr><td>Robotics</td><td>Computer vision, motion planning</td></tr>
+          </table>
+        </div>
+        <p>
+          Permintaan naik 10.000 → 18.000 unit dalam 7 hari, stok 12.000, jadi
+          butuh tambahan <b>6.000</b>. Supplier A (Rp90.000, kapasitas 4.000, 5
+          hari, risiko 15%, kualitas 88), B (Rp94.000, 6.000, 2 hari, 5%, 95), C
+          (Rp98.000, 8.000, 1 hari, 2%, 97). A tidak sanggup 6.000 sendirian. AI
+          condong ke B karena lebih murah dari C. Lalu manusia tahu B sedang
+          konflik tenaga kerja yang belum tercatat di database. Info itu masuk
+          ke sistem, AI memperbarui risiko, rekomendasi berubah. Inilah
+          integrasi pengetahuan manusia dan AI.
+        </p>
+
+        <h3>6 jenis Human-AI Collaboration</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Jenis</th><th>Manusia</th><th>AI</th><th>Mekanisme</th><th>Contoh nyata</th></tr>
+            <tr><td>Assistive</td><td>Pelaksana utama</td><td>Membantu</td><td>Human → AI → Human</td><td>Morgan Stanley AI Debrief (2024)</td></tr>
+            <tr><td>Advisory</td><td>Pengambil keputusan</td><td>Penasihat</td><td>AI → Human → Action</td><td>DeepMind CoDoC (false positive −25%, retrospektif)</td></tr>
+            <tr><td>Interactive</td><td>Mitra kerja</td><td>Mitra kerja</td><td>Human ↔ AI</td><td>Airbus-Autodesk generative design</td></tr>
+            <tr><td>Supervisory</td><td>Pengawas</td><td>Pelaksana</td><td>AI → Action → Monitoring</td><td>Fraud detection Mastercard/bank</td></tr>
+            <tr><td>Delegative</td><td>Pemberi tujuan</td><td>Perencana + pelaksana</td><td>Goal → Agent → Action</td><td>Walmart-Pactum negosiasi supplier</td></tr>
+            <tr><td>Physical</td><td>Operator, mitra fisik</td><td>Robot cerdas</td><td>Human ↔ Robot ↔ Env</td><td>Amazon Robotics (Proteus)</td></tr>
+          </table>
+        </div>
+        <div class="hafal">
+          <span class="eyebrow">Jembatan keledai: 6 jenis collaboration</span
+          ><br />
+          <strong>"Ani Ajak Ibu Sarapan Di Pasar"</strong><br />
+          Assistive, Advisory, Interactive, Supervisory, Delegative, Physical.
+        </div>
+        <p>
+          Contoh supervisory (data simulasi): TR-001 Rp200.000 risk 0,04 →
+          diteruskan; TR-002 Rp7,5 juta risk 0,65 → verifikasi tambahan;
+          TR-003 Rp35 juta risk 0,97 → ditahan dan diperiksa. Delegative:
+          manajer memberi mandat, agen negosiasi, kalau penawaran keluar batas
+          kasus dialihkan ke manajer.
+        </p>
+
+        <h3>Tingkat keterlibatan manusia</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Model</th><th>Peran AI</th><th>Peran manusia</th><th>Risiko operasional</th></tr>
+            <tr><td>Human-in-the-loop (HITL)</td><td>Rekomendasi, pemroses awal</td><td>Keputusan akhir, verifikator wajib</td><td>Tinggi</td></tr>
+            <tr><td>Human-on-the-loop (HOTL)</td><td>Pelaksana otonom tugas rutin</td><td>Supervisor, penangan anomali</td><td>Sedang</td></tr>
+            <tr><td>Human-out-of-the-loop (HOOTL)</td><td>Eksekutor penuh</td><td>Pembuat guardrail, penilai hasil</td><td>Rendah / ultra-cepat</td></tr>
+            <tr><td>Co-Creation (augmentasi kognitif)</td><td>Co-pilot, generator alternatif</td><td>Pengarah, kurator</td><td>Bervariasi</td></tr>
+          </table>
+        </div>
+        <p>
+          HOOTL tidak membebaskan perusahaan dari tanggung jawab manusia: tata
+          kelola, audit, batas keamanan, dan mekanisme penghentian tetap wajib.
+          Contoh di materi: HITL Mayo Clinic &amp; PathAI dan JPMorgan COiN;
+          HOTL Mastercard Decision Intelligence dan DHL; delegasi terkendali
+          Ocado dan high-frequency trading; co-creation Accenture + GitHub
+          Copilot dan Coca-Cola.
+        </p>
+
+        <h3>4 jenis Co-Intelligence</h3>
+        <div class="tbl">
+          <table>
+            <tr><th>Dimensi</th><th>Augmentative</th><th>Collaborative</th><th>Agentic</th><th>Physical</th></tr>
+            <tr><td>Fokus</td><td>Tingkatkan kemampuan manusia</td><td>Penalaran bersama</td><td>Otonomi berbasis tujuan</td><td>Dunia fisik</td></tr>
+            <tr><td>Hubungan</td><td>Human + AI tools</td><td>Human ↔ AI</td><td>Human ↔ AI agents</td><td>Human ↔ AI ↔ Robot</td></tr>
+            <tr><td>Otonomi AI</td><td>Rendah-menengah</td><td>Menengah</td><td>Menengah-tinggi</td><td>Tergantung keselamatan</td></tr>
+            <tr><td>Kasus</td><td>Siemens Industrial Copilot</td><td>Airbus Bionic Partition</td><td>Honeywell-Pactum</td><td>Amazon Proteus &amp; Vulcan</td></tr>
+          </table>
+        </div>
+        <div class="eq">
+          \[ I_{HA} = \Phi(I_H, \Delta I_A) \]
+          <p class="eq-note">Augmentative: AI menambah kemampuan manusia, manusia tetap pengendali.</p>
+          \[ K_H^{t+1} = f_H(K_H^t, K_A^t), \qquad K_A^{t+1} = f_A(K_A^t, K_H^t) \]
+          <p class="eq-note">Collaborative: pengetahuan saling memperbarui secara iteratif.</p>
+          \[ a_i = \langle P_i, R_i, M_i, G_i, \Pi_i, T_i, C_i \rangle \]
+          <p class="eq-note">Agentic: persepsi, penalaran, memori, tujuan, kebijakan perencanaan, tools, komunikasi.</p>
+          \[ \mathcal S_P = \langle H, A, R, S, U, E_P \rangle \]
+          <p class="eq-note">Physical: manusia, AI, robot, sensor, aktuator, lingkungan fisik.</p>
+        </div>
+        <p>
+          Airbus: desain hampir 50% lebih ringan (laporan Autodesk Research).
+          Ilustrasi berat komponen di materi: human saja 100 kg, komputasi saja
+          62 kg, gabungan 55 kg (simulasi, bukan data Airbus). Optimasi massa
+          dengan batas \(\sigma_{\max} \le \sigma_{\text{allow}}\) dan
+          \(\delta_{\max} \le \delta_{\text{allow}}\), batasnya ditentukan
+          manusia. Honeywell-Pactum: lebih dari 2.500 negosiasi, sekitar USD
+          500 juta spend (laporan vendor).
+        </p>
+        <div class="tbl">
+          <table>
+            <tr><th>Negosiasi (simulasi)</th><th>Harga/unit</th><th>Termin</th></tr>
+            <tr><td>Penawaran awal supplier</td><td>Rp100.000</td><td>30 hari</td></tr>
+            <tr><td>Penawaran pertama AI</td><td>Rp90.000</td><td>60 hari</td></tr>
+            <tr><td>Counteroffer supplier</td><td>Rp96.000</td><td>45 hari</td></tr>
+            <tr><td>Counteroffer AI</td><td>Rp94.000</td><td>60 hari</td></tr>
+            <tr><td>Kesepakatan</td><td>Rp95.000</td><td>60 hari</td></tr>
+          </table>
+        </div>
+        <p>Untuk 100.000 unit: saving \((100.000 - 95.000) \times 100.000 =\) <b>Rp500.000.000</b>.</p>
+
+        <h3>Apakah Human + AI selalu lebih cerdas?</h3>
+        <p>
+          Meta-analisis Vaccaro, Almaatouq &amp; Malone (2024, Nature Human
+          Behaviour; 106 eksperimen, 370 effect size): kombinasi manusia-AI rata-
+          rata lebih baik dari manusia saja, tapi tidak selalu mengalahkan pihak
+          terbaik di antara manusia atau AI yang bekerja sendiri.
+        </p>
+        <div class="eq">
+          \[ \Delta_{\text{aug}} = P_{HA} - P_H \]
+          \[ \Delta_{\text{syn}} = P_{HA} - \max(P_H, P_A) \]
+          <p class="eq-note">Augmentation membandingkan dengan manusia saja; synergy membandingkan dengan yang terbaik dari keduanya.</p>
+        </div>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Beda Human-AI Collaboration dan Co-Intelligence.</li>
+            <li>6 jenis collaboration dan 4 jenis co-intelligence, masing-masing dengan contoh perusahaan.</li>
+            <li>HITL vs HOTL vs HOOTL.</li>
+            <li>Rumus \(d^*\) dan \(\Delta_{\text{aug}}\) vs \(\Delta_{\text{syn}}\).</li>
+            <li>Kasus supplier B: kenapa info manusia mengubah keputusan AI.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="rag">
+        <div class="bab-head">
+          <span class="bab-no">R</span>
+          <h2>Agentic RAG, knowledge graph, neuro-symbolic AI</h2>
+        </div>
+        <p class="lead">
+          Modul minggu ke-7. Benang merahnya satu kalimat di akhir modul:
+          <b>Relevant Information ≠ Verified Evidence ≠ Valid Inference ≠
+          Feasible Decision</b>. Relevan belum tentu terbukti, terbukti belum
+          tentu inferensinya sah, dan inferensi sah belum tentu keputusannya
+          layak.
+        </p>
+
+        <h3>RAG dasar</h3>
+        <div class="eq">
+          \[ D_q = \text{Retrieve}(q, D, k), \qquad y = G_\theta(q, D_q) \]
+          \[ p(y \mid q) = \sum_{z \in D_k} p_\eta(z \mid q) \prod_{i=1}^{m} p_\theta(y_i \mid q, z, y_{\lt i}) \]
+          <p class="eq-note">RAG-Sequence memarginalkan dokumen laten. Peluang ini bukan peluang kebenaran fakta.</p>
+        </div>
+        <p>
+          Contoh: \(p(d_1 \mid q) = 0.7,\ p(d_2 \mid q) = 0.3,\ p(y \mid q, d_1)
+          = 0.8,\ p(y \mid q, d_2) = 0.4\) → \(p(y \mid q) = 0.68\). RAG
+          mengatasi pengetahuan usang, data privat, halusinasi, keterlacakan,
+          batas konteks; keterbatasannya: indeks bisa usang, hak akses, jawaban
+          tetap bisa tidak didukung, sitasi bisa keliru.
+        </p>
+        <div class="tbl">
+          <table>
+            <tr><th>Jenis RAG</th><th>Ciri</th><th>Tantangan</th></tr>
+            <tr><td>Naive</td><td>Retrieve sekali lalu generate</td><td>Retrieval pasif</td></tr>
+            <tr><td>Advanced</td><td>Rewriting, filtering, reranking</td><td>Pipeline kompleks</td></tr>
+            <tr><td>Modular</td><td>Rute komponen dan tools</td><td>Overhead integrasi</td></tr>
+            <tr><td>Hybrid</td><td>Sparse + dense</td><td>Kalibrasi fusion</td></tr>
+            <tr><td>GraphRAG</td><td>Relasi dan komunitas graph</td><td>Kualitas konstruksi graph</td></tr>
+            <tr><td>Agentic</td><td>Policy memilih tools, retrieval berulang</td><td>Biaya, infinite loop</td></tr>
+            <tr><td>Multimodal</td><td>Teks, gambar, tabel</td><td>Alignment modalitas</td></tr>
+            <tr><td>Temporal</td><td>Waktu dan versi sumber</td><td>Temporal validity</td></tr>
+          </table>
+        </div>
+
+        <h3>Matematika retrieval</h3>
+        <div class="eq">
+          \[ \text{sim}(q, d_i) = \frac{e_q^{\top} e_i}{\lVert e_q \rVert_2\, \lVert e_i \rVert_2} \]
+          <p class="eq-note">Contoh \(e_q = (1,2),\ e_1 = (2,1),\ e_2 = (1,3)\): sim 0,8 dan ≈ 0,990. Cosine mengukur arah vektor, tidak membuktikan fakta.</p>
+          \[ \begin{aligned} &\text{BM25}(q,d) = \sum_{t \in q} \text{IDF}(t) \\ &\quad \times \frac{f(t,d)(k_1+1)}{f(t,d) + k_1\big(1 - b + b\,\frac{|d|}{\bar L}\big)} \end{aligned} \]
+          <p class="eq-note">BM25 bagus untuk istilah eksak, nomor, ID. Dense retrieval bagus untuk parafrasa tapi bisa gagal pada angka/nama.</p>
+          \[ \text{RRF}(d) = \sum_{r} \frac{1}{k_0 + \text{rank}_r(d)} \]
+          <p class="eq-note">\(k_0 = 60\): rank (1,3) → 0,03227; rank (2,2) → 0,03226. RRF menggabungkan posisi rank, bukan skor mentah.</p>
+        </div>
+        <p>
+          PDF Bab 6 juga membandingkan vector search (cepat untuk makna, lemah
+          untuk ID eksak dan relasi), graph search (multi-hop, tapi graph harus
+          dibangun dulu), dan hybrid search (BM25 + vektor digabung lewat RRF,
+          dipakai di Elasticsearch, Qdrant, Azure AI Search).
+        </p>
+
+        <h3>Agentic RAG</h3>
+        <div class="eq">
+          \[ s_t = (q, E_t, H_t, B_t), \qquad u_t = \pi_\theta(s_t) \]
+          \[ \begin{aligned} \pi^{*} = \arg\max_\pi \mathbb E_\pi\big[&Q_{\text{answer}} - \lambda C_{\text{retrieval}} \\ &- \mu R_{\text{unsupported}}\big] \end{aligned} \]
+          <p class="eq-note">Aksi: retrieve, rewrite, graph-search, SQL/API, verify, answer, abstain.</p>
+        </div>
+        <p>
+          Status keluaran: ANSWERED, PARTIALLY_SUPPORTED, INSUFFICIENT_EVIDENCE,
+          CONFLICTING_EVIDENCE, CONSTRAINT_VIOLATION, BUDGET_EXHAUSTED. Berhenti
+          karena budget habis tidak sama dengan bukti cukup. Self-RAG (Asai et
+          al., 2024) belajar retrieve dan mengkritik lewat reflection tokens;
+          loop prompt biasa belum otomatis Self-RAG. Versi PDF: RAG = single
+          step, satu jawaban (pertanyaan faktual sederhana); Agentic RAG =
+          understand → decide → retrieve multi-sumber → reason → refine
+          (pertanyaan kompleks, riset, data real-time).
+        </p>
+
+        <h3>Knowledge graph</h3>
+        <div class="eq">
+          \[ KG = (V, \mathcal R, E), \qquad E \subseteq V \times \mathcal R \times V \]
+          <p class="eq-note">Triple (head, relation, tail). Relasi "may_affect" tidak otomatis membuktikan kausalitas.</p>
+          \[ \begin{aligned} \forall x,y,z:\ &\text{partOf}(x,y) \wedge \text{partOf}(y,z) \\ &\to \text{partOf}(x,z) \end{aligned} \]
+          <p class="eq-note">Transitivitas hanya sah kalau ontologinya mendefinisikan partOf transitif.</p>
+        </div>
+        <p>
+          Jenis KG: property graph, RDF, ontology-based, temporal, probabilistic,
+          event graph, provenance-aware, multimodal. Formalisme: FOL (ekspresif,
+          mahal), Datalog (aturan Horn), Description Logic/OWL, RDF/RDFS,
+          property graph, SAT/SMT.
+        </p>
+        <p>
+          <b>Closed-world</b>: fakta yang tidak tersimpan dianggap salah.
+          <b>Open-world</b>: tidak ada informasi tidak berarti negasinya benar,
+          \(KG \nvDash \text{Eligible}(A) \not\Rightarrow KG \vDash \neg
+          \text{Eligible}(A)\). Status epistemik: SUPPORTED, REFUTED,
+          UNVERIFIED.
+        </p>
+        <div class="eq">
+          \[ PR(v) = \frac{1 - d}{|V|} + d \sum_{u \to v} \frac{PR(u)}{\text{outdeg}(u)} \]
+          \[ Q = \frac{1}{2m} \sum_{i,j} \Big(A_{ij} - \frac{k_i k_j}{2m}\Big)\, \delta(c_i, c_j) \]
+          <p class="eq-note">PageRank (sentralitas) dan modularity (komunitas). Keduanya tidak mengukur kebenaran. BFS \(O(|V| + |E|)\).</p>
+        </div>
+
+        <h3>GraphRAG dan hybrid retrieval</h3>
+        <p>
+          GraphRAG (Edge et al., 2024) memakai relasi entitas dan ringkasan
+          komunitas. Local search menelusuri tetangga entitas, global search
+          merangkum tema korpus, temporal search memperhitungkan versi.
+        </p>
+        <div class="eq">
+          \[ S(d,q) = \alpha S_{\text{sem}} + \beta S_{\text{lex}} + \gamma S_{\text{graph}} \]
+          \[ \alpha + \beta + \gamma = 1 \]
+          <p class="eq-note">A = (0,9; 0,4; 0,3), B = (0,7; 0,8; 0,9), bobot (0,4; 0,2; 0,4) → A 0,56, B 0,80.</p>
+        </div>
+
+        <h3>Provenance</h3>
+        <div class="eq">
+          \[ P = (S, D, C, I, A) \]
+          <p class="eq-note">Sources, Documents, Claims, Inferences, Answers.</p>
+          \[ EC = \frac{N_{\text{klaim berbukti valid}}}{N_{\text{klaim butuh bukti}}} \]
+          \[ CP = \frac{N_{\text{sitasi mendukung}}}{N_{\text{sitasi dievaluasi}}} \]
+          <p class="eq-note">EC 8/10 = 0,8 tidak berarti 80% jawaban benar.</p>
+        </div>
+
+        <h3>Neuro-symbolic AI</h3>
+        <p>
+          Neural menangani data tak terstruktur, simbolik memeriksa konsekuensi
+          logis dari aturan eksplisit. Jenis integrasi: neural → symbolic,
+          symbolic → neural, joint learning, logic-constrained, differentiable
+          reasoning, neural-guided proving, symbolic verification.
+        </p>
+        <div class="eq">
+          \[ L(\theta) = L_{\text{data}}(\theta) + \lambda L_{\text{logic}}(\theta), \quad \lambda \ge 0 \]
+          <p class="eq-note">Soft regularization tidak sama dengan jaminan. Aturan yang tidak boleh dilanggar butuh mekanisme yang menolak solusi invalid.</p>
+          \[ \begin{aligned} \forall x:\ &\text{Verified}(x) \wedge \text{Supports}(x,c) \\ &\to \text{AdmissibleEvidence}(x,c) \end{aligned} \]
+          \[ F_{t+1} = T_P(F_t), \qquad F^{*} = \text{lfp}(T_P) \]
+          <p class="eq-note">Forward chaining sampai least fixed point. \((P \wedge Q) \to R\) berbeda dari \(R \leftrightarrow (P \wedge Q)\).</p>
+        </div>
+
+        <h3>Constraint solving</h3>
+        <div class="eq">
+          \[ CSP = (X, D, \Phi) \]
+          \[ \text{cari } x \in D \text{ dengan } \textstyle\bigwedge_{\varphi \in \Phi} \varphi(x) = \text{TRUE} \]
+        </div>
+        <p>
+          Contoh: \(x, y \ge 0,\ x + y \le 100,\ x \ge 40,\ y \ge 20\). (50,30)
+          feasible. Dengan objektif max \(3x + 2y\), optimum (80,20) = 280.
+          Kalau \(x \ge 90\) dan \(y \ge 20\), UNSAT karena jumlah minimal 110.
+          SAT untuk formula Boolean, SMT (misalnya Z3) juga menangani aritmetika,
+          array, bit-vector.
+        </p>
+
+        <h3>Lab Agentic GraphRAG</h3>
+        <div class="flow">
+          Retrieve (lexical) → Graph search (BFS 2 hop) → Validate sources →
+          Infer (targets + has_condition → addresses_condition) → Verify budget
+          → Status + provenance
+        </div>
+        <p>
+          Biaya 80, plafon 100 → slack 20, status
+          FEASIBLE_WITH_SUPPORTED_RELEVANCE (relevan dan layak anggaran, belum
+          bukti efektivitas kausal). Eksperimen: cost 120 → INFEASIBLE; E1 tidak
+          diverifikasi → INSUFFICIENT_EVIDENCE.
+        </p>
+
+        <h3>Metrik evaluasi</h3>
+        <div class="eq">
+          \[ \text{Precision@}k = \frac{N_{\text{relevan di top-}k}}{k} \]
+          \[ \text{Recall@}k = \frac{N_{\text{relevan terambil}}}{N_{\text{semua relevan}}} \]
+          \[ MRR = \frac{1}{N} \sum_{i=1}^{N} \frac{1}{\text{rank}_i} \]
+          \[ DCG@k = \sum_{i=1}^{k} \frac{2^{rel_i} - 1}{\log_2(i+1)} \]
+          \[ CVR = \frac{N_{\text{rekomendasi melanggar}}}{N_{\text{rekomendasi}}} \]
+          \[ UCR = \frac{N_{\text{klaim tak didukung}}}{N_{\text{klaim butuh bukti}}} \]
+          <p class="eq-note">Contoh: Precision@5 = 4/5 = 0,80; Recall = 5/8 = 0,625; CVR = 3/100.</p>
+        </div>
+        <p>
+          Ablation: B0 LLM, B1 RAG, B2 Hybrid RAG, B3 GraphRAG, B4 Agentic RAG,
+          B5 Agentic GraphRAG, B6 Neuro-Symbolic Agentic GraphRAG (retrieval +
+          graph + agent loop + solver).
+        </p>
+        <div class="eq">
+          \[ \begin{aligned} \text{Accept}(A_t) \iff\; &\text{EvidenceSufficient}(E_t) \\ &\wedge \text{InferenceValid}(F_t) \\ &\wedge \text{ConstraintsSatisfied}(A_t) \end{aligned} \]
+        </div>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Beda RAG, Agentic RAG, GraphRAG, Neuro-symbolic, plus 8 jenis RAG.</li>
+            <li>Hitung cosine, RRF, hybrid score, \(p(y \mid q)\).</li>
+            <li>Open-world vs closed-world assumption.</li>
+            <li>CSP feasibility vs optimization, SAT vs SMT, kasus UNSAT.</li>
+            <li>Precision@k, Recall@k, MRR, dan prinsip "relevant ≠ verified ≠ valid ≠ feasible".</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="bab uas-only" id="emb">
+        <div class="bab-head">
+          <span class="bab-no">E</span>
+          <h2>Embodied AI: dari persepsi ke aksi fisik</h2>
+        </div>
+        <p class="lead">
+          Modul minggu ke-14 (ditandai jenjang S3 di dokumennya). Embodied AI
+          menempatkan persepsi, keputusan, dan pembelajaran dalam interaksi
+          antara agen, tubuh (embodiment), dan lingkungan. Contoh: robot
+          disuruh mengambil botol, harus paham instruksi, deteksi botol,
+          perkirakan posisi, hitung gerak lengan, kendalikan gripper, cek
+          berhasil atau tidak.
+        </p>
+        <div class="eq">
+          \[ \mathcal E = (\mathcal S, \mathcal O, \mathcal A, T, Z, \pi, \mathcal B, \mathcal G) \]
+          <p class="eq-note">State, observasi, aksi, transisi, model observasi, policy, karakteristik tubuh, tujuan.</p>
+          \[ s_{t+1} = f(s_t, a_t, w_t), \quad o_t = h(s_t, v_t) \]
+          \[ a_t = \pi(o_{0:t}, a_{0:t-1}, g) \]
+          <p class="eq-note">Gangguan \(w_t\) dan noise \(v_t\) adalah alasan agen butuh feedback.</p>
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Aspek</th><th>AI tradisional</th><th>Agentic AI</th><th>Embodied AI</th><th>Robotics</th><th>Physical AI</th></tr>
+            <tr><td>Fokus</td><td>Prediksi</td><td>Tugas/keputusan</td><td>Interaksi embodiment</td><td>Mesin/kontrol</td><td>Dinamika fisik</td></tr>
+            <tr><td>Tubuh</td><td>Tidak wajib</td><td>Tidak wajib</td><td>Sentral/simulasi</td><td>Robot nyata</td><td>Fisik/simulasi</td></tr>
+          </table>
+        </div>
+        <p>
+          Jenis agen embodied: mobile (AMR), manipulator, legged, aerial (UAV),
+          multi-robot, soft robot, simulated, multimodal (VLA). Arsitektur
+          robot: high-level (reasoning, task planning), mid-level (perception,
+          localization, motion planning), low-level (motor, force control,
+          safety).
+        </p>
+
+        <h3>Kinematika dan kontrol</h3>
+        <div class="eq">
+          \[ x = L_1 \cos\theta_1 + L_2 \cos(\theta_1 + \theta_2) \]
+          \[ y = L_1 \sin\theta_1 + L_2 \sin(\theta_1 + \theta_2) \]
+          <p class="eq-note">Forward kinematics lengan 2 sendi. Contoh \(L_1 = 1,\ L_2 = 0.7,\ \theta_1 = 30°,\ \theta_2 = 45°\) → (1,0472; 1,1761) m.</p>
+          \[ \cos\theta_2 = \frac{x^2 + y^2 - L_1^2 - L_2^2}{2 L_1 L_2} \]
+          \[ \begin{aligned} \theta_1 = \;&\operatorname{atan2}(y, x) \\ &- \operatorname{atan2}(L_2 \sin\theta_2,\ L_1 + L_2 \cos\theta_2) \end{aligned} \]
+          <p class="eq-note">Inverse kinematics, dua solusi elbow-up/elbow-down. Jacobian: \(\dot x = J(q)\dot q\).</p>
+          \[ \begin{aligned} &M(q)\ddot q + C(q,\dot q)\dot q + g(q) + f(\dot q) \\ &= \tau + J(q)^{\top} F_{\text{ext}} \end{aligned} \]
+          <p class="eq-note">Dinamika: inersia, Coriolis, gravitasi, gesekan, torsi, gaya eksternal.</p>
+          \[ \begin{aligned} \min \sum_{k=0}^{H-1} \big[&(x_{t+k} - x^*)^{\top} Q (x_{t+k} - x^*) \\ &+ u_{t+k}^{\top} R\, u_{t+k}\big] \end{aligned} \]
+          <p class="eq-note">MPC dengan \(x_{t+k} \in \mathcal X,\ u_{t+k} \in \mathcal U\); jalankan aksi pertama lalu optimasi ulang (receding horizon).</p>
+        </div>
+        <p>
+          Contoh MPC satu langkah: \(x_1 = x_0 + u,\ |u| \le 1,\ J(u) = (u-2)^2 +
+          0.5u^2\). Turunan \(3u - 4 = 0\) → \(u = 4/3\) melanggar batas, jadi
+          \(u^* = 1\). Metode kontrol: PID (sederhana), LQR (model linear), MPC
+          (constraint eksplisit, mahal), impedance (kontak), RL controller
+          (risiko safety), hybrid.
+        </p>
+
+        <h3>Multimodal dan VLA</h3>
+        <div class="eq">
+          \[ z_t = F_\theta(E_v(I_t), E_l(L), E_p(q_t)), \qquad a_t = \pi_\phi(z_t) \]
+          \[ \text{Attention}(Q,K,V) = \operatorname{softmax}\Big(\frac{QK^{\top}}{\sqrt{d_k}}\Big) V \]
+          \[ a_t = \pi_\theta(I_t, L, q_t), \qquad a_{t:t+k-1} = \pi_\theta(o_{t-h:t}, L) \]
+          <p class="eq-note">VLA memetakan gambar, instruksi bahasa, dan state robot ke aksi atau action chunk.</p>
+        </div>
+        <p>
+          Multimodal tidak sama dengan embodied: tanya-jawab gambar tanpa aksi
+          fisik bukan embodied AI. Arsitektur VLA: direct policy, action
+          tokens, generative action, hierarchical, reasoning-guided, world-model
+          VLA. Contoh riset: RT-2 (2023), OpenVLA (2024), Gemini Robotics (2025).
+        </p>
+
+        <h3>Imitation learning, RL, world model</h3>
+        <div class="eq">
+          \[ \theta^* = \arg\min_\theta \frac{1}{N} \sum_i \lVert \pi_\theta(o_i) - a_i \rVert_2^2 \]
+          <p class="eq-note">Behavior cloning dari demonstrasi \(\mathcal D = \{(o_i, a_i)\}\).</p>
+          \[ r_t = -\alpha d_t - \beta E_t - \lambda C_t + \eta \cdot \mathbb 1_{\text{success}} \]
+          <p class="eq-note">Jarak, energi, collision, bonus sukses. Penalti collision di reward bukan jaminan keselamatan.</p>
+          \[ \hat s_{t+1} = f_\theta(s_t, a_t) \]
+          \[ A^* = \arg\min_A \sum_{k=1}^{H} c(\hat s_{t+k}, a_{t+k-1}) \]
+          <p class="eq-note">World model: prediksi state lalu rencanakan. Contoh \(x = 1,\ v = 0.5,\ \Delta t = 0.2\) → 1,1 m; observasi 1,08 → error −0,02.</p>
+        </div>
+        <div class="tbl">
+          <table>
+            <tr><th>Metode</th><th>Kekuatan</th><th>Risiko</th></tr>
+            <tr><td>Behavior cloning</td><td>Sederhana</td><td>Distribution shift</td></tr>
+            <tr><td>DAgger</td><td>Kurangi covariate shift</td><td>Butuh ahli</td></tr>
+            <tr><td>Offline RL</td><td>Tanpa eksplorasi langsung</td><td>Aksi OOD</td></tr>
+            <tr><td>Online RL</td><td>Adaptif</td><td>Risiko eksplorasi</td></tr>
+            <tr><td>Model-based RL</td><td>Planning prediktif</td><td>Model bias</td></tr>
+            <tr><td>Sim-to-real</td><td>Hemat eksperimen</td><td>Reality gap</td></tr>
+          </table>
+        </div>
+
+        <h3>Persepsi, estimasi, navigasi</h3>
+        <div class="eq">
+          \[ \bar b_t(s_t) = \int P(s_t \mid s_{t-1}, a_{t-1})\, b_{t-1}(s_{t-1})\, ds_{t-1} \]
+          \[ b_t(s_t) = \eta\, P(o_t \mid s_t)\, \bar b_t(s_t) \]
+          <p class="eq-note">Bayesian belief update (predict lalu correct).</p>
+          \[ K_t = P_t^- H^{\top} (H P_t^- H^{\top} + R)^{-1} \]
+          \[ \hat x_t = \hat x_t^- + K_t (z_t - H \hat x_t^-) \]
+          \[ P_t = (I - K_t H) P_t^- \]
+          <p class="eq-note">Kalman: prior 2,0 m, \(P^- = 0.25\), ukur 2,4 m, \(R = 0.09\) → \(K = 0.7353\), \(\hat x = 2.2941\), \(P \approx 0.0662\).</p>
+          \[ f(n) = g(n) + h(n) \]
+          \[ h(n) = |x_n - x_{\text{goal}}| + |y_n - y_{\text{goal}}| \]
+          <p class="eq-note">A* dengan heuristik Manhattan.</p>
+          \[ v = \frac{v_R + v_L}{2}, \quad \omega = \frac{v_R - v_L}{b} \]
+          \[ \theta_{t+1} = \theta_t + \omega \Delta t \]
+          <p class="eq-note">Differential drive: \(v_L = 0.4,\ v_R = 0.6,\ b = 0.5\) → \(v = 0.5\), \(\omega = 0.4\); dari (0,0,0) dengan \(\Delta t = 0.1\) → (0,05; 0; 0,04).</p>
+        </div>
+        <p>
+          Algoritma planning: Dijkstra, A*, D* Lite (replanning peta berubah),
+          RRT, RRT*, PRM, MPC, potential fields. Lab: Autonomous Warehouse
+          Delivery Agent (A* + feedback controller differential drive). Batasan
+          kode: deteksi tabrakan hanya titik pusat robot.
+        </p>
+
+        <h3>Sim-to-real, evaluasi, keselamatan</h3>
+        <div class="eq">
+          \[ \pi^* = \arg\max_\pi \mathbb E_{\varphi \sim p(\varphi)}[J(\pi; \varphi)] \]
+          <p class="eq-note">Domain randomization: gesekan, massa, noise, cahaya diacak. Simulator: MuJoCo, Gazebo, Isaac Sim/Lab, Habitat, ManiSkill, PyBullet.</p>
+          \[ \text{Success rate} = \frac{N_{\text{sukses}}}{N_{\text{total}}}, \quad \text{Path eff.} = \frac{L_{\text{ref}}}{L_{\text{exec}}} \]
+          \[ E = \int_0^T P(t)\,dt \]
+          <p class="eq-note">87/100 = 87%; 12 m / 15 m = 0,8; 120 W × 50 s = 6000 J ≈ 1,67 Wh.</p>
+          \[ L_f h(x) + L_g h(x) u \ge -\alpha(h(x)) \]
+          \[ u^* = \arg\min_u \lVert u - u_{\text{nominal}} \rVert^2 \]
+          <p class="eq-note">Control Barrier Function: safe set \(\{x : h(x) \ge 0\}\). Safety filter memisahkan learned policy dari batas aman. Chance constraint \(P(s_t \in \mathcal S_{\text{safe}}) \ge 1 - \delta\).</p>
+        </div>
+        <div class="flow">Observasi → Belief update → Policy → Safety filter → Eksekusi fisik</div>
+        <p>
+          Industri: Amazon Vulcan (picking + tactile, 2025), BMW + Figure 02 di
+          Spartanburg (2025). Bukti industri harus dibedakan dari demo
+          pemasaran.
+        </p>
+
+        <div class="rawan">
+          <span class="eyebrow">Rawan keluar</span>
+          <ul>
+            <li>Beda Embodied AI, robotics, multimodal agent, Physical AI, VLA.</li>
+            <li>Forward kinematics dan differential drive (hitung).</li>
+            <li>Kalman filter satu langkah dan MPC dengan constraint.</li>
+            <li>Behavior cloning vs RL, risiko sim-to-real.</li>
+            <li>Metrik evaluasi dan Control Barrier Function sebagai safety filter.</li>
+          </ul>
         </div>
       </section>
 
       <section class="bab uas-only" id="b10eko">
         <div class="bab-head">
           <span class="bab-no">10</span>
-          <h2>Ekosistem homogeneous dan heterogeneous</h2>
+          <h2>Bab 10: ekosistem homogeneous dan heterogeneous</h2>
         </div>
         <p class="lead">
           Bab 10 memindahkan fokus dari agen di dalam satu perusahaan ke
@@ -4382,6 +5528,36 @@
               <th>Rumus</th>
               <th>Bab</th>
             </tr>
+            <tr><td>Struktur agentic AI</td><td>\(A_t = \langle G, B_t, M_t, C_t, P_t, T, R_t \rangle\)</td><td>6.1</td></tr>
+            <tr><td>Keputusan dan belief</td><td>\(a_t = \pi(G,B_t,M_t,C_t,P_t,T),\ B_{t+1} = \text{Update}(B_t,o_t)\)</td><td>6.1</td></tr>
+            <tr><td>Replanning</td><td>\(e_t = \text{Eval}(s_{t+1},G),\ P_{t+1} = \text{Replan}(P_t,e_t)\)</td><td>6.1</td></tr>
+            <tr><td>Utility aksi</td><td>\(a^* = \arg\max_a\, w_1 \text{SL} - w_2 \text{Cost} - w_3 \text{Risk}\)</td><td>6.1</td></tr>
+            <tr><td>Delegation score</td><td>\(w_1 \text{Cap} + w_2 \text{Avail} + w_3 \text{Perf} - w_4 \text{Cost} - w_5 \text{Risk}\)</td><td>6.2</td></tr>
+            <tr><td>Trust score</td><td>\(\text{Trust} = \alpha R + \beta A + \gamma C,\ \text{pakai jika} \ge \tau\)</td><td>6.3</td></tr>
+            <tr><td>Bayes</td><td>\(P(H \mid E) = P(E \mid H) P(H) / P(E)\)</td><td>6.4</td></tr>
+            <tr><td>Expected utility</td><td>\(a^* = \arg\max_a \sum_s P(s \mid E)\, U(a,s)\)</td><td>6.4</td></tr>
+            <tr><td>Q-learning</td><td>\(Q \leftarrow Q + \alpha[r + \gamma \max_a Q' - Q]\)</td><td>6.5</td></tr>
+            <tr><td>Meta-learning</td><td>\(\theta' = \theta - \alpha \nabla L_{\text{task}},\ \theta \leftarrow \theta - \beta \nabla L_{\text{meta}}(\theta')\)</td><td>6.5</td></tr>
+            <tr><td>Emergence</td><td>\(S_{t+1} = F(S_t, a_1..a_n),\ E \neq \sum \text{Behavior}(A_i)\)</td><td>6.6</td></tr>
+            <tr><td>Auto-scaling</td><td>\(N_t \ge \lceil \lambda_t / \mu \rceil\)</td><td>6.8</td></tr>
+            <tr><td>Responsible autonomy</td><td>\(\text{Authorized} \wedge \text{PolicyValid} \wedge \text{Risk} \le \tau\)</td><td>6.9</td></tr>
+            <tr><td>Audit log</td><td>\(\langle \text{Agent, Input, Decision, Action, Time, Result} \rangle\)</td><td>6.9</td></tr>
+            <tr><td>Komponen EAS</td><td>\(EAS = A + D + T + W + I + G + H\)</td><td>6.10</td></tr>
+            <tr><td>Sistem co-intelligence</td><td>\(\mathcal S_{HA} = \langle H, A, E, G, K, C, D, F \rangle,\ K_{HA} = \Phi(K_H, K_A, E)\)</td><td>H</td></tr>
+            <tr><td>Keputusan bersama</td><td>\(d^* = \arg\max_{d \in \mathcal D_{\text{valid}}} \alpha U_H + \beta U_A - \lambda R\)</td><td>H</td></tr>
+            <tr><td>Augmentation, synergy</td><td>\(\Delta_{\text{aug}} = P_{HA} - P_H,\ \Delta_{\text{syn}} = P_{HA} - \max(P_H,P_A)\)</td><td>H</td></tr>
+            <tr><td>RAG</td><td>\(p(y \mid q) = \sum_z p(z \mid q) \prod_i p(y_i \mid q, z, y_{\lt i})\)</td><td>R</td></tr>
+            <tr><td>Cosine</td><td>\(e_q^{\top} e_i / (\lVert e_q \rVert \lVert e_i \rVert)\)</td><td>R</td></tr>
+            <tr><td>RRF</td><td>\(\sum_r 1/(k_0 + \text{rank}_r(d)),\ k_0 = 60\)</td><td>R</td></tr>
+            <tr><td>Hybrid retrieval</td><td>\(\alpha S_{\text{sem}} + \beta S_{\text{lex}} + \gamma S_{\text{graph}}\)</td><td>R</td></tr>
+            <tr><td>Logic-regularized loss</td><td>\(L = L_{\text{data}} + \lambda L_{\text{logic}}\)</td><td>R</td></tr>
+            <tr><td>Metrik retrieval</td><td>\(\text{P@}k = N_{\text{rel}}/k,\ MRR = \tfrac1N \sum 1/\text{rank}_i\)</td><td>R</td></tr>
+            <tr><td>Embodied</td><td>\(\mathcal E = (\mathcal S,\mathcal O,\mathcal A,T,Z,\pi,\mathcal B,\mathcal G)\)</td><td>E</td></tr>
+            <tr><td>Forward kinematics</td><td>\(x = L_1 c_1 + L_2 c_{12},\ y = L_1 s_1 + L_2 s_{12}\)</td><td>E</td></tr>
+            <tr><td>Kalman gain</td><td>\(K = P^- H^{\top}(H P^- H^{\top} + R)^{-1}\)</td><td>E</td></tr>
+            <tr><td>Differential drive</td><td>\(v = (v_R + v_L)/2,\ \omega = (v_R - v_L)/b\)</td><td>E</td></tr>
+            <tr><td>Behavior cloning</td><td>\(\min_\theta \tfrac1N \sum \lVert \pi_\theta(o_i) - a_i \rVert^2\)</td><td>E</td></tr>
+            <tr><td>Control barrier</td><td>\(L_f h + L_g h\, u \ge -\alpha(h)\)</td><td>E</td></tr>
             <tr><td>Ekosistem dan perusahaan</td><td>\(E = \{e_1, \dots, e_n\},\; e_i = (A_i, D_i, P_i, T_i, G_i)\)</td><td>10.1</td></tr>
             <tr><td>Homogeneous ideal</td><td>\(D_1 = \dots = D_n,\; P_1 = \dots = P_n\)</td><td>10.1</td></tr>
             <tr><td>Transformasi skema</td><td>\(D_i \neq D_j,\; \phi_{ij} : D_i \to D_j\)</td><td>10.2</td></tr>
@@ -4680,9 +5856,10 @@
         </p>
 
         <p class="lead uas-only">
-          Kerjakan dulu di kertas, baru buka jawabannya. Soal 1-10 pakai angka
-          dari materi Bab 10, soal 11-19 angka baru supaya caranya benar-benar
-          nempel.
+          Kerjakan dulu di kertas, baru buka jawabannya. Soal 1-19 dari Bab 10,
+          soal 20-42 dari bahan lain (Enterprise, Human-AI, RAG, Embodied).
+          Yang bertanda "angka baru" bukan dari materi, dibuat supaya caranya
+          benar-benar nempel.
         </p>
         <div class="uas-only">
         <details class="soal">
@@ -4805,6 +5982,118 @@
         <details class="soal">
           <summary>19. (Angka baru) H2: promosi menaikkan prediksi R3 dari 300 jadi 360. Kebutuhan baru R3 dan total?</summary>
           <div class="ans">\(q_3 = 360 + 40 - 180 = 220\). Total \(130 + 50 + 220 = \mathbf{400}\) unit, makin jauh di atas kapasitas 300.</div>
+        </details>
+        <details class="soal">
+          <summary>20. (6.5) Q-learning: \(Q = 4,\ \alpha = 0.2,\ r = 3,\ \gamma = 0.9,\ \max Q(s',a) = 5\). Hitung Q baru.</summary>
+          <div class="ans">
+            \[ \begin{aligned} \text{target} &= 3 + 0.9 \times 5 = 7.5 \\ Q_{\text{baru}} &= 4 + 0.2(7.5 - 4) = \mathbf{4.7} \end{aligned} \]
+          </div>
+        </details>
+        <details class="soal">
+          <summary>21. (6.4) Posterior Growth 0,60 (utility +100), Stable 0,25 (+30), Loss 0,15 (−120). Expected utility Invest? Kalau Hold bernilai 0, pilih apa?</summary>
+          <div class="ans">\(0.6(100) + 0.25(30) + 0.15(-120) = 60 + 7.5 - 18 = \mathbf{49.5}\). Invest lebih tinggi dari Hold, tapi tetap harus lolos risk limit dan approval threshold.</div>
+        </details>
+        <details class="soal">
+          <summary>22. (Angka baru) Bayes: \(P(\text{fraud}) = 0.2\), \(P(\text{alert} \mid \text{fraud}) = 0.9\), \(P(\text{alert} \mid \neg\text{fraud}) = 0.1\). Hitung \(P(\text{fraud} \mid \text{alert})\).</summary>
+          <div class="ans">
+            \[ \begin{aligned} P(E) &= 0.9(0.2) + 0.1(0.8) = 0.26 \\ P(H \mid E) &= 0.18 / 0.26 \approx \mathbf{0.692} \end{aligned} \]
+          </div>
+        </details>
+        <details class="soal">
+          <summary>23. (Angka baru) Trust \(= 0.5R + 0.3A + 0.2C\), \(\tau = 0.75\). Sumber X (R 0,9; A 0,8; C 0,6), sumber Y (0,6; 0,5; 0,9). Mana yang dipakai?</summary>
+          <div class="ans">X: \(0.45 + 0.24 + 0.12 = \mathbf{0.81} \ge 0.75\), dipakai. Y: \(0.30 + 0.15 + 0.18 = 0.63 \lt 0.75\), ditolak.</div>
+        </details>
+        <details class="soal">
+          <summary>24. (Angka baru) Beban 950 task/menit, satu instance agen sanggup 120 task/menit. Minimal berapa instance?</summary>
+          <div class="ans">\(N \ge \lceil 950 / 120 \rceil = \lceil 7.92 \rceil = \mathbf{8}\) instance.</div>
+        </details>
+        <details class="soal">
+          <summary>25. (Human-AI) Butuh tambahan 6.000 unit. A: Rp90.000, kapasitas 4.000. B: Rp94.000, 6.000. C: Rp98.000, 8.000. Biaya kalau semua dari B, atau semua dari C?</summary>
+          <div class="ans">A tidak cukup sendirian. B: \(6.000 \times 94.000 = \mathbf{Rp564 \text{ juta}}\). C: \(6.000 \times 98.000 = Rp588 \text{ juta}\). AI condong ke B, sampai manusia memberi info konflik tenaga kerja di B.</div>
+        </details>
+        <details class="soal">
+          <summary>26. (Human-AI) Negosiasi Honeywell-style: awal Rp100.000, sepakat Rp95.000, volume 100.000 unit. Saving? Kalau sepakatnya Rp96.000 untuk 50.000 unit?</summary>
+          <div class="ans">\((100.000 - 95.000) \times 100.000 = \mathbf{Rp500 \text{ juta}}\). Versi kedua: \(4.000 \times 50.000 = Rp200 \text{ juta}\).</div>
+        </details>
+        <details class="soal">
+          <summary>27. (Angka baru) Skor manusia saja 70, AI saja 80, manusia + AI 78. Hitung augmentation dan synergy.</summary>
+          <div class="ans">\(\Delta_{\text{aug}} = 78 - 70 = \mathbf{+8}\), \(\Delta_{\text{syn}} = 78 - \max(70, 80) = \mathbf{-2}\). Gabungan membantu manusia, tapi kalah dari AI sendirian: tidak ada sinergi.</div>
+        </details>
+        <details class="soal">
+          <summary>28. (Angka baru) \(d^*\) dengan \(\alpha = 0.6,\ \beta = 0.4,\ \lambda = 0.5\). Opsi X: \(U_H = 0.8,\ U_A = 0.6,\ R = 0.3\). Opsi Y: \(U_H = 0.5,\ U_A = 0.9,\ R = 0.1\). Lalu ulangi dengan \(\alpha = 0.8,\ \beta = 0.2\).</summary>
+          <div class="ans">
+            \[ \begin{aligned} X &= 0.48 + 0.24 - 0.15 = 0.57 \\ Y &= 0.30 + 0.36 - 0.05 = \mathbf{0.61} \end{aligned} \]
+            Y dipilih. Dengan \(\alpha = 0.8\): X = 0,64 + 0,12 − 0,15 = <b>0,61</b>, Y = 0,40 + 0,18 − 0,05 = 0,53, berubah ke X. Bobot kontribusi manusia mengubah keputusan.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>29. (RAG) \(p(d_1 \mid q) = 0.7,\ p(d_2 \mid q) = 0.3,\ p(y \mid q,d_1) = 0.8,\ p(y \mid q,d_2) = 0.4\). Hitung \(p(y \mid q)\).</summary>
+          <div class="ans">\(0.7(0.8) + 0.3(0.4) = 0.56 + 0.12 = \mathbf{0.68}\). Ini peluang keluaran model, bukan peluang benar.</div>
+        </details>
+        <details class="soal">
+          <summary>30. (RAG) \(e_q = (1,2),\ e_1 = (2,1),\ e_2 = (1,3)\). Cosine similarity masing-masing?</summary>
+          <div class="ans">
+            \[ \begin{aligned} \text{sim}_1 &= \frac{4}{\sqrt5 \sqrt5} = \mathbf{0.8} \\ \text{sim}_2 &= \frac{7}{\sqrt5 \sqrt{10}} = \frac{7}{\sqrt{50}} \approx \mathbf{0.990} \end{aligned} \]
+            \(d_2\) di peringkat atas.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>31. (RAG) RRF dengan \(k_0 = 60\): dokumen A rank (1, 3), dokumen C rank (2, 2). Mana lebih tinggi?</summary>
+          <div class="ans">
+            \[ \begin{aligned} A &= \tfrac{1}{61} + \tfrac{1}{63} \approx 0.03227 \\ C &= \tfrac{1}{62} + \tfrac{1}{62} \approx 0.03226 \end{aligned} \]
+            A sedikit di atas C.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>32. (RAG) Hybrid \(0.4 S_{\text{sem}} + 0.2 S_{\text{lex}} + 0.4 S_{\text{graph}}\). A = (0,9; 0,4; 0,3), B = (0,7; 0,8; 0,9).</summary>
+          <div class="ans">A = 0,36 + 0,08 + 0,12 = <b>0,56</b>. B = 0,28 + 0,16 + 0,36 = <b>0,80</b>. B menang karena skor graph dan lexical.</div>
+        </details>
+        <details class="soal">
+          <summary>33. (RAG) Constraint \(x,y \ge 0,\ x + y \le 100,\ x \ge 40,\ y \ge 20\). Optimum max \(3x + 2y\)? Bagaimana kalau \(x \ge 90\)?</summary>
+          <div class="ans">Isi \(x\) sebesar mungkin karena koefisiennya lebih besar: \(y = 20,\ x = 80\) → \(240 + 40 = \mathbf{280}\). Kalau \(x \ge 90\) dan \(y \ge 20\), jumlah minimal 110 &gt; 100, jadi <b>UNSAT</b>.</div>
+        </details>
+        <details class="soal">
+          <summary>34. (Angka baru) Empat query, dokumen relevan pertama muncul di rank 1, 3, 2, 5. Hitung MRR.</summary>
+          <div class="ans">\(\tfrac14(1 + \tfrac13 + \tfrac12 + \tfrac15) = \tfrac{2.0333}{4} \approx \mathbf{0.508}\).</div>
+        </details>
+        <details class="soal">
+          <summary>35. (Angka baru) Top-10 berisi 6 dokumen relevan, total dokumen relevan 12. Precision@10 dan Recall@10?</summary>
+          <div class="ans">Precision@10 = 6/10 = <b>0,6</b>. Recall@10 = 6/12 = <b>0,5</b>.</div>
+        </details>
+        <details class="soal">
+          <summary>36. (Embodied) Lengan 2 sendi \(L_1 = 1\) m, \(L_2 = 0.7\) m, \(\theta_1 = 30°\), \(\theta_2 = 45°\). Posisi end-effector?</summary>
+          <div class="ans">
+            \[ \begin{aligned} x &= \cos 30° + 0.7 \cos 75° \\ &= 0.8660 + 0.1812 = \mathbf{1.0472} \\ y &= \sin 30° + 0.7 \sin 75° \\ &= 0.5 + 0.6761 = \mathbf{1.1761} \end{aligned} \]
+          </div>
+        </details>
+        <details class="soal">
+          <summary>37. (Angka baru) \(L_1 = L_2 = 1\) m, \(\theta_1 = 0°\), \(\theta_2 = 90°\). Posisi end-effector?</summary>
+          <div class="ans">\(x = 1 + \cos 90° = \mathbf{1}\), \(y = 0 + \sin 90° = \mathbf{1}\). Titik (1, 1).</div>
+        </details>
+        <details class="soal">
+          <summary>38. (Embodied) Kalman: prior 2,0 m, \(P^- = 0.25\), ukur 2,4 m, \(R = 0.09\), \(H = 1\). Posterior?</summary>
+          <div class="ans">
+            \[ \begin{aligned} K &= 0.25 / (0.25 + 0.09) = 0.7353 \\ \hat x &= 2 + 0.7353(0.4) = \mathbf{2.2941} \\ P &= (1 - 0.7353)(0.25) \approx 0.0662 \end{aligned} \]
+          </div>
+        </details>
+        <details class="soal">
+          <summary>39. (Angka baru) Kalman: prior 5, \(P^- = 1\), ukur 6, \(R = 1\). Posterior?</summary>
+          <div class="ans">\(K = 1/2 = 0.5\), \(\hat x = 5 + 0.5(1) = \mathbf{5.5}\), \(P = 0.5\). Kalau ketidakpastian prior dan sensor sama, hasilnya rata-rata.</div>
+        </details>
+        <details class="soal">
+          <summary>40. (Angka baru) Differential drive \(v_L = 0.2,\ v_R = 0.4\) m/s, \(b = 0.4\) m, dari (0, 0, 0), \(\Delta t = 0.2\) s. Pose baru?</summary>
+          <div class="ans">
+            \[ \begin{aligned} v &= (0.4 + 0.2)/2 = 0.3 \\ \omega &= (0.4 - 0.2)/0.4 = 0.5 \\ x &= 0.3 \cos 0 \times 0.2 = \mathbf{0.06} \\ \theta &= 0.5 \times 0.2 = \mathbf{0.1} \text{ rad} \end{aligned} \]
+            \(y\) tetap 0.
+          </div>
+        </details>
+        <details class="soal">
+          <summary>41. (Embodied) MPC: \(x_1 = x_0 + u\), \(x_0 = 0\), target 2, \(|u| \le 1\), \(J(u) = (u - 2)^2 + 0.5u^2\). Aksi optimal?</summary>
+          <div class="ans">\(J'(u) = 2(u - 2) + u = 3u - 4 = 0\) → \(u = 4/3\), melanggar \(|u| \le 1\). Karena \(J\) turun sampai 4/3, nilai terbaik di batas: \(\mathbf{u^* = 1}\).</div>
+        </details>
+        <details class="soal">
+          <summary>42. (Angka baru) 45 sukses dari 50 tugas, jalur referensi 20 m vs aktual 25 m, daya 100 W selama 72 s. Hitung metriknya.</summary>
+          <div class="ans">Success rate 45/50 = <b>90%</b>. Path efficiency 20/25 = <b>0,8</b>. Energi \(100 \times 72 = 7200\) J = <b>2 Wh</b>.</div>
         </details>
         </div>
         <div class="uts-only">
@@ -4975,6 +6264,10 @@
               <option value="3">Bab 3</option>
               <option value="4">Bab 4</option>
               <option value="5">Bab 5</option>
+              <option value="6">Enterprise (6.x)</option>
+              <option value="7">Human-AI</option>
+              <option value="8">RAG &amp; KG</option>
+              <option value="9">Embodied</option>
               <option value="10">Bab 10</option>
             </select>
             <label for="fcMode">Tampilkan</label>
@@ -5008,7 +6301,18 @@
 
       <footer>
         <p class="uas-only">
-          Bahan UAS disusun dari dokumen BAB 10 Enterprise Ecosystem Intelligence
+          Bahan UAS mengikuti folder "dari mas Nanta": PDF Bab 5 Agentic AI for
+          Enterprise Systems (81 halaman, banyak slide berupa gambar sehingga
+          dibaca dengan OCR), PPTX Subbab 6.1 (64 slide), dokumen Kolaborasi
+          Manusia-AI dan Co-Intelligence, Modul Embodied AI dan Agentic RAG,
+          serta BAB 10 (isinya sama dengan versi di folder Slide Kuliah). Semua
+          contoh angka sudah dihitung ulang dan cocok. Skor delegation agent
+          (0,79 / 0,78 / 0,67) tidak bisa dicek karena bobotnya tidak ditulis di
+          slide. Angka statistik industri di dokumen Human-AI (persentase
+          efisiensi, akurasi) dikutip apa adanya dari materi.
+        </p>
+        <p class="uas-only">
+          Bab 10 disusun dari dokumen BAB 10 Enterprise Ecosystem Intelligence
           and Adaptive Agentic AI Systems (file tanpa awalan Copy of, isinya
           paling lengkap) beserta paket simulator HE2 Cross-Bank v2 (kode dan
           SPESIFIKASI_PER_PERUSAHAAN_DAN_ARSITEKTUR.md). Semua contoh angka di Bab
@@ -5460,6 +6764,70 @@
             q: "KPI vector untuk mengukur MAS?",
             a: "K = [latency, throughput, cost, robustness, utility, trust]. MAS diukur sebagai sistem, bukan dari akurasi satu model.",
           },
+          { b: 6, q: "6 tahap evolusi autonomous intelligence (PPTX 6.1)?", a: "Rule-Based AI, Predictive AI, Intelligent Agent, AI Agent, Agentic AI, Agentic System (Rina Pergi Ikut Aji Ambil Sate)." },
+          { b: 6, q: "Beda Intelligent Agent, AI Agent, Agentic AI System dalam satu kalimat?", a: "Intelligent Agent = perceive & act. AI Agent = reason & use tools. Agentic AI System = koordinasi agen, sistem, governance, dan manusia menuju business outcome." },
+          { b: 6, q: "5 driver enterprise menuju agentic AI?", a: "Business process complexity, dynamic environment, long-horizon task, cross-system integration, autonomous execution." },
+          { b: 6, q: "7 langkah cognitive loop?", a: "Observe, Understand, Reason, Plan, Act, Evaluate, Adapt, lalu kembali ke Observe." },
+          { b: 6, q: "Isi \\(A_t\\) struktur internal agentic AI?", a: "\\(\\langle G, B_t, M_t, C_t, P_t, T, R_t \\rangle\\): Goal, Belief, Memory, Context, Plan, Tools, Reasoning state." },
+          { b: 6, q: "Aturan agentic customer service saat paket mungkin telat?", a: "Jika P(tiba besok) < 0,30: CancelOrder → RefundPayment → UpdateCRM → NotifyCustomer." },
+          { b: 6, q: "Beda fixed automation dan agentic automation?", a: "Fixed: satu aturan tetap (IF stok < 20 → email). Agentic: memilih aksi terbaik berdasarkan goal dan state, \\(a^* = \\arg\\max U(a)\\), dan bisa replan." },
+          { b: 6, q: "5 kontrol governed autonomy?", a: "Policy, Authorization, Human oversight, Auditability, Guardrail (Pak Ahmad Hobi Angkat Galon)." },
+          { b: 6, q: "Level otonomi L0 sampai L5?", a: "L0 Manual, L1 Assistive, L2 Recommendation (manusia approve), L3 Semi-autonomous (manusia tangani exception), L4 Highly autonomous (supervisi), L5 Bounded autonomy (governance oversight)." },
+          { b: 6, q: "6 level arsitektur AI agent di PDF?", a: "Simple chatbot, RAG application, Single AI agent, Multi-agent system, Autonomous workflow, Enterprise AI agent." },
+          { b: 6, q: "3 pola organisasi agen dan risikonya?", a: "Hierarchical (bottleneck supervisor), Peer-to-peer (koordinasi kompleks), Hybrid (desain rumit)." },
+          { b: 6, q: "Rumus delegation score?", a: "w1 Capability + w2 Availability + w3 Performance − w4 Cost − w5 Risk; pilih \\(A^* = \\arg\\max\\) Score." },
+          { b: 6, q: "Rumus trust score sumber data?", a: "Trust = αR + βA + γC (reliability, authority, consistency). Data dipakai kalau Trust ≥ τ." },
+          { b: 6, q: "Tiga model penalaran 6.4?", a: "Rule-based (compliance), Probabilistic (risiko, fraud), Neuro-symbolic (penalaran kompleks + constraint). PDF menambah Hybrid approach." },
+          { b: 6, q: "Rumus expected utility dan hasil contoh investasi?", a: "\\(a^* = \\arg\\max_a \\sum_s P(s|E) U(a,s)\\). Contoh: 60 + 7,5 − 18 = +49,5." },
+          { b: 6, q: "Apa meta-learning?", a: "Learning how to learn: belajar parameter/strategi supaya cepat adaptasi ke task baru. \\(\\theta' = \\theta - \\alpha \\nabla L_{task}\\), lalu \\(\\theta \\leftarrow \\theta - \\beta \\nabla L_{meta}(\\theta')\\)." },
+          { b: 6, q: "Definisi emergent behavior dan contoh risikonya?", a: "Perilaku sistem yang tidak diprogram di satu agen, muncul dari interaksi. Risiko: stok bergerak agresif, perebutan resource, eskalasi harga, feedback amplification." },
+          { b: 6, q: "Kontrol untuk emergent behavior?", a: "Monitoring, guardrail, governance, human escalation, kill switch/safe mode. PDF: sandbox, monitoring anomali, kill-switch, review manusia." },
+          { b: 6, q: "Lifecycle agentic engineering?", a: "Discover → Design → Build → Integrate → Test → Deploy → Observe." },
+          { b: 6, q: "5 quality gate sebelum produksi?", a: "Functional, Integration, Safety, Load, Regression test." },
+          { b: 6, q: "4 strategi integrasi legacy (PDF)?", a: "Wrapper API, Robotic Process Automation, Data synchronization, Phased migration." },
+          { b: 6, q: "Rumus auto-scaling?", a: "\\(N_t \\ge \\lceil \\lambda_t / \\mu \\rceil\\): laju request dibagi kapasitas satu instance." },
+          { b: 6, q: "6 metrik produksi agen?", a: "Availability, Latency (p50/p95/p99), Throughput, Error rate, Cost per task, Recovery time (MTTR)." },
+          { b: 6, q: "Rumus responsible autonomy?", a: "Action allowed ⇔ Authorized ∧ PolicyValid ∧ Risk ≤ τ. Kalau tidak, eskalasi ke manusia." },
+          { b: 6, q: "4 metrik evaluasi agen enterprise (PDF)?", a: "Goal Completion Rate, Reasoning Accuracy, Resource Efficiency, Safety Violation Count." },
+          { b: 6, q: "4 model bisnis era agentic?", a: "Outcome-as-a-Service, Hyper-personalization scale, Direct-to-Agent marketing, Subscription for autonomy." },
+          { b: 6, q: "EAS terdiri dari apa?", a: "A + D + T + W + I + G + H: Agents, Data, Tools, Workflows, Infrastructure, Governance, Human oversight." },
+          { b: 7, q: "Beda Human-AI Collaboration dan Co-Intelligence?", a: "Collaboration: bagaimana manusia dan AI bekerja bersama (bagi tugas, koordinasi). Co-Intelligence: bagaimana kecerdasan keduanya saling melengkapi jadi kecerdasan gabungan." },
+          { b: 7, q: "9 tahap mekanisme co-intelligence?", a: "Perception, Understanding, Reasoning, Knowledge sharing, Joint planning, Negotiation, Decision-making, Action, Evaluation & learning." },
+          { b: 7, q: "Tuple \\(\\mathcal S_{HA}\\)?", a: "⟨H, A, E, G, K, C, D, F⟩: manusia, agen AI, lingkungan, tujuan, pengetahuan bersama, komunikasi, keputusan, feedback." },
+          { b: 7, q: "Rumus keputusan bersama \\(d^*\\)?", a: "\\(\\arg\\max_{d \\in D_{valid}} [\\alpha U_H(d) + \\beta U_A(d) - \\lambda R(d)]\\), dengan α + β = 1." },
+          { b: 7, q: "6 jenis Human-AI Collaboration?", a: "Assistive, Advisory, Interactive, Supervisory, Delegative, Physical (Ani Ajak Ibu Sarapan Di Pasar)." },
+          { b: 7, q: "Contoh perusahaan tiap jenis collaboration?", a: "Assistive Morgan Stanley Debrief, Advisory DeepMind CoDoC, Interactive Airbus-Autodesk, Supervisory Mastercard fraud, Delegative Walmart-Pactum, Physical Amazon Robotics." },
+          { b: 7, q: "HITL vs HOTL vs HOOTL?", a: "HITL: manusia validasi sebelum aksi (risiko tinggi). HOTL: AI otomatis, manusia mengawasi dan intervensi. HOOTL: AI eksekusi tanpa approval per keputusan, tetap ada guardrail dan audit." },
+          { b: 7, q: "4 jenis Co-Intelligence dan contohnya?", a: "Augmentative (Siemens Industrial Copilot), Collaborative (Airbus Bionic Partition), Agentic (Honeywell-Pactum), Physical (Amazon Proteus/Vulcan)." },
+          { b: 7, q: "Kenapa info manusia mengubah keputusan di kasus supplier B?", a: "Manusia tahu B sedang konflik tenaga kerja yang belum ada di database. Info itu dimasukkan, AI memperbarui risiko, rekomendasi berubah." },
+          { b: 7, q: "Augmentation vs synergy?", a: "\\(\\Delta_{aug} = P_{HA} - P_H\\); \\(\\Delta_{syn} = P_{HA} - \\max(P_H, P_A)\\). Meta-analisis Vaccaro dkk. 2024: gabungan rata-rata lebih baik dari manusia, tidak selalu lebih baik dari yang terbaik." },
+          { b: 7, q: "Saving negosiasi Honeywell-style di materi?", a: "(100.000 − 95.000) × 100.000 unit = Rp500 juta." },
+          { b: 8, q: "Prinsip utama modul Agentic RAG?", a: "Relevant Information ≠ Verified Evidence ≠ Valid Inference ≠ Feasible Decision." },
+          { b: 8, q: "8 jenis RAG?", a: "Naive, Advanced, Modular, Hybrid, GraphRAG, Agentic, Multimodal, Temporal." },
+          { b: 8, q: "Beda RAG dan Agentic RAG?", a: "RAG: retrieve sekali, satu jawaban, cocok pertanyaan faktual. Agentic RAG: agen merencanakan query, pilih sumber, retrieve berulang, verifikasi, bisa abstain." },
+          { b: 8, q: "Status keluaran Agentic RAG?", a: "ANSWERED, PARTIALLY_SUPPORTED, INSUFFICIENT_EVIDENCE, CONFLICTING_EVIDENCE, CONSTRAINT_VIOLATION, BUDGET_EXHAUSTED." },
+          { b: 8, q: "Kapan BM25 lebih baik dari dense retrieval?", a: "Untuk istilah eksak, nomor, identifier. Dense bagus untuk parafrasa tapi bisa gagal pada angka/nama spesifik." },
+          { b: 8, q: "Rumus RRF?", a: "\\(\\sum_r 1/(k_0 + \\text{rank}_r(d))\\), biasanya \\(k_0 = 60\\). Menggabungkan posisi rank, bukan skor mentah." },
+          { b: 8, q: "Open-world vs closed-world assumption?", a: "Closed-world: yang tidak tersimpan dianggap salah. Open-world: ketiadaan info tidak membuktikan negasinya." },
+          { b: 8, q: "Status epistemik di KG?", a: "SUPPORTED, REFUTED, UNVERIFIED." },
+          { b: 8, q: "Apa neuro-symbolic AI?", a: "Gabungan pattern learning neural dengan simbol, aksioma, aturan, dan formal reasoning. Neural untuk data tak terstruktur, simbolik untuk memeriksa konsekuensi logis." },
+          { b: 8, q: "Beda SAT dan SMT?", a: "SAT menguji satisfiability formula Boolean. SMT juga menangani teori aritmetika, array, bit-vector (contoh solver Z3)." },
+          { b: 8, q: "Provenance P = ?", a: "(S, D, C, I, A): Sources, Documents, Claims, Inferences, Answers." },
+          { b: 8, q: "Urutan baseline ablation B0 sampai B6?", a: "LLM, RAG, Hybrid RAG, GraphRAG, Agentic RAG, Agentic GraphRAG, Neuro-Symbolic Agentic GraphRAG." },
+          { b: 9, q: "Definisi Embodied AI?", a: "AI yang menempatkan persepsi, keputusan, dan pembelajaran dalam interaksi agen, tubuh (embodiment), dan lingkungan fisik." },
+          { b: 9, q: "Tuple \\(\\mathcal E\\) embodied?", a: "(S, O, A, T, Z, π, B, G): state, observasi, aksi, transisi, model observasi, policy, karakteristik tubuh, tujuan." },
+          { b: 9, q: "Apakah multimodal agent otomatis embodied?", a: "Tidak. Tanya-jawab gambar tanpa aksi fisik bukan embodied AI." },
+          { b: 9, q: "Apa VLA?", a: "Vision-Language-Action: memetakan gambar, instruksi bahasa, dan state robot ke aksi. Contoh RT-2 (2023), OpenVLA (2024), Gemini Robotics (2025)." },
+          { b: 9, q: "3 lapisan arsitektur robot cerdas?", a: "High-level (reasoning, task planning), mid-level (perception, localization, motion planning), low-level (motor, force control, safety)." },
+          { b: 9, q: "Forward kinematics lengan 2 sendi?", a: "x = L1 cos θ1 + L2 cos(θ1+θ2), y = L1 sin θ1 + L2 sin(θ1+θ2)." },
+          { b: 9, q: "Inti MPC?", a: "Optimasi biaya state dan kontrol sepanjang horizon dengan constraint eksplisit, jalankan aksi pertama, lalu optimasi ulang (receding horizon)." },
+          { b: 9, q: "Risiko behavior cloning dan solusinya?", a: "Distribution shift. DAgger mengurangi covariate shift dengan koreksi expert." },
+          { b: 9, q: "Kenapa penalti collision di reward tidak cukup?", a: "Penalti bukan jaminan keselamatan. Aksi berbahaya harus dicegah lewat constraint, safety shield, atau kontrol terverifikasi (misal CBF)." },
+          { b: 9, q: "Rumus Kalman gain?", a: "\\(K = P^- H^\\top (H P^- H^\\top + R)^{-1}\\). Contoh 0,25/(0,25+0,09) = 0,7353." },
+          { b: 9, q: "Differential drive?", a: "v = (vR + vL)/2, ω = (vR − vL)/b, x += v cos θ Δt, y += v sin θ Δt, θ += ω Δt." },
+          { b: 9, q: "Apa domain randomization?", a: "Mengacak parameter simulasi (gesekan, massa, noise, cahaya) supaya policy robust saat sim-to-real. Tidak menjamin generalisasi tanpa batas." },
+          { b: 9, q: "Apa Control Barrier Function?", a: "Safety filter: jaga \\(h(x) \\ge 0\\) dengan \\(L_f h + L_g h\\, u \\ge -\\alpha(h)\\), pilih u terdekat ke aksi nominal." },
+          { b: 9, q: "Metrik evaluasi embodied?", a: "Success rate, collision per episode, path efficiency (L_ref/L_exec), energi ∫P dt, plus safety, robustness, generalization." },
           { b: 10, q: "Definisi Homogeneous Enterprise Ecosystem?", a: "Ekosistem beberapa perusahaan/unit dengan keseragaman tinggi pada standar teknologi, model data, protokol komunikasi, atau proses bisnis. Seragamnya bisa hanya di satu lapisan (misal semua pakai SAP ERP)." },
           { b: 10, q: "5 jenis homogeneous ecosystem?", a: "Technology, Data, Process, Agent, Governance homogeneous (Tedi Pagi)." },
           { b: 10, q: "Isi tuple \\(e_i\\) pada 10.1?", a: "\\(e_i = (A_i, D_i, P_i, T_i, G_i)\\): agents, skema data, protokol, teknologi, governance." },
@@ -5527,8 +6895,8 @@
 
         function inMode(c) {
           var m = document.documentElement.getAttribute("data-mode");
-          if (m === "uas") return c.b === 10;
-          if (m === "uts") return c.b !== 10;
+          if (m === "uas") return c.b >= 6;
+          if (m === "uts") return c.b < 6;
           return true;
         }
         function syncBab() {
@@ -5582,9 +6950,9 @@
           knowBtn.disabled = false;
           var i = deck[pos],
             c = cards[i];
-          side.textContent = flipped
-            ? "Jawaban, bab " + c.b
-            : "Pertanyaan, bab " + c.b;
+          var LBL = { 6: "Enterprise", 7: "Human-AI", 8: "RAG & KG", 9: "Embodied" };
+          var nm = LBL[c.b] || "bab " + c.b;
+          side.textContent = flipped ? "Jawaban, " + nm : "Pertanyaan, " + nm;
           txt.textContent = flipped ? c.a : c.q;
           card.classList.toggle("back", flipped);
           if (window.renderMathInElement && window.__mathOpts)
